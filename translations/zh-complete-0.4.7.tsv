@@ -1,0 +1,759 @@
+Dolby Atmos	杜比全景声
+1 star	1 星
+2 stars	2 星
+3 stars	3 星
+4 stars	4 星
+5 stars	5 星
+Asked by an AI app	由 AI 应用发起
+Nothing needed changing by the time it was approved.	批准时已无需更改。
+Made, but too large to keep for Undo.	已完成，但改动过大，无法保留用于撤销。
+Open Plex to Sign In	打开 Plex 登录
+Connection error	连接错误
+Unable to connect to Plex. Please check your internet connection.	无法连接 Plex。请检查网络连接。
+Shared by 	分享自 
+Local	本机
+Share your music with 	将你的音乐共享给 
+This isn’t the 	这不是你的 
+ you share with: it’s another Plex account. Share only if you know who it is.	，而是另一个 Plex 账户。仅当你认识此账户的使用者时才共享。
+is listening to	正在收听
+ Plex emails them the invite.	Plex 会通过邮件发送邀请。
+plex.tv no longer lists it for your account. OpAmp forgets it and its library.	plex.tv 已不再为你的账户列出此服务器。OpAmp 将忘记该服务器及其音乐库。
+That isn't an address.	这不是有效的地址。
+OpAmp couldn’t start the installer there	OpAmp 无法在那里启动安装程序
+Enter the device’s name or address.	请输入设备的名称或地址。
+The update stopped without saying why	更新意外停止，未说明原因
+The installer stopped without saying why	安装程序意外停止，未说明原因
+its address	其地址
+That folder isn’t there	找不到该文件夹
+Only the library’s owner can let it in from here	只有音乐库所有者可以从这里批准它加入
+Or	或
+Up	上
+Choose the folders with your music. More can be added later.	选择存放音乐的文件夹，之后可以继续添加。
+signature checked	已校验签名
+Joined it as its owner	已以所有者身份加入
+Joining it as its owner…	正在以所有者身份加入…
+Joined your library	已加入你的音乐库
+Join your library	加入你的音乐库
+Starting the installer on 	正在启动安装程序：
+The connection to 	与以下设备的连接
+ dropped. The install goes on there; reconnecting…	已断开。安装仍在继续，正在重新连接…
+Hide Command	隐藏命令
+Show Command	显示命令
+Pairing this device with 	正在将此设备与以下设备配对：
+ on 	，位于 
+ joined your library.	已加入你的音乐库。
+Set Up Another Device…	设置另一台设备…
+Tap 	点按 
+. Without OpAmp, it goes to the App Store first.	。如果尚未安装 OpAmp，将先前往 App Store。
+. A new one appears by itself.	。稍后会自动显示新代码。
+In OpAmp there, choose 	在那里的 OpAmp 中选择 
+, then 	，然后选择 
+Someone typed wrong codes, so this code stopped working.	有人多次输错代码，此代码已失效。
+OpAmp Headless plays 	OpAmp Headless 可播放 
+ through the sound card or DAC of a Raspberry Pi, a mini PC or an old laptop.	，通过树莓派、迷你电脑或旧笔记本的声卡或 DAC 输出。
+ Choose one, and OpAmp installs it over SSH.	 选择一台，OpAmp 会通过 SSH 安装。
+Or run this on it. It then shows up under Ready to Add.	也可以在那台设备上运行此命令，稍后它会显示在「可以添加」下。
+Run this on that computer. It then shows up here, ready to add.	请在那台电脑上运行此命令，稍后它会出现在这里，可供添加。
+Windows asks once for an administrator’s permission there, to install OpAmp Server as a service.	Windows 会在那里请求一次管理员权限，将 OpAmp Server 安装为服务。
+Set Up Your Library on Another Device	在另一台设备上设置音乐库
+Making a code…	正在生成代码…
+ reads 	 读取 
+, the folder it was set up with. To read another, set it up again with that folder.	，这是它设置时使用的文件夹。如需读取其他文件夹，请用新文件夹重新设置。
+More than a thousand folders: the rest aren’t listed.	文件夹超过一千个，其余未列出。
+Setting the folders…	正在设置文件夹…
+It was set up before, so it keeps the library or Plex link it had.	之前已设置过，因此会保留原有音乐库或 Plex 关联。
+It isn’t linked to Plex yet.	尚未关联 Plex。
+You’re its owner. Phones and speakers you add reach it while 	你是它的所有者。添加的手机和扬声器可在以下设备唤醒时访问它：
+ sleeps.	 休眠时。
+Name or address	名称或地址
+The key’s passphrase	密钥口令
+. Its page opened in your browser.	。已在浏览器中打开它的页面。
+’s Key Isn’t Tailscale’s	的密钥不属于 Tailscale
+Tailscale lists other keys for 	Tailscale 为以下设备列出了其他密钥：
+, so what answers isn’t 	，因此响应的设备不是 
+’s Tailscale SSH. OpAmp stops here and sends nothing.	的 Tailscale SSH。OpAmp 已停止操作，未发送任何数据。
+’s Key Has Changed	的密钥已更改
+This	这
+ knew another key for 	之前保存的是另一个设备的密钥：
+. That happens when 	。当以下设备
+ is reset or set up again, but it’s also what someone between 	被重置或重新设置时会出现这种情况，但如果有人位于 
+ and 	与 
+ would look like, so OpAmp stops here and sends nothing.	之间，也可能出现相同情况。为安全起见，OpAmp 已停止操作，未发送任何数据。
+Your password is used once, to update it and to answer sudo, and isn’t kept.	你的密码仅用于更新和响应 sudo，使用一次后不会保存。
+Your tailnet’s access controls say which users you may sign in as: root, or one that can use sudo.	你的 Tailnet 访问控制仅允许以 root 或可使用 sudo 的用户登录。
+Removing OpAmp Server from 	正在从以下设备移除 OpAmp Server：
+OpAmp Server is off on 	OpAmp Server 已关闭：
+Getting your library ready to move…	正在准备迁移音乐库…
+Getting 	正在准备 
+ ready for your library…	，用于存放你的音乐库…
+Missing in 	缺少于 
+macOS Asks First	macOS 会先请求权限
+Allow OpAmp to read your music, so your library reads it while OpAmp is closed. Your other devices then reach it while 	允许 OpAmp 读取你的音乐，这样即使 OpAmp 已关闭，音乐库仍可读取音乐。其他设备可在以下设备唤醒时访问：
+ is awake, and away from home through Tailscale.	 处于唤醒状态时访问，并通过 Tailscale 在外出时访问。
+Not There Yet?	还没准备好？
+ first, then Check Again. Your library keeps playing from 	，然后再次检查。在此期间，你的音乐库仍从
+ meanwhile.	 播放。
+Playing goes on. Plays wait on each device.	播放可以继续，各设备的播放记录将稍后同步。
+Playing goes on.	播放可以继续。
+Cancel Move puts everything back as it was, until 	取消迁移会恢复原状，直到 
+ hands over.	 完成交接。
+It answers “moved to 	它会在 30 天内响应「已迁移至 
+” for 30 days. It stays until you remove it.	」。在你手动移除之前，它会一直保留。
+OpAmp signs in to 	OpAmp 将登录到 
+ and removes OpAmp Server there. Its folder is set aside, nothing deleted. Devices that haven’t followed your library to 	 并移除那里的 OpAmp Server。其文件夹会另存保留，不会删除。尚未将音乐库迁移到 
+ yet can’t find it by 	 的设备之后将无法通过
+ after that.	 找到音乐库。
+It’s off, and its folder is set aside as 	它已关闭，原文件夹已另存为 
+, beside where it was. Delete that folder once you’re sure you won’t need it.	，位于原位置旁边。确认不再需要后即可删除。
+OpAmp turns it off and sets its folder aside, nothing deleted. Devices that haven’t followed your library to 	OpAmp 会将其关闭并另存文件夹，不会删除文件。尚未将音乐库迁移到 
+ once it’s gone.	 的设备在旧服务移除后，将无法继续访问。
+Devices that haven’t followed your library to 	尚未将音乐库迁移到 
+on 	位于 
+Moving to 	正在迁移至 
+The move stopped when OpAmp quit. Continue it, or cancel it to keep your library where it is.	OpAmp 退出时中断了迁移。可以继续迁移，也可以取消并让音乐库留在原位。
+The Copy on 	位于以下位置的副本：
+It stopped answering for your library. It stays until you remove it.	它不再响应音乐库请求。在你移除之前，它会保留在这里。
+the newest version	最新版本
+It runs in a container made by hand, so it’s updated from outside it: in your NAS’s container manager, or with docker compose pull and docker compose up -d in its folder.	它运行在手动创建的容器中，需从外部更新：使用 NAS 的容器管理器，或在它的文件夹中运行 docker compose pull 和 docker compose up -d。
+Or update it from OpAmp on a computer, which signs in to 	也可以在电脑上用 OpAmp 更新，它会登录到 
+ and does it for you.	 并自动完成更新。
+Move…	迁移…
+Enter the server’s address, such as 192.168.1.10:4540.	请输入服务器地址，例如 192.168.1.10:4540。
+Add a folder with your music.	添加存放音乐的文件夹。
+OpAmp Server on this Mac or your network	此 Mac 上或网络中的 OpAmp Server
+OpAmp Server on your network	网络中的 OpAmp Server
+OpAmp Server on this Mac. You sign in as its owner.	此 Mac 上的 OpAmp Server，你将以所有者身份登录。
+Looking for OpAmp servers…	正在查找 OpAmp 服务器…
+No other OpAmp servers found	未找到其他 OpAmp 服务器
+No OpAmp servers found	未找到 OpAmp 服务器
+Server address	服务器地址
+ is on this network too: pair by code at 	 也在此网络中：请在 
+ to open OpAmp on one of their devices. They’ll see “	 打开那台设备上的 OpAmp，然后用代码配对。对方会看到「
+” asking to join	」请求加入
+, with these letters beside it.	，旁边显示这些字母。
+Waiting for 	正在等待 
+Code	代码
+Pair	配对
+ instead.	 作为替代。
+Enter 	输入 
+’s PIN	 的 PIN 码
+In OpAmp on your computer, open Settings › Devices, click Add Devices… and choose Phone.	在电脑上的 OpAmp 中打开「设置 › 设备」，点击「添加设备…」并选择「手机」。
+Open the Camera app on 	打开手机上的相机应用，请使用
+ and point it at the code.	 对准代码扫码。
+ joins at home, on the same network as your library.	 会在家中加入，与音乐库处于同一网络。
+A profile in 	以下家庭中的用户档案：
+’s household, with its own plays, ratings and playlists	，拥有独立的播放记录、评分和播放列表
+Summary	摘要
+a playlist's earlier picture isn't kept, so it can't be undone	播放列表之前的图片不会保留，因此无法撤销
+Switching to 	正在切换到 
+Version 	版本 
+ is available!	 现已可用！
+Copy Link needs a server of your own: its page is where people ask you for access to it. Copy Image works for any card.	复制链接需要有你自己的服务器：访问者可在该服务器页面申请访问权限。复制图片适用于任何资料卡。
+Toggle sidebar ( ⌘S )	切换侧栏（⌘S）
+Go back ( ⌘[ )	后退（⌘[）
+Go forward ( ⌘] )	前进（⌘]）
+Search ( ⌘F )	搜索（⌘F）
+Looking for devices…	正在查找设备…
+Interlude	间奏
+Soundalike	相似好歌
+Same Vibe	同氛围
+Double Shot	双倍精选
+Time Capsule	时光胶囊
+Superfan	铁杆粉丝
+Crate Digger	淘碟达人
+None of these songs can play without a connection	这些歌曲都需要网络连接才能播放
+Plays: 	播放次数：
+In place of: 	替代：
+Processed	已处理
+the player	播放器
+, without Atmos's height	，不包含杜比全景声的高度声道
+DSD over PCM (DoP), its bits as they are	DSD over PCM（DoP），原始比特原样输出
+Original audio	原始音频
+Plex server	Plex 服务器
+Plays another copy	播放另一个副本
+Reconnecting to the station…	正在重新连接电台…
+LIVE	直播
+Looking for the album…	正在查找专辑…
+Output devices	输出设备
+Unmute	取消静音
+Missing albums	缺失的专辑
+Releases	发行作品
+MusicBrainz didn't respond — try again in a moment	MusicBrainz 未响应，请稍后重试
+No releases found	未找到发行作品
+No results found	未找到结果
+Press Enter to generate	按回车键生成
+Describe your ideal playlist	描述你想听的播放列表
+No matching playlists	没有匹配的播放列表
+No playlists on this server	此服务器上没有播放列表
+ (Active)	（已启用）
+No matching DJs	没有匹配的 DJ
+No matching transitions	没有匹配的过渡效果
+ (Current)	（当前）
+No matching ratings	没有匹配的评分
+No matching pages	没有匹配的页面
+Also on this track	此曲目中的其他艺人
+No background available for 	没有可用的背景：
+ remaining	 剩余
+Released 	发行于 
+Get new recommendations	获取新推荐
+Current Location	当前位置
+Mine	我的评分
+Critics	乐评人评分
+Show on Covers	在封面上显示
+It sees Tailscale on its computer’s own network: run its container with network_mode: host, as OpAmp’s installer does.	它只能看到电脑所在网络中的 Tailscale：请使用 network_mode: host 运行容器，OpAmp 安装器会这样配置。
+Its container can’t see Tailscale	其容器无法访问 Tailscale
+ tracks · 	 首曲目 ·
+No listening history yet	暂无播放历史
+Shuffle what you've played	随机播放听过的歌曲
+YouTube ·	YouTube ·
+More in 	更多内容：
+ Versions	 个版本
+Played 	播放于 
+Add tag...	添加标签…
+Locked: refreshing metadata keeps it as it is	已锁定：刷新元数据时会保留现有内容
+Unlocked: refreshing metadata can change it	已解锁：刷新元数据时可能会更改内容
+The 	你选择的
+ you picked 	
+ put in place when you save.	 将在保存时应用。
+ on the server	在服务器上
+s on your server couldn't be loaded.	无法从服务器加载。
+There are no 	目前没有可用的
+Collaborations	合作作品
+Featured On	参与创作
+Appears On	客串收录
+(optional)	（可选）
+Its tracks couldn't be read. Try again in a moment.	无法读取其中的曲目，请稍后重试。
+Field	字段
+Comparison	比较方式
+Unit	单位
+Date	日期
+of these	符合这些条件
+of these rules	符合这些规则
+No 	没有符合条件的
+ match these rules yet.	 符合这些规则。
+Add a rule to see which 	添加规则后可预览符合条件的
+ match.	。
+Chapter 	章节 
+Play Again	再玩一次
+% complete	% 已完成
+ in progress	 正在处理
+ completed	 已完成
+Now	现在
+ palette by 	 配色作者：
+ license.	 许可协议。
+ couldn't be analyzed	 无法分析
+ still to save	 尚待保存
+Let “	允许「
+” Join 	」加入 
+. Let in only a device you know.	。仅批准你认识的设备。
+ asks the server to let it in, and the server’s owner allows it on one of their devices	 会向服务器申请加入，由服务器所有者在其设备上批准
+for headphones	适用于耳机
+ dB over headroom	 dB 前级增益
+Its OpAmp Server	其 OpAmp Server
+the Server	服务器
+Open 	打开 
+Link to 	关联到 
+OpAmp Can't Look in Shared Folders	OpAmp 无法查看共享文件夹
+macOS didn't let OpAmp look at shared folders. Allow Network Volumes for OpAmp in System Settings > Privacy & Security > Files & Folders, then try again.	macOS 未允许 OpAmp 查看共享文件夹。请在「系统设置 › 隐私与安全性 › 文件与文件夹」中允许 OpAmp 访问「网络卷」，然后重试。
+The server didn't say where its files are.	服务器未提供文件的位置。
+Not Found on This PC	在这台电脑上未找到
+Not Found on This Mac	在这台 Mac 上未找到
+The files aren't on the shared folders connected to this computer.	这些文件不在连接到这台电脑的共享文件夹中。
+The server's shared folder took too long to answer.	服务器共享文件夹响应超时。
+Choose an image from your computer	从电脑中选择图片
+Looking for other covers…	正在查找其他封面…
+No other covers found	未找到其他封面
+Matched To	匹配到
+Not Matched	未匹配
+To match it to another release, retag its files.	如需匹配其他发行版本，请重新编辑文件的标签。
+, tracks compared	，已比较的曲目数
+Nothing is marked as fine.	没有任何项目被标记为正常。
+None.	无。
+Share “	共享「
+1 person can listen	1 人可以收听
+ Loading…	 正在加载…
+Only you can listen to 	只有你可以收听 
+. Invite someone above.	。请在上方邀请他人。
+Hasn’t accepted yet	尚未接受
+They also have	他们还有
+They all also have	他们都有
+, which sharing here leaves as it is.	，此处的共享设置会保留其原样。
+ can already listen.	 已经可以收听。
+ is invited already.	 已被邀请。
+Camelot (8A, 1B)	Camelot 记法（8A、1B）
+64 beats (16 bars)	64 拍（16 小节）
+4 beats (1 bar)	4 拍（1 小节）
+64-point sinc (golden ears)	64 点 sinc（发烧级）
+5 tracks	5 首曲目
+10 tracks	10 首曲目
+15 tracks	15 首曲目
+20 tracks	20 首曲目
+25 tracks	25 首曲目
+40 tracks	40 首曲目
+sk-ant-…	sk-ant-…
+sk-…	sk-…
+Lidarr	Lidarr
+1 album won't be suggested again	1 张专辑将不再推荐
+Last.fm stopped accepting 	Last.fm 已不再接受
+'s sign-in for 	 的登录：
+ scrobbles your plays of its music to 	 会将你播放其音乐的记录提交到 
+ scrobbles for 	 提交播放记录给 
+ from another device. Turn this on to let it scrobble this device's plays of its music too.	 从其他设备播放。开启后，此设备的播放记录也会提交。
+your account	你的账户
+ scrobbles your plays of its music as 	 会以以下身份提交播放记录：
+and 	以及 
+ scrobbles your plays of its music there, from every device	 会在那里提交你所有设备的播放记录
+, found with	，数据来自
+ and	和
+, with places from	，地点数据来自
+ albums	 张专辑
+ artists	 位艺人
+ analyzed	 已分析
+RUST_LOG syntax (e.g. audio=debug,stream=trace)	RUST_LOG 语法（例如 audio=debug,stream=trace）
+ so far	 截至目前
+Mac Updates	Mac 更新
+Mac Installers	Mac 安装程序
+so far	截至目前
+Not fetched from share.opamp.app yet	尚未从 share.opamp.app 获取
+Couldn’t fetch the lists. The last ones stay.	无法获取名单，将保留上次的数据。
+ (you)	（你）
+Remove from Collection	从收藏集移除
+Remove from Offline	移除离线保存
+Star	星
+Stars	星
+Starts with 	开头为 
+. Add more from any 	。可以从任意
+’s menu.	 的菜单中添加更多内容。
+ unmatched	 个未匹配
+Send 	发送 
+ missing album	 张缺失专辑
+ to Lidarr	 到 Lidarr
+No matches	没有匹配项
+Pick a playlist to import	选择要导入的播放列表
+Connect to your Spotify account to import playlists	连接 Spotify 账户以导入播放列表
+Spotify user	Spotify 用户
+Connect your Spotify account to import playlists. OpAmp will open Spotify in your browser; come back here once you've granted access.	连接 Spotify 账户以导入播放列表。OpAmp 会在浏览器中打开 Spotify，授权后请返回这里。
+Add your Spotify Client ID in Settings → Integrations to enable importing.	请在「设置 → 集成」中添加 Spotify 客户端 ID，以启用导入。
+Matching tracks	匹配的曲目
+Add a rule to see which tracks match.	添加规则后可预览匹配的曲目。
+Loading playlist…	正在加载播放列表…
+Direction	方向
+Limit the number of tracks	限制曲目数量
+This playlist exists on 	此播放列表存在于 
+ servers	 台服务器上
+. Select which copies to delete:	。请选择要删除的副本：
+Copies	副本
+Playlist folder organization will be stored on the selected server and synced across your devices.	播放列表的文件夹结构会保存在所选服务器上，并同步到你的设备。
+Throw away the grid and analyze the whole track again	放弃当前网格，重新分析整首曲目
+Loading the beat grid…	正在加载节拍网格…
+Analysis didn't find where bars start. Click a beat to mark beat 1.	分析未能确定小节起点。点击某一拍将其设为第一拍。
+Only the start of the track was analyzed. Re-analyze for a grid across the whole track.	只分析了曲目开头。请重新分析以生成覆盖整首曲目的网格。
+Edited on a copy of the file that the server has replaced since.	此网格编辑自旧副本，服务器上的文件之后已被替换。
+Analyzed from a copy of the file that the server has replaced since. It's analyzed again before it's mixed.	此分析来自旧副本，服务器上的文件之后已被替换。混音前会重新分析。
+The whole track: press or drag to move the view	整首曲目：按住或拖动以移动视图
+Beat grid over the waveform. Click a beat to make it beat 1; arrow keys scroll, plus and minus zoom.	波形上的节拍网格。点击某一拍可设为第一拍；方向键滚动，加减键缩放。
+Loading waveform…	正在加载波形…
+The beat you're hearing becomes beat 1	将当前听到的一拍设为第一拍
+Move every beat 10 ms earlier (⇧-click for 1 ms)	将所有节拍前移 10 ms（按住 ⇧ 点击为 1 ms）
+Move every beat 10 ms later (⇧-click for 1 ms)	将所有节拍后移 10 ms（按住 ⇧ 点击为 1 ms）
+Line the beats up with the kicks, the strongest peaks. Click a beat to make it beat 1; drag or swipe to scroll, pinch to zoom.	让节拍对齐底鼓等最强峰值。点击某一拍设为第一拍；拖动或滑动可滚动，双指捏合可缩放。
+You edited this grid on an earlier copy of the file, which the server has replaced since. Check that the beats still sit on the kicks, then keep the grid or re-analyze.	你编辑过旧副本的网格，服务器上的文件之后已被替换。请确认节拍仍与底鼓对齐，再保留网格或重新分析。
+Ticked fields are written to all 	勾选的字段会写入全部 
+ tracks; the rest are left alone. Editing a field ticks it.	 首曲目，其余保持不变。编辑字段会自动勾选。
+Same as the album artist	与专辑艺人相同
+Mixed – add genres to replace them	多个值 – 添加流派可替换
+Mixed – add moods to replace them	多个值 – 添加情绪可替换
+Ticked values are written to all 	勾选的值会写入全部 
+ tracks; the rest are left alone.	 首曲目，其余保持不变。
+ more	 项
+To your music, through your profile card	通过你的个人资料卡访问音乐
+Their PIN changed, or their account was removed.	对方更改了 PIN 码，或其账户已被移除。
+It was removed from the server. Sign out, then pair with it again.	它已从服务器移除。请退出登录，然后重新配对。
+Last.fm stopped accepting OpAmp's sign-in. Your plays wait until you sign in again.	Last.fm 已不再接受 OpAmp 的登录。重新登录前，播放记录会暂存。
+Added 	已添加 
+Removed 	已移除 
+Not all of it was changed	部分内容未更改
+Not changed	未更改
+Put in 	放入 
+Take out of 	移出 
+Collection 	收藏集 
+Its 	其中的
+s stay in the library.	 仍会保留在音乐库中。
+Undo makes the collection again.	撤销后会重新创建收藏集。
+A smart playlist: its rules are kept, so Undo makes it again.	智能播放列表：规则会保留，因此撤销可以重新创建。
+A smart playlist whose rules can't be read here: Undo couldn't make it again.	无法在此读取该智能播放列表的规则，因此撤销时未能重新创建。
+From 	来自 
+Not changed: 	未更改：
+the Library	音乐库
+PIN	PIN 码
+ item	项
+ BPM	BPM
+ track	首曲目
+ of 	/
+Unlike Track	取消喜欢曲目
+Like Track	喜欢曲目
+Press Enter to add "	按回车添加「
+New	新建
+s for this artist yet. Choose an image, or add one from a URL.	。请选择一张图片，或从网址添加。
+isn't	不是
+aren't	不是
+DSD over PCM (DoP)	DSD over PCM（DoP）
+dB	dB
+Q 	Q 
+ tracks	 首曲目
+Lists	名单
+Are you sure you want to delete "	确定要删除「
+"? This action cannot be undone.	」吗？此操作无法撤销。
+Undo the last change to the grid	撤销对网格的最后一次更改
+Re-analyze	重新分析
+Follows the beat	跟随节拍
+First 	仅前 
+ only	 项
+Track title	曲目标题
+List Changes	列出更改
+Library Overview	音乐库概览
+Rate	评分
+ now	 现在
+· DoP	· DoP
+· Passthrough	· 直通
+ A share they have keeps its own setting.	 对方已有的共享会保留自己的设置。
+They asked on your profile card's page. Only a server's owner can share it, and you don't own any of the servers you use.	对方通过你的个人资料卡页面申请。只有服务器所有者可以共享，而你没有自己拥有的服务器。
+Asked for before switching to your profile	切换到此用户档案前发出的请求
+The connection dropped. Sign in again to go on following the install, which kept running.	连接已断开。请重新登录以继续查看安装进度，安装仍在后台进行。
+Follows when it’s next on	跟随下一首曲目的播放设置
+On your network	在你的网络中
+OpAmp library on this network	此网络中的 OpAmp 音乐库
+OpAmp there shows it with Listen on Your Phone	在那里打开 OpAmp，通过「在手机上收听」显示它
+Join one on your network, or by its address	加入网络中的音乐库，或通过地址连接
+15 min	15 分钟
+30 min	30 分钟
+45 min	45 分钟
+1 hour	1 小时
+2 hours	2 小时
+Guest DJ…	客座 DJ…
+Not rated	未评分
+Let a DJ manage your queue automatically	让 DJ 自动管理播放队列
+Make one from an album's menu. Collections keep box sets, series and soundtracks together.	可在专辑菜单中新建收藏集，将套装、系列和原声带归在一起。
+This collection holds nothing in the libraries switched on.	当前启用的音乐库中没有此收藏集的内容。
+Mark a library as "Audiobook" in Settings to see audiobooks here	请在设置中把音乐库标记为「有声书」，即可在此查看有声书。
+Mark a library as "Audiobook" in Settings to see authors here	请在设置中把音乐库标记为「有声书」，即可在此查看作者。
+Check your connection, then try again.	请检查网络连接后重试。
+plugged in and 	接通电源并 
+Corrections from	校正数据来自
+, each made from measurements of the model. The one you pick is kept for 	，每种校正均基于该型号的实测数据生成。所选配置将保留用于 
+its OpAmp server	其 OpAmp 服务器
+ used •	 已使用 •
+1 play waits	1 条播放记录待提交
+Albums dragged onto it there go in	拖入其中的专辑会归入此处
+Analyze the track to find its beats and bars. You can adjust them here afterwards.	分析曲目以确定节拍和小节，之后可在此调整。
+A rule ({field, operator, value}), or a group of rules ({match, rules}) matched together	一条规则（{field, operator, value}），或一起匹配的一组规则（{match, rules}）
+Tracks and albums, in the order they go in: an album goes in whole, in its own order	按顺序播放的曲目和专辑：专辑会按自身顺序完整加入
+Play / Pause	播放／暂停
+Love	喜欢
+Pin	置顶
+Profile Card	个人资料卡
+Minus	减号
+Disclosure	展开
+Down	下
+Open Link	打开链接
+Up and Down	上下
+Left and right	左右
+Sides	两侧
+Rears	后方
+Back center	后中置
+Made From Lossy Files	由有损文件制成
+Email	电子邮件
+Image	图片
+Copyright	版权
+Drag	拖放
+Gaps / Gapless	间隔／无缝
+Person	人员
+Kept More Than Once	存在多个副本
+Library Data	音乐库数据
+the library moved: following it	音乐库已移动：正在跟随
+the server keeps no plays	服务器未保留播放记录
+the library is moving	音乐库正在移动
+Dolby and DTS sent to an AV receiver over HDMI as they are, for it to decode, Dolby Atmos and DTS:X included (Windows, 26-604): Settings › Audio's switch for an output that takes them	Dolby 和 DTS 以原始格式经 HDMI 发送到 AV 接收器，由接收器解码，包括 Dolby Atmos 和 DTS:X（Windows，26-604）：请在「设置 › 音频」中为支持它们的输出开启相应开关
+%% asks to change your library	%% 请求更改你的音乐库
+Make %% collection "%%" with %%	用 %% 创建 %% 收藏集“%%”
+It failed partway (%%): some of it may have been made. Read the collection with get_details before changing it again.	操作中途失败（%%）：部分内容可能已经完成。再次更改前，请先用 get_details 读取该收藏集。
+Nothing to change: it's already so.	无需更改：目前已经是这样。
+There's nothing in the queue to play on %%.	队列中没有可在 %% 上播放的内容。
+Couldn't Scan %%	无法扫描 %%
+Couldn't Stop %%	无法停止 %%
+Last.fm error %%: %%	Last.fm 错误 %%：%%
+HTTP %% without an answer from Last.fm	HTTP %%，Last.fm 未响应
+Plex Media Server	Plex 媒体服务器
+Signed out of %%	已退出 %%
+OpAmp now signs in to one service at a time. To play from %%, sign out of Plex and sign in to %%: %% music, playlists and plays are kept there, and come back with %%.	OpAmp 现在一次只能登录一个服务。要从 %% 播放，请先退出 Plex，再登录 %%：%% 的音乐、播放列表和播放记录都保存在那里，重新登录 %% 即可恢复。
+Scanning %%	正在扫描 %%
+They can keep your music offline in other apps, and copy albums to a server of their own.%%	他们可在其他应用中保留离线音乐，也可将专辑复制到自己的服务器。%%
+Shared your music with %%	已将你的音乐分享给 %%
+On %%.%%	位于 %%。%%
+%% library type	%% 音乐库类型
+Couldn't switch to %%	无法切换到 %%
+Edit %%	编辑 %%
+%%'s PIN	%% 的 PIN 码
+Another server answers at %%.	另一个服务器在 %% 上有响应。
+%% doesn't answer there now. OpAmp tries it whenever your home network doesn't reach it.	%% 目前在此地址无响应。每当家庭网络无法连接它时，OpAmp 都会尝试该地址。
+Another OpAmp server answers on %%	另一个 OpAmp 服务器在 %% 上有响应
+%% doesn’t answer on %%	%% 在 %% 上无响应
+%% sees OpAmp as away from home on %%	%% 在 %% 上将 OpAmp 识别为不在家庭网络
+%% doesn’t let OpAmp reach %% through it	%% 禁止 OpAmp 经由它访问 %%
+%% didn’t make a code for this computer	%% 未为此电脑生成代码
+%% wrote the code to its log	%% 已将代码写入其日志
+OpAmp Server isn’t installed on %%	%% 上未安装 OpAmp Server
+%% had no code waiting	%% 上没有待使用的代码
+This account can’t read %%’s code on %%	此账户无法读取 %% 在 %% 上的代码
+OpAmp can’t read %%’s code on %%’s system	OpAmp 无法读取 %% 在 %% 系统上的代码
+%% didn’t pair this device	%% 未配对此设备
+OpAmp couldn’t pair with %% on %%	OpAmp 无法在 %% 上与 %% 配对
+%% doesn’t install on %%’s system	%% 无法安装在 %% 的系统上
+%% has neither curl nor wget	%% 既没有 curl 也没有 wget
+This account can’t install on %%	此账户无法在 %% 上安装
+An install is already running on %%	%% 上已有安装任务正在运行
+OpAmp Server doesn’t answer as %%	OpAmp Server 未以 %% 的身份响应
+%% already has a library	%% 已有音乐库
+All %% songs found as they are on %%	已在 %% 上找到全部 %% 首原样歌曲
+None of its %% songs are there	它的 %% 首歌曲均不在那里
+%% didn't ask %% to let it in. Try again in a moment	%% 尚未请求 %% 允许加入，请稍后再试
+OpAmp here can't reach %% as its owner. Allow it on one of the owner's devices	此处的 OpAmp 无法以所有者身份访问 %%。请在所有者的某台设备上允许加入
+%% has no request from %% showing %%. Allow it on one of the owner's devices	%% 未收到来自 %% 且显示 %% 的请求。请在所有者的某台设备上允许加入
+%% didn't let it in (%%). Allow it on one of the owner's devices	%% 未允许它加入（%%）。请在所有者的某台设备上允许加入
+%% let it in, but %% hasn't said it's joined yet	%% 已允许它加入，但 %% 尚未确认已加入
+“%%” is ready to set up	“%%”已可进行设置
+An OpAmp Headless player at %%	位于 %% 的 OpAmp Headless 播放器
+Music from %%	来自 %% 的音乐
+Open %%	打开 %%
+Where’s the Music on %%?	%% 上的音乐在哪里？
+OpAmp Server reads your music from these folders on %%.	OpAmp Server 会从 %% 上的这些文件夹读取音乐。
+Setting Up %%	正在设置 %%
+Sign In to %% Again	重新登录 %%
+On %%, as %%	在 %% 上，以 %% 身份
+The code %%	代码 %%
+Add %%	添加 %%
+Set Up %%	设置 %%
+On %%, open PowerShell and run:	在 %% 上打开 PowerShell 并运行：
+On %%, open a terminal and run:	在 %% 上打开终端并运行：
+On %%, open Terminal and run:	在 %% 上打开「终端」并运行：
+OpAmp Server goes in Applications there and runs while you’re signed in to %%. Remote Login can stay off.	OpAmp Server 会安装到该设备的「应用程序」中，并在你登录 %% 期间运行。「远程登录」可保持关闭。
+Choose the folders on %% where your music is.	在 %% 上选择存放音乐的文件夹。
+OpAmp Server runs there from now on%%.	OpAmp Server 从现在起会在那里运行%% 。
+Move Your Library to %%?	要将音乐库迁移到 %% 吗？
+Copied the artwork to %%	已将封面复制到 %%
+Copying the artwork to %%…	正在将封面复制到 %%…
+Copy the artwork to %%	将封面复制到 %%
+Paused changes on %%	已暂停 %% 上的更改
+Pausing changes on %%…	正在暂停 %% 上的更改…
+Pause changes on %%	暂停 %% 上的更改
+Started it on %%	已在 %% 上启动
+Starting it on %%…	正在 %% 上启动…
+Start it on %%	在 %% 上启动
+The Copy on %%	位于 %% 的副本
+Unlock Your Key for %%	解锁用于 %% 的密钥
+Update OpAmp Server on %%?	要更新 %% 上的 OpAmp Server 吗？
+%% takes codes only on its own network.	%% 仅在其所在的网络上接受代码。
+A library running on %%. You sign in as its owner.	音乐库运行于 %%。你以所有者身份登录。
+%%, on %%. You sign in as its owner.	%%（位于 %%）。你以所有者身份登录。
+Set up on %%, but not running.	已在 %% 上完成设置，但未运行。
+Turned off in %%. Turn OpAmp on there, then come back.	已在 %% 中关闭。请在那里打开 OpAmp，然后返回。
+Set up on %%, but turned off.	已在 %% 上完成设置，但已关闭。
+Make a library of the music on %%. It keeps itself up to date in the background, even while OpAmp is closed.	用 %% 上的音乐创建音乐库。即使 OpAmp 已关闭，它也会在后台保持更新。
+The letters %%	字母 %%
+4829 or 1234 5678	4829 或 1234 5678
+Set Up on %%	在 %% 上设置
+Sees new music at once and reads the files on its own disks. Phones reach it while %% sleeps.	可立即发现新音乐，并读取其本地磁盘上的文件。%% 休眠时，手机仍可访问它。
+Keep It on %%	保存在 %% 上
+Everyone in %%’s household has their own plays, ratings and playlists	%% 家庭中的每个人都有自己的播放记录、评分和播放列表
+%%’s PIN	%% 的 PIN 码
+%% no longer knows %%. Connect to pair with it again.	%% 已不再认识 %%。请重新连接以再次配对。
+Shared Folder “%%”	共享文件夹“%%”
+Drive “%%”	驱动器“%%”
+Connected to %%	已连接到 %%
+A library on %%	位于 %% 的音乐库
+OpAmp Server on %%	%% 上的 OpAmp Server
+On %%, but not running	在 %% 上，但未运行
+Without a PIN, anyone in the household can act as the owner.	未设置 PIN 码时，家庭中的任何人都能以所有者身份操作。
+Remove %% from %%	从 %% 中移除 %%
+%% forgets %%. To sign in again, you'll pair with the code from %%'s log, or its owner's approval.	%% 将忘记 %%。如需再次登录，请使用 %% 日志中的代码配对，或由所有者批准。
+No Lidarr match	Lidarr 中未找到匹配项
+Couldn't make the card: %%	无法制作卡片：%%
+Downloading to %%	正在下载到 %%
+Downloaded to %%	已下载到 %%
+Couldn't Download %%	无法下载 %%
+%% · Currently controlling	%% · 当前正在控制
+Output on %%	%% 上的输出
+%% is choosing a track	%% 正在选择曲目
+Sounds like %%	听起来像 %%
+Sounds like “%%” by %%. %%	听起来像 %% 的“%%”。%%
+More by %%	更多来自 %% 的作品
+%% is one of your most played artists. %%	%% 是你播放次数最多的艺人之一。%%
+Because you play %%	因为你常播放 %%
+You play %% more than the rest of your library. %%	你播放 %% 的次数超过音乐库中的其他内容。%%
+Back to Live (%% behind)	返回直播（落后 %%）
+"%%" has been deleted	已删除“%%”
+"%%" added to "%%"	已将“%%”添加到“%%”
+%% has been turned off	%% 已关闭
+%% is now managing your queue	现在由 %% 管理你的队列
+Track transitions: %%	曲目衔接：%%
+Rate Track%%	为曲目 %% 评分
+Play "%%" from %%	从 %% 播放“%%”
+Open %%, which has "%%"	打开包含“%%”的 %%
+Have Lidarr download the album "%%" by %% is on	让 Lidarr 下载包含“%%”的专辑，艺人为 %%
+Track Transitions (%%)...	曲目衔接（%%）…
+Damaged, lossy and upsampled files, and albums kept more than once	损坏、有损、升频的文件，以及存在多个副本的专辑
+Get tickets for %%, %%	获取 %% 的演出票，%%
+Move %%	移动 %%
+Settings, signed in as %%	设置，当前登录为 %%
+Lock %%	锁定 %%
+The address of a %% on the web	网络上 %% 的地址
+New %%	新建 %%
+On Sale %%	%% 发售中
+About %%	关于 %%
+%% has no %%.	%% 没有 %%。
+Record Label	唱片公司
+Value in %%	%% 中的值
+Matching %%	匹配 %%
+Popular in %%	%% 热门电台
+Remove %% from Favorites	从收藏夹移除 %%
+Join %%	加入 %%
+Joined %%	已加入 %%
+Connected to %%, but OpAmp couldn't find the files there.	已连接到 %%，但 OpAmp 在那里找不到文件。
+%% %% failed after several tries	%% %% 多次重试后仍失败
+Change %% was undone already.	更改 %% 已撤销。
+Change %% can't be undone%%	更改 %% 无法撤销%%
+Couldn't read the activity: %%	无法读取活动记录：%%
+ListenBrainz user token for %%	用于 %% 的 ListenBrainz 用户令牌
+%% active	%% 个已启用
+Name or Plex username	姓名或 Plex 用户名
+Rate%%	为 %% 评分
+Add %% Tracks to Playlist	将 %% 首曲目添加到播放列表
+Remove %% Tracks from Playlist	从播放列表移除 %% 首曲目
+Play %% Tracks Next	接下来播放 %% 首曲目
+Add %% Tracks to Queue	将 %% 首曲目添加到队列
+Analyze %% Tracks	分析 %% 首曲目
+Couldn't queue any of %% missing albums	无法将 %% 张缺失专辑中的任何一张加入队列
+Couldn't %% "%%" on %%	无法在 %% 上 %%“%%”
+Updating 0/%% tracks...	正在更新 0/%% 首曲目…
+Updating %%/%% tracks...	正在更新 %%/%% 首曲目…
+Updated %% track%%	已更新 %% 首曲目%%
+Half: there are two beats for every one in the music (%% BPM)	半拍：音乐每有一拍，实际包含两拍（%% BPM）
+Double: the music has a beat between each pair (%% BPM)	双拍：音乐每两拍之间还有一拍（%% BPM）
+%% Tracks	%% 首曲目
+Download to %%	下载到 %%
+“%%” asks to join %%	“%%”请求加入 %%
+%% ended this person’s session	%% 结束了此人的会话
+Switch to %%	切换到 %%
+%% no longer knows this device	%% 已不再识别此设备
+Made smart playlist "%%"	已创建智能播放列表“%%”
+Made playlist "%%" with %%	已用 %% 创建播放列表“%%”
+album %%%%	专辑 %%%%
+artist %%	艺人 %%
+playlist %%	播放列表 %%
+collection %%	收藏集 %%
+%%'s station	%% 的电台
+%%%% collection, %%	%%%% 收藏集，%%
+%% track%% never became available for "%%".	%% 首曲目%%始终未能成为“%%”的可用内容。
+Added %% newly-available track%% to "%%".	已将 %% 首新近可用的曲目%%添加到“%%”。
+no answer (%%)	无响应（%%）
+Put %% in "%%"	将 %% 加入“%%”
+Take %% out of "%%"	将 %% 从“%%”中移除
+Delete %% collection "%%"	删除 %% 收藏集“%%”
+From Wikipedia (%%)	来自 Wikipedia（%%）
+plex.tv didn't take the code (%%)	plex.tv 未接受该代码（%%）
+Delete playlist "%%"	删除播放列表“%%”
+Style	风格
+Mood	情绪
+Similar	相似
+Dance	舞曲感
+Mixed	混合
+Audiobook	有声书
+Favorite	收藏
+Decade	年代
+Added %% %% to %%	已将 %% %%添加到 %%
+%%% alike%%	%%% 相似%%
+Login Items	登录项
+Open Login Items…	打开登录项…
+Startup apps	启动应用
+Open Startup Apps…	打开启动应用…
+this iPad	这台 iPad
+this iPhone	这台 iPhone
+this Mac	这台 Mac
+this PC	这台 PC
+this computer	这台电脑
+Your library	你的音乐库
+this network	此网络
+the server	服务器
+an OpAmp Server	OpAmp Server
+The server on this Mac didn’t take OpAmp’s pairing code. Try again.	这台 Mac 上的服务器未接受 OpAmp 的配对码，请重试。
+%% didn’t take OpAmp’s pairing code. Try again.	%% 未接受 OpAmp 的配对码，请重试。
+Your library didn’t start. Try again.	你的音乐库未能启动，请重试。
+Your library couldn’t be turned on.	无法开启你的音乐库。
+Your library is off. Turn it on in Settings › Library first.	你的音乐库已关闭。请先在「设置 › 音乐库」中开启。
+Your library didn’t start again. Try again.	你的音乐库未能再次启动，请重试。
+%% isn't one of %%'s profiles.	%% 不是 %% 的用户档案之一。
+%% is reached away from home	%% 可在家庭网络之外访问
+Only the server owner can connect Discogs on %%.	只有服务器所有者才能在 %% 上连接 Discogs。
+Update this server to use a Discogs token.	请更新此服务器以使用 Discogs 令牌。
+Only the server owner can disconnect Discogs.	只有服务器所有者才能断开 Discogs。
+Its music folder is read-only.	其音乐文件夹是只读的。
+It can't write to the album's folder.	无法写入专辑文件夹。
+The album's files or folders are links, which it doesn't delete.	专辑的文件或文件夹是链接，因此不会删除。
+The album's files aren't in its music folders.	专辑的文件不在其音乐文件夹中。
+The album's files changed since its last scan. Try again once it has scanned them.	专辑的文件自上次扫描后已发生变化。请等待服务器重新扫描后再试。
+The album's files are gone already.	专辑的文件已不存在。
+Something where the album's files were isn't what it scanned.	专辑文件原位置上的内容与扫描到的不一致。
+Something where the album's folder was isn't what it scanned.	专辑文件夹原位置上的内容与扫描到的不一致。
+Only %%'s owner can delete albums.	只有 %% 的所有者才能删除专辑。
+%% kept the album. %%	%% 已保留专辑。%%
+Album not found	未找到专辑
+Failed to load the album's tags:	加载专辑标签失败：
+Couldn't load from the server	无法从服务器加载
+Failed to search album covers:	搜索专辑封面失败：
+The album's server isn't connected	专辑所在的服务器未连接
+The album's library couldn't be found on its server	无法在该服务器上找到专辑所在的音乐库
+Failed to save album metadata:	保存专辑元数据失败：
+Album cover	专辑封面
+Server not found for album refresh	刷新专辑时未找到服务器
+Could not determine library section for album refresh	无法确定用于刷新专辑的音乐库分区
+Failed to refresh album:	刷新专辑失败：
+Failed to delete album:	删除专辑失败：
+ Its other copies stay.	 其他副本会保留。
+No connection to %%	无法连接到 %%
+The server can't be reached right now	目前无法连接到服务器
+No profile is signed in	尚未登录任何用户档案
+Sign in to Last.fm first	请先登录 Last.fm
+ListenBrainz doesn't accept this token	ListenBrainz 不接受此令牌
+That address doesn't answer as an OpAmp server.	该地址未响应为 OpAmp 服务器。
+%% speaks a version of the API this OpAmp doesn't (%%).	%% 使用的 API 版本与此版 OpAmp 不兼容（%%）。
+The library didn’t open a pairing for the invite.	音乐库未为此邀请开启配对。
+The server's owner turned this device away.	服务器所有者拒绝了此设备。
+The request expired. Start again.	请求已过期，请重新开始。
+Codes work only on the server’s own network. Its owner can let this device in from their OpAmp.	配对码只能在服务器所在的网络上使用。所有者可从其 OpAmp 中允许此设备加入。
+That code didn’t work. Ask for a new code.	该配对码无效，请获取新的配对码。
+That code didn’t work. Check the digits and try again.	该配对码不正确，请检查数字后重试。
+The server didn’t take the join code. It works once, for an hour, on a server nobody has joined yet.	服务器未接受加入码。加入码仅有效一次、有效期为 1 小时，且只能用于尚无用户加入的服务器。
+That isn't the code.	配对码不正确。
+That isn't the code. %% %% left.	配对码不正确，还剩 %% %% 次机会。
+The code expired or was used up. Start again for a new one.	配对码已过期或已使用，请重新获取。
+Try again in %% min.	请在 %% 分钟后重试。
+Try again later.	请稍后重试。
+This device has other requests to join waiting.	此设备还有其他等待中的加入请求。
+This device asked to join too often.	此设备请求加入过于频繁。
+The server is pairing other devices.	服务器正在与其他设备配对。
+%% stopped waiting for its code	%% 已停止等待配对码
+plex.tv took the code, but %% hasn't said it's linked yet	plex.tv 已接受代码，但 %% 尚未确认完成关联
+%% stopped answering	%% 已停止响应
+%% can join it again later.	%% 稍后可以再次加入。
+%% can't rename devices yet. Update it to rename them.	%% 尚不能重命名设备。请更新后再重命名。
+%%. Allow it at plex.tv instead	%%。请在 plex.tv 上允许它
+OpAmp Headless %% at %%	OpAmp Headless %%，位于 %%
+OpAmp Headless at %%	位于 %% 的 OpAmp Headless
+It plays from %%	它从 %% 播放
+As %%'s device	作为 %% 的设备
+Asks %% once it answers	%% 响应后会询问它
+Its settings say not to look for one (OPAMP_HEADLESS_SERVER=none), though it can still join one from here	其设置禁止查找服务器（OPAMP_HEADLESS_SERVER=none），但仍可从这里加入
+Sign in at plex.tv with the Plex account it plays for, and allow it. Allow it only if %% is your player	请使用它播放音乐所用的 Plex 账户登录 plex.tv 并允许它。仅当 %% 是你的播放器时才允许
+Enter this code at %%, signed in to the Plex account it plays for. Enter it only if %% is your player	请使用其播放音乐所用的 Plex 账户登录 %%，并输入此代码。仅当 %% 是你的播放器时才输入
+Enter this code at %%, signed in to the Plex account it plays for	请使用其播放音乐所用的 Plex 账户登录 %%，并输入此代码
+With nothing else to reach it, %% then shows under Set Up in Settings › Devices, where anyone on its network can set it up again.	如果没有其他方式可以连接，%% 会显示在「设置 › 设备」的「设置」下，同一网络中的任何人都可重新设置它

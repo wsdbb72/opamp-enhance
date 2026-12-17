@@ -1,0 +1,101 @@
+%% Your library, devices and settings stay as they are. It’s away for a minute while it starts again.	%% 正在重启，约一分钟后恢复。你的音乐库、设备和设置都保持不变。
+%% asks for more to sign you in.	%% 需要更多信息才能让你登录。
+%% forgets %%, and signing in again takes the code from %%'s log, or its owner's approval. %%'s library and your settings stay on %%.	%% 会忘记 %%。再次登录需要使用 %% 日志中的代码，或由所有者批准。%% 的音乐库和你的设置仍保留在 %% 上。
+%% knew another key for %%. That happens when %% is reset or set up again, but it’s also what someone between %% and %% would look like, so OpAmp stops here and sends nothing.	%% 保存的是 %% 的另一把密钥。%% 被重置或重新设置时会出现这种情况，但也可能意味着有人在 %% 与 %% 之间冒充一方，因此 OpAmp 会在此停止，不发送任何内容。
+%% stops playing from it, and %% is asked to remove it from the household. %%	%% 将停止从它播放，并请求 %% 将其从家庭中移除。%%
+%%’s Key Has Changed	%% 的密钥已更改
+%%’s Key Isn’t Tailscale’s	%% 的密钥并非 Tailscale 密钥
+%%’s libraries leave OpAmp, and getting them back takes a new invite from %%.	%% 的音乐库将从 OpAmp 中移除；要重新添加，需要再次获得 %% 的邀请。
+Checking %%…	正在检查 %%…
+Delete the Collection “%%”?	要删除收藏集「%%」吗？
+Delete the Folder “%%”?	要删除文件夹「%%」吗？
+Delete “%%” by %%?	要删除「%%」（%%）吗？
+Delete “%%”?	要删除「%%」吗？
+Discogs personal access token for %%	用于 %% 的 Discogs 个人访问令牌
+Do this only if you know %% was reset or set up again. Its new key is shown next, to check.	仅当你确认 %% 已被重置或重新设置时才这样做。接下来会显示它的新密钥，供你核对。
+Forget %% on %%?	要忘记 %% 上的 %% 吗？
+Forget the Key %% Knew for %%?	要忘记 %% 保存的 %% 密钥吗？
+It's at %%. Let in, it plays from %%, and the household can play on it. Let in only a player you set up.	它位于 %%。允许加入后，它会从 %% 播放，家庭中的成员也可以在其上播放。只允许你自己设置的播放器加入。
+It's at %%. Linking gives it a Plex sign-in of %%'s, as Plexamp has, so it can play from your Plex servers. Link only a player you set up.	它位于 %%。关联后，它会像 Plexamp 一样获得 %% 的 Plex 登录凭据，因此可以播放你的 Plex 服务器内容。只关联你自己设置的播放器。
+Its files are deleted from %%. It can’t be undone.%%	其文件将从 %% 中删除，且无法撤销。%%
+It’s off, and its folder is set aside as %%, beside where it was. Delete that folder once you’re sure you won’t need it.	它已关闭，原文件夹已放到原位置旁边并命名为 %%。确认不再需要后，可以删除该文件夹。
+Keep Your Library to %%?	要把音乐库保留在 %% 吗？
+Leave %%?	要离开 %% 吗？
+Let “%%” Join %% as %%'s Device?	允许「%%」作为 %% 的设备加入 %% 吗？
+Link “%%” to %%'s Plex Account?	要将「%%」关联到 %% 的 Plex 账户吗？
+Nothing on %% is shared with them after this.	此后，%% 上的任何内容都不会再与他们共享。
+OpAmp Server is off on %%%%	%%%% 上的 OpAmp Server 已关闭
+OpAmp signs in to %% and removes OpAmp Server there. Its folder is set aside, nothing deleted. Devices that haven’t followed your library to %% yet can’t find it by %% after that.	OpAmp 会登录 %% 并移除那里的 OpAmp Server。原文件夹会保留，不会删除任何内容。尚未将音乐库迁移到 %% 的设备，之后将无法再通过 %% 找到它。
+OpAmp turns it off and sets its folder aside, nothing deleted. Devices that haven’t followed your library to %% yet can’t find it by %% after that.	OpAmp 会将其关闭并保留原文件夹，不会删除任何内容。尚未将音乐库迁移到 %% 的设备，之后将无法再通过 %% 找到它。
+Opus %% kbps	Opus %% kbps
+Plex's apps stop finding it. plex.tv keeps listing it among the account's Authorized Devices until you remove it there.%%	Plex 应用将无法再找到它。在你前往 plex.tv 的「已授权设备」中手动移除之前，它仍会列在那里。%%
+Remove %% from %%?	要从 %% 中移除 %% 吗？
+Remove %% from Your Plex Home?	要从 Plex 家庭中移除 %% 吗？
+Remove %%?	要移除 %% 吗？
+Remove from %%	从 %% 移除
+Remove “%%” from Your Library?	要从音乐库中移除「%%」吗？
+Removing OpAmp Server from %%…	正在从 %% 移除 OpAmp Server…
+Settings for %%	%% 的设置
+Sign In to %%	登录 %%
+Sign Out of %% to Join %%?	要退出 %% 并加入 %% 吗？
+Sign in as one of its administrators. %%	请以其管理员身份登录。%%
+Stop Sharing %% with %%?	要停止将 %% 共享给 %% 吗？
+Tailscale lists other keys for %%, so what answers isn’t %%’s Tailscale SSH. OpAmp stops here and sends nothing.	Tailscale 列出了 %% 的其他密钥，因此应答方并不是 %% 的 Tailscale SSH。OpAmp 会在此停止，不发送任何内容。
+Tailscale signs you in to %%: no password needed. Your tailnet’s access controls say which users you may sign in as: root, or one that can use sudo.	Tailscale 会让你直接登录 %%，无需密码。你的 tailnet 访问控制决定可登录的用户：root，或具备 sudo 权限的用户。
+They keep %%.	他们仍可保留 %%。
+To sign in to it again, you’ll pair with the code from %%’s log, or its owner’s approval.	要再次登录，需要使用 %% 日志中的代码进行配对，或由所有者批准。
+Unlink %% from %%'s Plex Account?	要将 %% 从 %% 的 Plex 账户中取消关联吗？
+Updated to %%	已更新到 %%
+Used for artist bios, album credits, genres and styles on %%.	用于在 %% 上获取艺人简介、专辑制作人员、流派和风格。
+Your tailnet asks you to sign in to Tailscale again before going on to %%. Its page opened in your browser.	你的 tailnet 要求先重新登录 Tailscale，才能访问 %%。登录页面已在浏览器中打开。
+Your tailnet asks you to sign in to Tailscale again before going on to %%.%%	你的 tailnet 要求先重新登录 Tailscale，才能访问 %%。%%
+You’re signed in to %% here, so the code wasn’t used. Someone else can scan it.	你已在此处登录 %%，因此该代码未被使用。其他人仍可扫描它。
+sudo on %% asks for %%’s password, once, to install.	%% 上的 sudo 需要输入一次 %% 的密码，用于安装。
+sudo on %% asks for %%’s password, once, to remove it.	%% 上的 sudo 需要输入一次 %% 的密码，用于移除它。
+sudo on %% asks for %%’s password, once, to update it.	%% 上的 sudo 需要输入一次 %% 的密码，用于更新它。
+sudo on %% asks for %%’s password, once, %%.	%% 上的 sudo 需要输入一次 %% 的密码，%%
+Address of the %%	%% 的地址
+Added by %%	添加者：%%
+Play %%	播放 %%
+%% tracks	%% 首曲目
+%% by %%	%% — %%
+%% succeeded, %% failed	成功 %% 首，失败 %% 首
+Analyzing %%/%% tracks...	正在分析曲目 %% / %%…
+Analyzing 0/%% tracks...	正在分析曲目 0 / %%…
+Analyzing %%/%% tracks... Waiting for %% to answer	正在分析曲目 %% / %%… 等待 %% 响应
+Analyzed %% track%%	已分析 %% 首曲目%%
+Remove the Old Copy on %%?	要移除 %% 上的旧副本吗？
+Remove the Old Copy on %%	移除 %% 上的旧副本
+%% changes wait for your approval	有 %% 项更改等待你的批准
+Already in %%	已在 %% 中
+Couldn't add "%%" to %%	无法将「%%」添加到 %%
+Sign Out of %%	退出 %%
+Updating it to %%…	正在将其更新到 %%…
+Waiting for it to answer as %%…	正在等待它以 %% 身份响应…
+OpAmp Server on %% runs %% now. Your library, settings and devices are as they were.	%% 上的 OpAmp Server 现在运行 %%。你的音乐库、设置和设备均保持不变。
+The image on %% is the newest Docker can pull, so nothing changed. %% may not be published there yet: try again later.	%% 上的镜像已是 Docker 能拉取的最新版本，因此没有变化。%% 可能尚未发布到那里，请稍后再试。
+Resumes at %%	从 %% 继续
+Removed from %%	已从 %% 移除
+Made %%	于 %% 创建
+Pair with %%	与 %% 配对
+Saved "%%" to %%	已将「%%」保存到 %%
+Added "%%" to %%	已将「%%」添加到 %%
+Back to %%	返回 %%
+More Like "%%"	更多类似「%%」
+%% Mix	%% 混音
+Your Library Lives on %%	你的音乐库保存在 %%
+Your Music on %%	你在 %% 上的音乐
+Set Up Your Library on %%	在 %% 上设置你的音乐库
+Your Library on %%	你在 %% 上的音乐库
+Your library will live in OpAmp on %%.	你的音乐库将保存在 %% 上的 OpAmp 中。
+Where your library’s music is on %%.	你的音乐在 %% 上的位置。
+Works for 15 minutes, on 	有效期 15 分钟，适用于 
+Hearts	爱心
+16 beats (4 bars)	16 拍（4 小节）
+32 beats (8 bars)	32 拍（8 小节）
+8 beats (2 bars)	8 拍（2 小节）
+4 digits	4 位数字
+4–8 digits	4–8 位数字
+Change %% on every track	更改每首曲目的 %%
+Remove %%	移除 %%
+Your tailnet asks you to sign in to Tailscale again before going on to 	你的 tailnet 要求先重新登录 Tailscale，才能访问 

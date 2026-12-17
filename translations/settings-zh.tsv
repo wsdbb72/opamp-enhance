@@ -1,0 +1,351 @@
+AI	AI 功能
+Up next: 	接下来播放：
+Unlike	取消喜欢
+Like	喜欢
+No mix	无混音
+Shuffle on	随机播放已开启
+Shuffle off	随机播放已关闭
+Repeat off	关闭循环播放
+Repeat all	列表循环
+Repeat one	单曲循环
+Add to Favorites	添加到收藏
+In your library: go to %%	在音乐库中查看%%
+Playback device	播放设备
+Notifications for OpAmp are turned off in System Settings.	OpAmp 的通知已在系统设置中关闭。
+This build of OpAmp can't show notifications.	此版本的 OpAmp 无法显示通知。
+Your songs' producers, writers and featured artists, looked up on MusicBrainz, with photos and bios of the people credited from %%. OpAmp sends these sites your albums' and artists' IDs and the names of the articles and pictures it reads, and changes nothing in your files or in Plex	从 MusicBrainz 查找歌曲的制作人、创作者和客串艺人，并从%%获取相关人员的照片和简介。OpAmp 会将专辑与艺人的 ID 及所读取的文章和图片名称发送给这些网站。音乐文件和 Plex 中的数据不会被修改。
+Remove the credits looked up on MusicBrainz and the photos and bios found for the people they name, which are looked up again while Credits from MusicBrainz is on	删除从 MusicBrainz 查到的制作人员信息，以及相关人员的照片和简介。如果启用了「从 MusicBrainz 获取制作人员信息」，OpAmp 会重新查找这些资料。
+Deleting…	正在删除…
+Delete All	全部删除
+Auto follows the system	选择「自动」时跟随系统外观
+5-Star Rating	五星评分
+Hour	时
+Minute	分
+AM or PM	上午或下午
+Analysis on %%	在%%上分析
+Analyzing	正在分析
+Analyzes only between the times you choose%%, and waits for them otherwise.	只在你选择的时间段内分析%%，其他时间等待。
+From	从
+The start and end times can't be the same.	开始时间和结束时间不能相同。
+Finds tempo, key and energy for every track that doesn't have them yet, in the background%%. DJ sets are read from the middle.%% The count covers the servers and libraries turned on here, and a track on two servers counts twice.	在后台分析尚无数据的曲目，获取速度、调性和能量%%。DJ 混音集从中间开始分析。%%统计仅包含此处启用的服务器和音乐库。同一曲目在两台服务器上各有一份时，计为两首。
+ On servers you own, Plex analyzes the new tracks' sonic features too.	 在你自己的服务器上，Plex 也会分析新曲目的声音特征。
+Analyze Beat Grids for %%	为%%分析节拍网格
+Helps %% find the beat grids Beat Match mixes by, in the background while your %% is %%on the same network. %% makes them itself too: this gets new music and a new version of the analysis done sooner. Keeps to %%'s analysis: its pauses and hours.	帮助%%在后台生成节拍匹配所需的网格，条件是你的%%处于%%同一网络上。%%也能自行生成网格。此功能可加快新音乐和新版分析的处理，暂停和运行时间遵循%%的分析设置。
+Keeps analyzing while your %% runs on battery power, rather than waiting for it to be plugged in. Uses more battery.	当%%使用电池供电时继续分析，无需等待接通电源。这会增加耗电量。
+Saves tempo, key and energy to each track on servers you own, earlier results included, so your other devices don't analyze them again. Turn it on where the analysis runs. Each device still makes its own beat grids. Adds a style per track to Plex's style lists.	将速度、调性和能量写入你自己的服务器上的各首曲目，包含已有分析结果，避免其他设备重复分析。请在运行分析的设备上启用。各设备仍会生成自己的节拍网格。此功能会为 Plex 的风格列表添加逐曲风格。
+Allow	允许
+Turn Off	关闭
+Startup apps	启动应用
+Running	运行中
+Not running	未运行
+Running · version %%	运行中 · 版本%%
+Turned off	已关闭
+Turned off in %%	已在%%中关闭
+Keeps your library on %% up to date in the background, even while OpAmp is closed.	在后台更新%%上的音乐库，即使 OpAmp 已关闭。
+Check Access	检查访问权限
+Add the folders on %% where your music is.	添加%%上存放音乐的文件夹。
+This Computer	这台电脑
+This PC	这台电脑
+Other apps can't play on this device while OpAmp plays, and Windows' mixer, volume and effects are bypassed. It plays in its highest bit depth, at each track's rate with Sample Rate Matching, and OpAmp lets go of it a few seconds into a pause	OpAmp 播放期间，其他应用无法使用此设备，且音频绕过 Windows 混音器、音量控制和效果。播放使用设备支持的最高位深。启用采样率匹配时使用每首曲目的采样率。暂停几秒后，OpAmp 会释放设备。
+OpAmp plays straight to this device's sound card, bypassing the sound server, at each track's rate with Sample Rate Matching. Other apps can't play on the card until OpAmp lets go of it, a few seconds into a pause	OpAmp 直接向此设备的声卡输出音频，绕过声音服务器。启用采样率匹配后使用每首曲目的采样率。暂停几秒并释放声卡后，其他应用才可使用声卡。
+Other apps can't play on this device while OpAmp plays, and macOS's mixer is bypassed. OpAmp lets go of it a few seconds into a pause	OpAmp 播放期间会独占此设备，并绕过 macOS 混音器。暂停几秒后，OpAmp 会释放设备。
+OpAmp plays straight to this driver, bypassing Windows' mixer, volume and effects, at each track's rate with Sample Rate Matching. ASIO has no volume of its own, so the volume slider sets OpAmp's. OpAmp lets go of the driver a few seconds into a pause	OpAmp 直接向此驱动程序输出音频，绕过 Windows 混音器、音量控制和效果。启用采样率匹配后，使用每首曲目的采样率。ASIO 没有单独的音量，因此滑块调节的是 OpAmp 音量。暂停几秒后会释放驱动程序。
+Sends DSD to the DAC as it is, inside PCM. Turn it on only for a DAC that plays DoP. DSD plays this way %%, %%, and not with Sweet Fade or Beat Match; otherwise it's converted to PCM	将 DSD 原样封装在 PCM 中发送给 DAC。仅当 DAC 支持 DoP 时启用。需要满足%%、%%，并关闭智能交叉淡化和节拍匹配，才能这样播放 DSD。其他情况下会转换为 PCM。
+at 100% volume or with Device Volume on	音量为 100% 或已启用设备音量
+with Loudness Leveling off on the device casting to it	投放端已关闭响度均衡
+with Sample Rate Matching on and no leveling or equalizer	已启用采样率匹配，且未启用响度均衡或均衡器
+The volume slider moves the sound card's own volume, so tracks reach it unchanged at any volume	音量滑块直接调节声卡的音量，因此音频以原样传送到声卡。
+The volume slider moves this device's own volume, as Windows' volume does, so tracks reach it unchanged at any volume	音量滑块和 Windows 音量控制一样直接调节设备音量，因此音频以原样传送到设备。
+The volume slider moves this device's own volume, as the volume keys do, so tracks reach it unchanged at any volume	音量滑块和音量键一样直接调节设备音量，因此音频以原样传送到设备。
+The volume slider moves the sound card's own volume, so tracks reach it unchanged at any volume. Other apps playing on the card play at that volume too	音量滑块直接调节声卡音量，因此音频以原样传送到声卡。使用同一声卡的其他应用也会以此音量播放。
+Up to DSD	最高支持 DSD 
+Only needed where the server doesn’t announce itself on the player’s network. Port 4540 unless named	仅在服务器未在播放器所用网络上广播时需要填写。未指定端口时使用 4540。
+Join	加入
+Measured by %%	由%%测量
+Search device presets	搜索设备预设
+Click to add • Right-click to delete • Scroll for Q	单击添加，右键删除，滚动调节 Q 值
+Preamp: 	前级增益：
+The player	播放器
+Unlink	解除关联
+Leave	退出
+Enter	输入
+Plexamp, and OpAmp signed in to Plex, can play on it	使用 Plexamp 或已登录 Plex 的 OpAmp 即可在该设备上播放。
+Link it to a Plex account, and Plexamp and OpAmp signed in to Plex can play on it	关联 Plex 账户后，即可从 Plexamp 或已登录 Plex 的 OpAmp 向该设备播放。
+It can play from an OpAmp Server too, once the server's owner lets it in	经服务器所有者批准加入后，该设备也可从 OpAmp Server 播放。
+Finding it among this account's players. If it was linked to another Plex account, it shows there instead	正在此账户的播放器中查找。如果设备已关联其他 Plex 账户，它会显示在那个账户下。
+It's listed under Players in a moment	稍后会出现在播放器列表中。
+Last checked %%.	上次检查：%%。
+Files are checked as a computer analyzes your library, or by an OpAmp server that checks its own.	电脑分析音乐库时会检查文件。OpAmp Server 也可以检查自己的文件。
+Start Checks	开始检查
+Resume Checks	继续检查
+Pause Checks	暂停检查
+No files checked yet	尚未检查任何文件
+Copies across your libraries	各音乐库中的副本
+All Libraries	全部音乐库
+Library Health checks these libraries and lists what it finds in them.	音乐库健康检查会扫描这些音乐库并列出发现的问题。
+Invite by email or Plex username	通过邮箱或 Plex 用户名发送邀请
+Invite	邀请
+Can download	可以下载
+Only you can listen	仅你可以收听
+Every library	所有音乐库
+No music libraries	没有音乐库
+What You Hear	收听内容
+Tidying Up	整理
+Beat Match	节拍匹配
+Transitions don't reach %%, which goes from track to track its own way	%%使用其自身的曲目过渡方式，此设置对它无效。
+Auto Mix needs Beat Match - picking another transition turns Auto Mix off	自动混音需要节拍匹配。选择其他过渡方式会关闭自动混音。
+Turning it off goes back to %%	关闭后恢复为%%。
+A song on several servers or albums plays from its best copy, so a playlist's MP3 plays from the album's FLAC. Off, every list plays the copies it lists, and an album the version picked on its page	同一首歌在多个服务器或专辑中有副本时，播放音质最佳的版本。例如，播放列表中的 MP3 可改为播放专辑里的 FLAC。关闭后，列表和专辑将播放各自选定的版本。
+Hold the incoming track at the outgoing track's tempo so the beats stay locked for the whole mix, easing back to its own tempo as it takes over. Pitch is preserved	让下一首曲目先匹配当前曲目的速度，使混音期间节拍保持同步，再逐渐恢复到自身速度。音高保持不变。
+Mix from one track of an album into the next, and let Auto Mix reorder them. Off, an album plays in order without gaps, compilations by Various Artists still mix	混合专辑中相邻曲目，并允许自动混音重新排序。关闭后，专辑按原顺序无缝播放，多艺人合辑仍可混音。
+Tight (±3%)	严格（±3%）
+Normal (±8%)	标准（±8%）
+Loose (±15%)	宽松（±15%）
+Its sound card, name, Plex link and updates are on its page in Devices	可在「设备」中打开该播放器的页面，管理声卡、名称、Plex 关联和更新。
+Set the output device to each track's sample rate, and to at least 24-bit	让输出设备匹配每首曲目的采样率，并使用至少 24 位的位深。
+Set the output device to each track's sample rate. Windows needs Exclusive Mode on for the device to change its rate	让输出设备匹配每首曲目的采样率。Windows 上需要开启独占模式才能更改设备采样率。
+Send each track at its own sample rate, which the sound server plays or converts	以曲目自身的采样率发送音频，由声音服务器播放或转换。
+Avoid resampling by matching output to source rate	让输出采样率与音源一致，以避免重新采样。
+Disabled while using %%	使用%%时不可用。
+Always on with %%, which plays two tracks at once in one format	使用%%时始终启用，以同一格式同时播放两首曲目。
+Surround and Dolby Atmos tracks play around you.	以环绕声播放环绕音轨和杜比全景声音轨。
+When off, they play in stereo	关闭时以立体声播放。
+With %% every track plays in stereo	使用%%时，所有曲目都以立体声播放。
+Always on with Beat Match, so both tracks in a mix meet at the same level	节拍匹配时始终开启，使混音中的两首曲目具有相近的响度。
+8-point sinc (balanced)	8 点 sinc（均衡）
+16-point sinc (high quality)	16 点 sinc（高音质）
+32-point sinc (audiophile)	32 点 sinc（最高音质）
+Choose Make Available Offline in an album's, playlist's or song's menu to keep it on this device	在专辑、播放列表或歌曲的菜单中选择「设为离线可用」，即可保存到这台设备。
+Choose Make Available Offline in an album's, playlist's or song's menu to keep it on this device.	在专辑、播放列表或歌曲的菜单中选择「设为离线可用」，即可保存到这台设备。
+ • Waiting for Wi-Fi	 · 正在等待 Wi-Fi
+ • Waiting for a connection	 · 正在等待网络连接
+Removing…	正在移除…
+Clearing...	正在清除…
+Change details such as titles, artists and genres, and collections. You approve each edit in OpAmp.	修改标题、艺人、流派和收藏集等信息。每项修改均需在 OpAmp 中批准。
+Nothing yet. What AI apps change in your library shows here, with Undo.	暂无记录。AI 应用对音乐库的更改会显示在这里，也可在这里撤销。
+An AI app sees what it asks OpAmp for: the titles, artists, albums, years and genres in your library and your playlists, and with Listening, what you've played and your ratings. It never sees your account, servers, passwords or files.	AI 应用可以请求读取音乐库和播放列表中的标题、艺人、专辑、年份和流派。启用「收听记录」后，还可以读取播放记录和评分。账户、服务器、密码和文件不会共享给 AI 应用。
+What an app sees goes to the company behind its AI model, under that company's terms. Apps that run their model on this computer, such as LM Studio and Ollama, keep it here.	应用读取的信息会按 AI 模型提供商的条款发送给该提供商。LM Studio、Ollama 等在本机运行模型的应用会将信息保留在本机。
+Edits, collection changes and playlist deletions go through without your approval. You can still undo each one in Activity.	编辑、收藏集更改和播放列表删除无需批准。仍可在「活动」中逐项撤销。
+Anthropic API Key	Anthropic API 密钥
+OpenAI API Key	OpenAI API 密钥
+Choose who answers OpAmp's AI features.	选择由哪项服务处理 OpAmp 的 AI 请求。
+Optional: without one, %% answers through %%.	可选。留空时，%%会通过%%处理请求。
+Needed to use it.	使用此服务时必须填写。
+ Get one at	 获取地址：
+Looking for models…	正在查找模型…
+Checks that Lidarr answers at this address with this key	使用此密钥检查 Lidarr 能否在该地址响应。
+Testing…	正在测试…
+Couldn't connect. Check the URL and API key	无法连接。请检查网址和 API 密钥。
+The URL of your Lidarr instance (e.g., http://localhost:8686)	Lidarr 实例的网址，例如 http://localhost:8686。
+Found in Lidarr under Settings → General → Security	可在 Lidarr 的「设置 → 通用 → 安全」中找到。
+Audio quality for downloaded albums	选择下载专辑的音质要求。
+Which releases to include (standard, comprehensive, etc.)	选择包含哪些发行版本，例如标准或完整版。
+Scrobble Through %%	通过%%记录播放
+Waiting for you to allow OpAmp in your browser…	正在等待你在浏览器中授权 OpAmp…
+Connected as 	已连接，账户：
+Connect your Last.fm account for scrobbling and personalized recommendations	连接 Last.fm 账户以记录播放并获取个性化推荐。
+Report your listening activity to Last.fm	向 Last.fm 提交收听记录。
+Report your listening activity to Last.fm. %% to be sent.	向 Last.fm 提交收听记录。待提交：%%。
+Connect your Spotify account to import its playlists	连接 Spotify 账户以导入播放列表。
+Import playlists from your Spotify account. Create a free app at	从 Spotify 账户导入播放列表。在以下网站创建免费应用：
+, then add this Redirect URI to it and paste the app's Client ID below.	。然后添加此重定向 URI，并在下方粘贴应用的客户端 ID。
+Copied	已复制
+Copy	复制
+Spotify app Client ID...	Spotify 应用客户端 ID…
+City	城市
+Cities	城市
+Couldn't search for cities. Check your connection.	无法搜索城市，请检查网络连接。
+Show an artist's upcoming concerts on their page, with links to the tickets	在艺人页面显示即将举行的演唱会和购票链接。
+Not set	未设置
+Locating…	正在定位…
+Use Current Location	使用当前位置
+Ticketmaster Personal API Key	Ticketmaster 个人 API 密钥
+Optional. Concerts come from Ticketmaster with OpAmp's own key; with yours they don't share its daily limit.	可选。演唱会信息默认使用 OpAmp 的密钥从 Ticketmaster 获取。填写自己的密钥后，可使用自己的每日配额。
+ Get your API key from	 密钥获取地址：
+fanart.tv Personal API Key	fanart.tv 个人 API 密钥
+Optional. Artist logos and photos come from fanart.tv; with your own key, those added this week show up too.	可选。艺人标志和照片来自 fanart.tv。填写自己的密钥后，还可显示本周新增的图片。
+YouTube API Key	YouTube API 密钥
+Optional. Music videos come from artists' best-known videos and their channels' latest; with a key, every video on their channels.	可选。默认显示艺人最知名的音乐视频及其频道的最新视频。填写密钥后可查询频道中的全部视频。
+ Create a free key for the YouTube Data API at	 可在以下位置免费创建 YouTube Data API 密钥：
+Artist logos from 	艺人标志来自
+Music videos from	音乐视频来自
+. City search by	。城市搜索由以下服务提供：
+Last synced: 	上次同步：
+Clear Cache	清除缓存
+Exporting...	正在导出…
+Export	导出
+Once a month, tells OpAmp’s developer this copy is in use, with its version, system, account type, rough library size, which features are on and whether it’s a new install. No name, account or device ID is sent, and nothing about what you listen to.	每月向 OpAmp 开发者发送一次使用统计，包括版本、系统、账户类型、音乐库的大致大小、已启用的功能，以及是否为首次安装。不会发送姓名、账户或设备 ID，也不会发送收听内容。
+Shares your Plex name, username, picture and account ID with OpAmp’s developer, who can then give you features before they’re released. Turning it off deletes your name, username and picture; features you were given stay on. Nothing about your music is shared.	与 OpAmp 开发者共享你的 Plex 名称、用户名、头像和账户 ID，以便提前获得尚未发布的功能。关闭后会删除你的名称、用户名和头像，已开通的功能仍可使用。不会共享音乐信息。
+Show frame rate, dropped frames and clock corrections on the beat grid strip, to tell rendering hitches from engine snaps	在节拍网格上显示帧率、掉帧及时间校正，以区分界面卡顿和音频引擎校正。
+Reach OpAmp Servers at Their Away Address Only	仅使用外网地址连接 OpAmp 服务器
+Passes each server's home network address by, as away from home, to check its away address (Settings › Server).	跳过服务器的局域网地址，模拟外出访问，以检查在「设置 › 服务器」配置的外网地址。
+Fetching…	正在获取…
+Fetch Now	立即获取
+Update Checks	更新检查
+Loading from GitHub…	正在从 GitHub 加载…
+Installs This Month	本月安装量
+Installs Last Month	上月安装量
+New This Month	本月新增
+Installs by Month	每月安装量
+Features On	已启用的功能
+Under 1,000 tracks	少于 1,000 首曲目
+Over 50,000	超过 50,000 首
+Not reported	未上报
+Live Radio Favorites	收藏的直播电台
+Early Features On	已开启抢先功能
+Active	活跃
+People	用户
+With Access	有访问权限
+Everyone Else	其他用户
+Find someone	查找用户
+Sign in to Plex to see who has it.	登录 Plex 后查看哪些用户已获得权限。
+with the volume all the way up	音量已调到最大
+at 100% volume	音量为 100%
+On AirPods and Beats, choose Off, Fixed or Head	使用 AirPods 或 Beats 时，可在播放期间打开
+Tracked in Control	控制中心，选择「关闭」「固定」或
+Center while a track plays	「头部跟踪」。
+On headphones, turn on spatial sound (Windows	使用耳机时，请在 Windows 声音设置中打开空间音效（Windows
+Sonic or Dolby	Sonic 或 Dolby
+Atmos for Headphones) in Windows' sound settings	Atmos for Headphones）。
+Dolby and DTS tracks then go to your receiver as they are, Dolby Atmos included, and your receiver sets their volume	届时，杜比和 DTS 音轨（包括杜比全景声）会原样发送到功放，由功放调节音量。
+Surround & Dolby Atmos is off, so they play in stereo	环绕声与杜比全景声已关闭，这些音轨将以立体声播放。
+Sends Dolby and DTS tracks to your receiver as they are, for it to decode, Dolby Atmos and DTS:X included. It takes %%. While one of them plays, your receiver sets the volume, and OpAmp's equalizer, leveling, Sweet Fade and Beat Match leave it as it is. Off, they play as other surround tracks do, at OpAmp's volume	将杜比和 DTS 音轨（包括杜比全景声和 DTS:X）原样传给功放，由功放解码。功放支持%%。播放这些音轨时，音量由功放控制，OpAmp 的均衡器、响度均衡、智能交叉淡化和节拍匹配不处理音频。关闭此功能时，音轨按其他环绕音轨的方式播放，由 OpAmp 控制音量。
+What updates it isn’t OpAmp’s installer	此安装使用的更新方式与 OpAmp 安装器不一致。
+Another server answers there now	该地址目前由另一个服务器响应。
+Your library can’t move to a PC yet	暂时无法将音乐库迁移到 PC。
+Your devices reach your library on your network now. Only This Computer keeps it to %% again; your devices stay paired.	你的设备现在可以通过局域网访问音乐库。选择「仅这台电脑」可恢复为仅%%可访问，设备仍保持配对。
+Keep your library to %%? Your phones, computers and speakers can’t reach it until you add a device again. They stay paired, so they reach it again then.	要把音乐库限制为仅%%可访问吗？重新添加设备之前，手机、电脑和扬声器将无法访问。它们会保持配对，之后可重新连接。
+Turn off your library? OpAmp can’t play your music or add new music until you turn it on again.	要关闭音乐库吗？重新开启之前，OpAmp 无法播放或添加音乐。
+Remove “%%” from your library? Its songs leave your library. The files stay where they are.	要从音乐库移除「%%」吗？其中的歌曲将从音乐库移除，原始文件保留在原处。
+OpAmp Headless plays from Plex through the sound card or DAC of a Raspberry Pi, a mini PC or an old laptop.	OpAmp Headless 可通过树莓派、迷你电脑或旧笔记本的声卡或 DAC 播放 Plex 音乐。
+ Choose one, and OpAmp installs it over SSH and links it to Plex.	 选择一台设备后，OpAmp 会通过 SSH 安装并关联 Plex。
+Or run this on it.	也可以在那台设备上运行以下命令。
+Run this on that computer.	请在那台电脑上运行以下命令。
+ It then shows up under Set Up, ready to link to Plex.	 然后它会显示在「设置」中，可在此关联 Plex。
+Checks once a day and installs a new version by itself. A version that doesn’t start is set aside.	每天检查一次更新并自动安装。无法启动的版本将被停用。
+A code that pairs a phone with your library as you	用此代码以你的身份将手机与音乐库配对。
+Not used yet	尚未使用
+Quit and reopen Claude to use OpAmp.	退出并重新打开 Claude，即可使用 OpAmp。
+Claude Code has OpAmp in new sessions.	可在 Claude Code 的新会话中使用 OpAmp。
+In LM Studio's chats, turn on OpAmp under Integrations.	在 LM Studio 聊天中，通过「集成」启用 OpAmp。
+Runs models on this computer for OpAmp's own AI features. It can't use OpAmp's tools.	在此电脑上运行模型，为 OpAmp 的 AI 功能提供支持。它无法调用 OpAmp 工具。
+No longer found on this computer	此电脑上已找不到该应用。
+On this computer	在这台电脑上
+Undone	已撤销
+Waits for your approval	等待批准
+You declined it	你已拒绝
+Waits for its server	等待服务器
+It may or may not have been made	尚无法确认更改是否成功。
+Approved	已批准
+An AI app	AI 应用
+Let %% use OpAmp	允许%%使用 OpAmp
+AI apps can't reach OpAmp: %%	AI 应用无法连接 OpAmp：%%
+OpAmp isn't allowed to use your location. Allow it in System Settings, or search for your city.	OpAmp 尚未获得定位权限。请在系统设置中授权，或搜索你的城市。
+Location Services is off on this Mac. Turn it on in System Settings, or search for your city.	这台 Mac 的定位服务已关闭。请在系统设置中开启，或搜索你的城市。
+Location Services is restricted on this Mac. Search for your city instead.	这台 Mac 的定位服务受限。请搜索你的城市。
+Your Mac couldn't tell where it is. Search for your city instead.	这台 Mac 无法确定当前位置。请搜索你的城市。
+Your Mac couldn't tell where it is in time. Try again, or search for your city.	定位超时。请重试，或搜索你的城市。
+This build of OpAmp can't ask for your location. Search for your city instead.	此版本的 OpAmp 无法请求定位权限。请搜索你的城市。
+Paste your user token from	请粘贴你的用户令牌，获取地址：
+. Connect it again with a new token.	。请使用新令牌重新连接。
+. Sign in again to send your plays.	。请重新登录，以便上传播放记录。
+Let %% scrobble your plays of its music, from every device	允许%%记录你在所有设备上播放其音乐的记录。
+No one yet. Turn someone on below to let them in.	暂无用户。可在下方开启相应用户的权限。
+Heard from in the last 31 days	最近 31 天内有活动
+People you’ve let in	你已授权的用户
+People who chose to be named to you, each main Plex account once	选择向你公开身份的用户，每个主要 Plex 账户仅显示一次。
+No one else is signed in to OpAmp with Early Features on.	没有其他用户已登录 OpAmp 并开启抢先功能。
+No counts yet. They start with the first release that has the count, from people who leave it on.	暂无统计。首个支持统计的版本发布后，将统计启用了此功能的用户。
+No counts this month yet.	本月暂无统计。
+This Plex account isn’t the flags’ admin.	当前 Plex 账户没有管理功能开关的权限。
+Sign in to change the feature flags	登录后可修改功能开关。
+Sign in to Plex to see the count.	登录 Plex 后查看统计数据。
+Sign in to Plex as the flags’ admin to see the count.	使用管理功能开关的 Plex 账户登录，以查看统计数据。
+How many copies are in use, and what with	查看使用量及功能使用情况。
+Nothing in this build waits behind a flag.	此版本没有通过功能开关控制的待发布功能。
+Per Track	逐曲
+Per Album	按专辑
+Track Gain	曲目增益
+Album Gain	专辑增益
+Shuffle	随机播放
+Repeat	循环播放
+Queue Only the Song You Play	仅将所选歌曲加入队列
+Clear Cache	清除缓存
+Manage your servers	管理服务器
+Track Genre	曲目流派
+Track Mood	曲目情绪
+Track Date Added	曲目添加日期
+Track Last Played	曲目上次播放时间
+Track Last Rated	曲目上次评分时间
+Track Last Skipped	曲目上次跳过时间
+Album Genre	专辑流派
+Album Style	专辑风格
+Album Mood	专辑情绪
+Album Collection	专辑收藏集
+Album Record Label	专辑唱片厂牌
+Album Year	专辑年份
+Album Decade	专辑年代
+Album Release Date	专辑发行日期
+Album Plays	专辑播放次数
+Album Date Added	专辑添加日期
+Album Last Played	专辑上次播放时间
+Artist Genre	艺人流派
+Artist Style	艺人风格
+Artist Mood	艺人情绪
+Artist Collection	艺人收藏集
+Artist Country	艺人国家或地区
+Artist Rating	艺人评分
+Artist Date Added	艺人添加日期
+Artist Last Played	艺人上次播放时间
+%% runs here, at port %%. This Mac is its owner; its music folders are chosen in OpAmp Server.	%%在本机的%%端口运行。这台 Mac 是其所有者。请在 OpAmp Server 中选择音乐文件夹。
+%% didn't get a code from plex.tv. Try again in a moment	%%未能从 plex.tv 获取代码。请稍后重试。
+The code expired before OpAmp could enter it	OpAmp 尚未输入，代码便已过期。
+OpAmp isn't signed in to plex.tv here, so the code is entered there	此处的 OpAmp 尚未登录 plex.tv，请在 plex.tv 输入代码。
+Couldn’t load device presets. Check your connection.	无法加载设备预设。请检查网络连接。
+Couldn’t load this preset. Check your connection and try again.	无法加载此预设。请检查网络连接后重试。
+No device presets match “%%”.	没有符合「%%」的设备预设。
+And %% more. Keep typing to narrow them down.	另有%%项。继续输入以缩小范围。
+Set preamp to %% dB	将前级增益设为 %% dB
+Plays from it as %%'s device	以%%的设备身份从该服务器播放。
+It joins %% as %%'s device, let in from here	此设备将以%%服务器上%%的设备身份加入，授权可在此完成。
+Analyzes tracks for Beat Match while nothing plays, one at a time, and saves their beat grids to %% for the household's devices	空闲时逐首分析曲目以支持节拍匹配，并将节拍网格保存到%%，供家庭设备使用。
+Plays from %%	从%%播放
+Asking %% to Let It In	正在请求加入%%
+Plex is turned off on this player (OPAMP_HEADLESS_PLEX=false)	此播放器已关闭 Plex（OPAMP_HEADLESS_PLEX=false）。
+Linked to %%	已关联%%
+Once it's linked to %%'s Plex account, Plexamp and OpAmp signed in to Plex can play on it	关联%%的 Plex 账户后，Plexamp 和已登录 Plex 的 OpAmp 就能向它播放。
+%% isn't linked to Plex or joined to an OpAmp Server yet, so nothing can play on it. Set it up either way, and it's listed with your players	%%尚未关联 Plex 或加入 OpAmp Server，因此暂时无法播放。完成任一配置后，它就会出现在播放器列表中。
+It asks %% to let it in, and the server's owner allows it on one of their devices	此设备会向%%申请加入，服务器所有者可以在自己的设备上批准。
+Mark as Not Fine	标记为有问题
+Mark as Fine	标记为无问题
+Undo failed partway: %%	撤销未能全部完成：%%
+Downloads, not people. Each copy checks for updates at launch and every 2 hours, counted against the newest release at the time, and Windows and Linux updates download the installer or package.	这是下载量统计。每个安装实例会在启动时及之后每两小时检查更新，按当时的最新版本计数。Windows 和 Linux 的更新会下载安装程序或软件包。
+Each copy counts once a month, signed in, with the switch on. Anyone can send a count, so read it as an estimate. A copy’s first count marks it new, so everyone already using OpAmp counts as new in the first month.	已登录且开启此功能的安装实例每月计数一次。任何人都可以上报，因此数据仅供估算。首次上报视为新增，所以首月已在使用的实例也会计入新增量。
+Turned On	已开启
+No one is called “%%”.	没有找到名为「%%」的用户。
+And %% more. Search to find them.	还有%%位用户，可以通过搜索查找。
+On %%	在%%
+%%'s Household	%%的家庭
+Allow it here, as the server's owner, or in OpAmp on one of the owner's devices, where the request shows these letters	服务器所有者可以在此批准，或在自己的设备上打开 OpAmp，核对请求显示的字母后批准。
+Allow it in OpAmp on one of the server owner's devices, where the request shows these letters	请在服务器所有者的设备上打开 OpAmp，核对请求显示的字母后批准。
+Allow it in OpAmp on one of the server owner's devices	请在服务器所有者的设备上打开 OpAmp 并批准。
+Asks the first OpAmp Server that announces itself on this network	向此网络上第一个广播的 OpAmp Server 申请加入。
+The server's owner turned it away. It plays for Plex alone	服务器所有者拒绝了请求，目前只能播放 Plex 音乐。
+It was removed from the server's household. It plays for Plex alone	此设备已从服务器家庭中移除，目前只能播放 Plex 音乐。
+It plays for Plex alone until it joins an OpAmp Server	加入 OpAmp Server 前，只能播放 Plex 音乐。
+Sign in at plex.tv with the Plex account it plays for, and allow it	在 plex.tv 登录用于播放的 Plex 账户并授权该设备。
+This Mac is its owner	这台 Mac 是其所有者
+Shown on the Device	设备上显示的内容
+Not the copy that plays	不是当前用于播放的副本
+More for %%	%%的更多项目
+Another copy with it: 	其他含有此曲目的副本：
+Last.fm stopped accepting OpAmp's sign-in for 	Last.fm 已不再接受 OpAmp 对此账户的登录：
+ListenBrainz stopped accepting the token for 	ListenBrainz 已不再接受此账户的令牌：
+It's listed under Players in a moment	稍后会显示在「播放器」中。
+Runtime Version	运行时版本
+Immediately	立即
+Never	从不
+Playback History	播放历史
+Clear Download Cache	清除下载缓存
+Clear Cover Cache	清除封面缓存
+Save Changes	保存更改

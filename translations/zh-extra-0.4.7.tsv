@@ -1,0 +1,350 @@
+Discogs developer settings	Discogs 开发者设置
+Discogs personal access token	Discogs 个人访问令牌
+Discogs stopped accepting the token	Discogs 已不再接受该令牌
+Every file of the album is deleted from your server. It can’t be undone.	专辑中的所有文件都会从你的服务器删除，且无法撤销。
+It can’t be undone.	此操作无法撤销。
+It stops reaching the server at once, and joins again only with the owner’s approval	它会立即断开与服务器的连接，之后必须经所有者批准才能重新加入
+It stops reaching the server at once, and joins again only with the owner’s approval.	它会立即断开与服务器的连接，之后必须经所有者批准才能重新加入。
+It stops working for everyone who has it, and requests you haven’t answered go with it.	所有持有该链接的人都会立即无法使用，尚未处理的请求也会一并失效。
+Its playlists stay, outside any folder.	其中的播放列表会保留，但不属于任何文件夹。
+Its songs leave your library. The files stay where they are.	其中的歌曲会从音乐库移除，但文件仍保留在原处。
+Joined	已加入
+Keeps analyzing on battery power, rather than waiting until the computer is plugged in for a backlog of more than 500 songs. New music is always analyzed at once.	使用电池时仍会继续分析，而不会在待分析曲目超过 500 首时等到接通电源后再处理。新音乐始终会立即分析。
+Last Seen	上次出现
+Nothing to Update Yet	暂无可更新的内容
+OpAmp can’t play your music or add new music until you turn it on again.	在重新开启之前，OpAmp 无法播放你的音乐，也无法添加新音乐。
+Optional. Paste a personal access token from 	可选。请粘贴来自以下位置的个人访问令牌：
+Opus	Opus
+Paste a personal access token from 	粘贴来自以下位置的个人访问令牌：
+Personal Access Token	个人访问令牌
+Personal access token...	个人访问令牌…
+Player Settings	播放器设置
+Profile	用户档案
+Remove the Card’s Link?	要移除卡片的链接吗？
+Signing in with Tailscale…	正在通过 Tailscale 登录…
+The profile is deleted, with its playlists, plays and history.	该用户档案及其播放列表、播放记录和历史记录都会被删除。
+Their devices stop reaching the server at once. What they played stays in the server’s history.	他们的设备会立即断开与服务器的连接，但已播放的记录仍保留在服务器历史中。
+Their own Plex account stays.	他们自己的 Plex 账户不受影响。
+Turn Off Your Library?	要关闭你的音乐库吗？
+Turn on Credits from MusicBrainz in General to fetch artist bios.	请在「通用」中开启「MusicBrainz 制作人员信息」以获取艺人简介。
+Update	更新
+Update 	更新 
+Used for artist bios when Wikipedia has no article.	用于在 Wikipedia 没有条目时获取艺人简介。
+Waiting for Tailscale…	正在等待 Tailscale…
+Your phones, computers and speakers can’t reach it until you add a device again. They stay paired, so they reach it again then.	在你重新添加设备之前，手机、电脑和扬声器将无法访问它。设备仍保持配对，重新添加后即可恢复访问。
+sudo didn’t take that password. Try it again.	密码未被 sudo 接受，请重试。
+ Ask the server owner to reconnect it.	 请让服务器所有者重新连接它。
+ Connect again with a new token.	 请使用新令牌重新连接。
+ as 	 作为 
+ for 	 用于 
+ for artist bios when Wikipedia has no article.	 用于在 Wikipedia 没有条目时获取艺人简介。
+ for artist bios, album credits, genres and styles on 	 用于在以下位置获取艺人简介、专辑制作人员、流派和风格：
+ to use a Discogs personal access token.	 使用 Discogs 个人访问令牌。
+Couldn't reach 	无法连接到 
+Unknown Artist	未知艺人
+Unknown Album	未知专辑
+Unknown Author	未知作者
+Unknown Track	未知曲目
+No track playing	没有正在播放的曲目
+Create	创建
+Value	值
+Selected	已选择
+Go Back	返回
+I Removed It	我已移除
+Forget Key	忘记密钥
+Link	关联
+Offline	离线
+Progress	进度
+Sections	分区
+Size	大小
+Smart	智能
+Smart Playlist	智能播放列表
+Sort	排序
+Unchanged	未更改
+Sign In	登录
+New PIN	新 PIN
+Show Code	显示代码
+Show Another Code	显示另一个代码
+Next Page	下一页
+Previous Page	上一页
+Like ( ⌘L )	喜欢（⌘L）
+Unlike ( ⌘L )	取消喜欢（⌘L）
+Search albums, artists, tracks...	搜索专辑、艺人、曲目…
+Tracks you play will show up here	你播放的曲目会显示在这里
+Preparing shuffle...	正在准备随机播放…
+Joining your library…	正在加入音乐库…
+Loading libraries…	正在加载音乐库…
+Checking…	正在检查…
+Analyzing...	正在分析…
+Analyzing the whole track…	正在分析整首曲目…
+Adding...	正在添加…
+Adding…	正在添加…
+Adding	正在添加
+Open Tailscale’s Page	打开 Tailscale 页面
+Tailscale Wants to Check It’s You	Tailscale 需要验证你的身份
+Back 30 Seconds	后退 30 秒
+Shuffle Albums	随机播放专辑
+Create on	创建于
+Analyzed	已分析
+All Servers	所有服务器
+Add Image	添加图片
+Change Cover	更换封面
+Change Collection	更换收藏集
+Change Playlist	更换播放列表
+Change…	更改…
+Changes	更改
+Check Again	再次检查
+Check	检查
+Browse the Library	浏览音乐库
+Artwork Choices	选择封面
+Approve	批准
+Approve This Change?	批准这项更改吗？
+Analyze	分析
+Available on Lidarr	在 Lidarr 中可用
+Add to Lidarr	添加到 Lidarr
+Asking	正在请求
+Ask	请求
+Asked	已请求
+Accepted	已接受
+Added	已添加
+Alert	提醒
+All the rules, or any of them; all when left out	满足全部规则或任一规则；留空表示全部
+A rule: {field, operator, value}	规则：{字段, 运算符, 值}
+A change waits for your approval	有一项更改等待你的批准
+Add rule	添加规则
+Add group	添加分组
+AirPlay	AirPlay
+AutoEQ	AutoEQ
+Bit-perfect	位精确
+Blend	混合
+Busy	忙碌
+Can't tell yet	暂时无法确定
+Cast	投放
+Casting	正在投放
+Center	居中
+Cancel timer	取消定时器
+Checkbox	复选框
+Checked	已勾选
+Analytics	分析数据
+Activate	激活
+Add to...	添加到…
+Adjusting	调整中
+All servers (	所有服务器（
+An error occurred	发生错误
+Analysis Failed	分析失败
+Ask 	请求 
+Choose a rating…	选择评分…
+Choose Picture…	选择图片…
+Choose where it is on 	选择其所在位置：
+Collapse lyrics	收起歌词
+Collapse panel	收起面板
+Connect Spotify	连接 Spotify
+Connecting	正在连接
+Connecting…	正在连接…
+Control Playback	播放控制
+Converted	已转换
+Converted by Plex	由 Plex 转换
+Copy Image	复制图片
+Copy Link	复制链接
+Copy your music to 	将音乐复制到 
+Copying…	正在复制…
+Couldn't add track	无法添加曲目
+Couldn't download	无法下载
+Couldn't download the album	无法下载专辑
+Couldn't load releases	无法加载发行版本
+Cover suggestion	封面建议
+Current version: 	当前版本：
+Currently controlling	当前控制
+Decoded by your receiver	由功放解码
+Decoder	解码器
+Delayed	已延迟
+Delete Files	删除文件
+Descending	降序
+Desktop Mac	台式 Mac
+Dolby	杜比
+Downloaded	已下载
+Downloading the update	正在下载更新
+Downloading the Update	正在下载更新
+Each Device Asks to Join	每台设备都会请求加入
+Earlier file	较早的文件
+Edited	已编辑
+Enable Folders	启用文件夹
+Exit	退出
+Expand	展开
+Expand lyrics	展开歌词
+Expanded	已展开
+Failed to find tracks	未能找到曲目
+Filled in by your library	由音乐库补充
+Filter	筛选
+Find by Rules	按规则查找
+Fine	精细
+Follow	跟随
+Followed	已跟随
+Force Import	强制导入
+Forget	忘记
+Forward 30 Seconds	快进 30 秒
+Full Screen	全屏
+Generated Playlist	生成的播放列表
+Get Details	获取详情
+Get New PIN	获取新 PIN
+Go	前往
+Go back	后退
+Go forward	前进
+Go To	前往
+Guest DJ...	Guest DJ…
+Head Tracking	头部跟踪
+Headphones	耳机
+Hidden	已隐藏
+Hidden Collections	隐藏的收藏集
+Hide duplicate tracks	隐藏重复曲目
+Hide from Collections	从收藏集中隐藏
+Hide Outputs	隐藏输出
+Hide Panel	隐藏面板
+Import Pending	等待导入
+Importing	正在导入
+In Place Of	替代
+In your Home	在你的 Plex 家庭中
+Indexing Library	正在索引音乐库
+Info	信息
+Install Tailscale…	安装 Tailscale…
+Internet	互联网
+Invite link copied	邀请链接已复制
+It waits for your library	等待你的音乐库
+Join it as its owner	以所有者身份加入
+Join OpAmp Server…	加入 OpAmp Server…
+Save to Library	保存到音乐库
+Search Again	再次搜索
+Search the Library	搜索音乐库
+Search...	搜索…
+Set Artwork	设置封面
+Set sleep timer	设置睡眠定时
+Set Up Your Library on a Mac	在 Mac 上设置音乐库
+Set Up Your Library on a PC	在 PC 上设置音乐库
+Share	分享
+Show a New Code	显示新代码
+Show Less	收起
+Show Outputs	显示输出
+Show time remaining	显示剩余时间
+Show track length	显示曲目时长
+Show in Collections	显示在收藏集中
+Shuffle Play	随机播放
+Sidebar	侧栏
+Sign In and Pair	登录并配对
+Sign In and Remove	登录并移除
+Sign In and Update	登录并更新
+Signing in…	正在登录…
+Similar Albums	相似专辑
+Skip	跳过
+Smart Collections	智能收藏集
+Speaker Group	扬声器组
+Speakers	扬声器
+Speakers and Players	扬声器和播放器
+Split Into Parts	拆分为多个部分
+Start typing to search	开始输入以搜索
+Starting your library…	正在准备你的音乐库…
+Sweet Fade (blend)	智能交叉淡化（混合）
+Toggle	切换
+Toggle sidebar	切换侧栏
+Tools	工具
+Track analyzed	曲目已分析
+Try a wider range	尝试扩大范围
+Undo Change	撤销更改
+Unlinked	未关联
+Unlocked	已解锁
+Unpin	取消固定
+Upload	上传
+Upsampled	已升频
+Use These Folders	使用这些文件夹
+User name	用户名
+Waiting for a connection	正在等待连接
+Waiting for authorization...	正在等待授权…
+Waiting for connection…	正在等待连接…
+Waiting for Wi-Fi	正在等待 Wi-Fi
+Welcome to OpAmp	欢迎使用 OpAmp
+While you listened	在你收听期间
+Won't Suggest This Album Again	不再推荐此专辑
+Working	处理中
+Your music on 	你在以下位置的音乐：
+Zoom in	放大
+Zoom out	缩小
+Zoom in (+)	放大 (+)
+Zoom out (−)	缩小 (−)
+Unknown artist	未知艺人
+Unknown title	未知标题
+Unknown Mix	未知混音
+Unknown server	未知服务器
+Remove Access	移除访问权限
+Remote	远程
+Remote access address	远程访问地址
+Retry indexing	重试索引
+Soft	柔和
+Some	部分
+Spatial	空间音频
+Steady tempo	稳定速度
+Surrounds	环绕声
+Target	目标
+Time	时间
+Uncompressed samples	未压缩采样
+What the picture is of	图片内容
+What to list	要列出的内容
+Where should it live?	它应该保存在哪里？
+Where’s your music?	你的音乐在哪里？
+Your library can live on 	你的音乐库可以保存在 
+This album	这张专辑
+Track: its disc	曲目：所在碟片
+Track: its number on its disc	曲目：在碟片上的编号
+Album: the year it came out	专辑：发行年份
+The playlist's id	播放列表 ID
+The id another tool gave	其他工具提供的 ID
+The id another tool gave (`<server>:<key>`)	其他工具提供的 ID（`<server>:<key>`）
+The change's id	更改 ID
+How many	数量
+How many to list	列出数量
+Entry ids to take out	要移除的条目 ID
+Each item and what changes	每个项目及其更改
+The server's order	服务器的顺序
+Its new title	新标题
+Volume: the DAC's own	音量：DAC 自身控制
+Sends the file to the player	将文件发送到播放器
+Couldn't reach the server for a preview.	无法连接到服务器以获取预览。
+Danceability	可舞性
+The server couldn't read these rules.	服务器无法读取这些规则。
+You're offline. Music available offline plays; the rest waits for a connection.	你已离线。已设为离线可用的音乐仍可播放，其余内容会等待网络连接。
+ Loading libraries…	 正在加载音乐库…
+About 	关于 
+10 ms	10 毫秒
+Update to 	更新到 
+ Was Reset…	 已重置…
+’s key · 	 的密钥 · 
+Top Songs	热门歌曲
+Releases	发行作品
+Music Videos	音乐视频
+Concerts	演唱会
+Collaborations & Appearances	合作与参与
+Similar Artists	相似艺人
+About	关于
+Albums	专辑
+EPs	EP
+Singles	单曲
+Soundtracks	原声带
+Compilations	合辑
+Live Albums	现场专辑
+Remixes	混音
+Demos	小样
+DJ-Mixes	DJ 混音
+Mixtapes	混音带
+Other Releases	其他发行
+Show on Covers	在封面上显示
+Mine	我的评分
+Critics	乐评人评分
+Output devices	输出设备
+Toggle sidebar ( ⌘S )	切换侧栏 (⌘S)
+Go back ( ⌘[ )	后退 (⌘[)
+Go forward ( ⌘] )	前进 (⌘])
+Search ( ⌘F )	搜索 (⌘F)
+Collaborations	合作
+Featured On	特别收录
+Appears On	参与作品
+Credits from Discogs	制作人员信息来自 Discogs
+With credits from Discogs	部分制作人员信息来自 Discogs
+All songs	全部歌曲

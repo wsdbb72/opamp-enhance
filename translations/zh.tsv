@@ -1,0 +1,994 @@
+Home	首页
+History	播放历史
+Live Radio	直播电台
+Library	音乐库
+Albums	专辑
+Artists	艺人
+Tracks	曲目
+Compilations	合辑
+Labels	唱片厂牌
+Authors	作者
+Playlists	播放列表
+Playlist	播放列表
+Create playlist	新建播放列表
+Create Playlist	新建播放列表
+New Playlist...	新建播放列表…
+Create Smart Playlist	新建智能播放列表
+New Smart Playlist	新建智能播放列表
+Edit Smart Playlist	编辑智能播放列表
+No playlists	暂无播放列表
+No playlists found	未找到播放列表
+Playlist imported	已导入播放列表
+Playlist exported	已导出播放列表
+Edit Playlist	编辑播放列表
+Delete Playlist	删除播放列表
+Remove from Playlist	从播放列表移除
+Add to Playlist	添加到播放列表
+Add to Playlist...	添加到播放列表…
+Import…	导入…
+Import playlist	导入播放列表
+Import from Spotify	从 Spotify 导入
+From Spotify…	从 Spotify 导入…
+Export...	导出…
+Folder	文件夹
+Create Folder	新建文件夹
+New Folder...	新建文件夹…
+Rename Folder	重命名文件夹
+Delete Folder	删除文件夹
+Move to Folder	移至文件夹
+Remove from Folder	从文件夹移除
+Collections	收藏集
+Your Collections	你的收藏集
+Add to Collection	添加到收藏集
+New Collection	新建收藏集
+New Collection…	新建收藏集…
+Edit Collection	编辑收藏集
+Album Collections	专辑收藏集
+Artist Collections	艺人收藏集
+Track Collections	曲目收藏集
+Settings	设置
+Player Settings…	播放器设置…
+Audio Settings…	音频设置…
+Open Settings	打开设置
+General	通用
+Account	账户
+Audio	音频
+Playback	播放
+Appearance	外观
+Storage	存储
+Downloads	下载
+Devices	设备
+Shares	共享
+AI Apps	AI 应用
+Integrations	集成
+Advanced	高级
+Debug	调试
+Diagnostics	诊断
+Privacy	隐私
+Updates	更新
+Activity	活动
+About	关于
+Help	帮助
+Search	搜索
+Results	结果
+Search actions...	搜索操作…
+Search playlists...	搜索播放列表…
+Search for artist...	搜索艺人…
+No artists found	未找到艺人
+Search MusicBrainz	搜索 MusicBrainz
+Actions	操作
+No matching actions	没有匹配的操作
+Now Playing	正在播放
+Not Playing	未在播放
+Up Next	接下来播放
+No upcoming tracks	没有待播曲目
+Nothing queued	播放队列为空
+Queue	播放队列
+Play	播放
+Pause	暂停
+Stop	停止
+Previous	上一首
+Next	下一首
+Repeat	循环播放
+Shuffle	随机播放
+Shuffle Tracks	随机播放曲目
+Play Next	下一首播放
+Add to Queue	添加到播放队列
+Remove from Queue	从播放队列移除
+Clear All	全部清除
+Go to Album	前往专辑
+Go to Artist	前往艺人
+Start Artist Radio	开启艺人电台
+Play Radio Station	播放电台
+Play from Library	从音乐库播放
+Full Player	完整播放器
+Flat Player	精简播放器
+Mini Player	迷你播放器
+Play On	播放到
+Other Devices	其他设备
+Skip back 30 seconds	后退 30 秒
+Skip forward 30 seconds	快进 30 秒
+Sleep Timer	睡眠定时
+Volume	音量
+Mute	静音
+Lyrics	歌词
+Loading lyrics…	正在加载歌词…
+Lyrics provided by LyricFind	歌词由 LyricFind 提供
+Lyrics from LRCLIB	歌词来自 LRCLIB
+Credits	制作人员
+Show Credits	显示制作人员
+Source	来源
+Source File	源文件
+Processing	处理
+Quality	音质
+Length	时长
+Duration	时长
+Artist	艺人
+Album	专辑
+Title	标题
+Track Title	曲目标题
+Album Title	专辑标题
+Artist Name	艺人姓名
+Track Rating	曲目评分
+Track Plays	曲目播放次数
+Track Skips	曲目跳过次数
+Album Rating	专辑评分
+Rating	评分
+Set Rating	设置评分
+Remove Rating	清除评分
+Plays	播放次数
+Year	年份
+Genre	流派
+Label	唱片厂牌
+Release date	发行日期
+Release Date	发行日期
+Release Year	发行年份
+Date added	添加日期
+Date Added	添加日期
+Last played	上次播放
+Last Played	上次播放
+Track Count	曲目数
+Disc	碟号
+Tempo	速度
+Key	调性
+Energy	能量
+Random	随机
+Seconds	秒
+Minutes	分钟
+Hours	小时
+Days	天
+Weeks	周
+Months	个月
+Years	年
+View All	查看全部
+View Options	显示选项
+Show More	显示更多
+More	更多
+More options	更多选项
+Show	显示
+Hide	隐藏
+Layout	布局
+Grid	网格
+List	列表
+Rows	行
+Compact	紧凑
+Comfortable	宽松
+Large Header	大标题
+Music Videos	音乐视频
+Watch Music Video	观看音乐视频
+By Release Date	按发行日期
+By Title	按标题
+Order	顺序
+Reload	重新加载
+Refresh	刷新
+Back	返回
+Continue	继续
+Close	关闭
+Open	打开
+OK	确定
+Cancel	取消
+Done	完成
+Save	保存
+Apply	应用
+Reset	重置
+Reset to Defaults	恢复默认设置
+Delete	删除
+Delete…	删除…
+Remove	移除
+Remove…	移除…
+Edit	编辑
+Edit…	编辑…
+Select	选择
+Choose	选择
+Add	添加
+Undo	撤销
+Retry	重试
+Try Again	重试
+Later	稍后
+Loading…	正在加载…
+Loading...	正在加载…
+Warning	警告
+Failed	失败
+Completed	已完成
+Downloading	正在下载
+Queued	已排队
+No active downloads	没有正在下载的项目
+Download	下载
+Download Album	下载专辑
+Download to Library	下载到音乐库
+Remove Download	移除下载
+Check for Updates	检查更新
+Checking for updates...	正在检查更新…
+Download Update	下载更新
+Downloading update...	正在下载更新…
+Update downloaded!	更新已下载
+Restart Now	立即重启
+Update failed	更新失败
+Update Automatically	自动更新
+Music	音乐
+Audiobooks	有声书
+Your Music	你的音乐
+Your Library	你的音乐库
+Music Folders	音乐文件夹
+Add Folder…	添加文件夹…
+No folders yet	暂无文件夹
+Select Libraries	选择音乐库
+Music Libraries	音乐库
+Libraries	音乐库
+Where’s Your Music?	你的音乐存在哪里？
+On This Mac	这台 Mac 上
+On Another Computer or a NAS	在另一台电脑或 NAS 上
+Where Your Music Is	音乐存放位置
+Sign In to Plex	登录 Plex
+Sign Out of Plex	退出 Plex
+Sign Out	退出登录
+Sign In…	登录…
+In Plex	在 Plex 中
+Profiles	用户档案
+Create Profile…	新建用户档案…
+Connect	连接
+Disconnect	断开连接
+Not Connected	未连接
+Connected	已连接
+System Default	系统默认
+Output	输出
+Sound Card	声卡
+Exclusive Mode	独占模式
+Device Volume	设备音量
+Equalizer	均衡器
+Sample Rate Matching	匹配采样率
+Sample Rate Converter	采样率转换器
+Downmix to Stereo	混缩为立体声
+Spatial Audio	空间音频
+Loudness	响度
+Loudness Leveling	响度均衡
+Target Loudness	目标响度
+Track Transitions	曲目过渡
+Gapless	无缝播放
+Sweet Fade	智能交叉淡化
+Beat Match (DJ)	节拍匹配（DJ）
+Off (gaps between tracks)	关闭（曲目之间有间隔）
+Track transitions and Loudness Leveling follow the device that casts to it	曲目过渡和响度均衡沿用投放设备的设置
+Mix Length	混音时长
+Phrase Length	乐句长度
+Tempo Matching	速度匹配
+Bass Swap	低频切换
+Harmonic Mixing	和声混音
+Tempo Range	速度范围
+Auto Mix	自动混音
+Guest DJ	客座 DJ
+Streaming Quality	流媒体音质
+Original	原始音质
+High (Opus 256 kbps)	高（Opus 256 kbps）
+Normal (Opus 160 kbps)	标准（Opus 160 kbps）
+Low (Opus 96 kbps)	低（Opus 96 kbps）
+Available Offline	可离线播放
+Not Available Offline	无法离线播放
+Download over Cellular	使用蜂窝数据下载
+Storage Used	已用存储空间
+Cache Usage	缓存用量
+Cache Ahead	预缓存
+Cache Size	缓存大小
+Delete Cache	清除缓存
+Network Speed	网络速度
+Covers	封面
+Unlimited	无限制
+Only Next Track	仅下一首
+Off	关闭
+On	开启
+None	无
+Default	默认
+Always	始终
+Never	从不
+Scan	扫描
+Scan Library Files	扫描音乐库文件
+Scan Complete	扫描完成
+Analyzing Tracks	正在分析曲目
+Analysis Complete	分析完成
+Analyze Track	分析曲目
+Library Health	音乐库健康状况
+Jump Back In	继续上次播放
+Continue Listening	继续收听
+Something New	发现新音乐
+New Music Radio	新音乐电台
+Missed Gems	遗珠
+Mix	混音
+Play Mix	播放混音
+Station	电台
+Stations	电台
+Concerts	演唱会
+Concerts Near You	附近的演唱会
+Get Tickets	购票
+Not Interested	不感兴趣
+More Like This	更多相似音乐
+Edit Metadata	编辑元数据
+Edit Details	编辑详情
+Open Album	打开专辑
+Browse Discography	浏览唱片目录
+Location	位置
+Distance	距离
+Export Logs	导出日志
+Logs exported	已导出日志
+Log Directory	日志目录
+Playback failed	播放失败
+Something went wrong	出错了
+Audio Engine	音频引擎
+Streaming	串流
+Cache & Analysis	缓存与分析
+Network	网络
+System	系统
+Log Targets	日志目标
+Version	版本
+Phone	手机
+Computer	电脑
+Speaker	扬声器
+Add Devices	添加设备
+Add a Speaker	添加扬声器
+Add a Speaker…	添加扬声器…
+Remote Access	远程访问
+This Device	本机
+Looking for your devices…	正在查找设备…
+Server	服务器
+Address	地址
+Password	密码
+User Name	用户名
+Folder Name	文件夹名称
+Name	名称
+Options	选项
+Limit	限制
+Duplicates	重复项
+Import failed	导入失败
+Export failed	导出失败
+Playlist updated	播放列表已更新
+Link your Plex account to access your music library	关联 Plex 账户以访问音乐库
+Your PIN code	你的 PIN 码
+Loading servers…	正在加载服务器…
+No Servers Found	未找到服务器
+Choose the music libraries you want to include	选择要添加的音乐库
+No music libraries found	未找到音乐库
+No servers found	未找到服务器
+OpAmp makes your library from these folders.	OpAmp 会从这些文件夹建立音乐库。
+No folders	暂无文件夹
+Looking for an OpAmp Server	正在查找 OpAmp 服务器
+Source File	源文件
+Consistent volume across tracks	让不同曲目的响度保持一致
+How tracks transition during playback	设置播放时曲目之间的过渡方式
+Maximum disk space for cached audio	音频缓存最多可占用的磁盘空间
+Number of upcoming tracks to pre-download	预先下载的待播曲目数量
+Limit download speed for caching	限制缓存下载速度
+Remove everything kept offline from this device	移除此设备上保存的所有离线音乐
+Higher quality uses more CPU	音质越高，CPU 占用越高
+Delete Album…	删除专辑…
+Delete Files...	删除文件…
+Updating Metadata	正在更新元数据
+MusicBrainz Match	匹配 MusicBrainz
+Choose image…	选择图片…
+Keep current	保留当前设置
+Released	发行日期
+Record label	唱片厂牌
+Review	评论
+Cover	封面
+Name or Address	名称或地址
+Open Privacy Settings	打开隐私设置
+No File Location	没有文件位置
+Files Not Found	找不到文件
+Copy as Text	复制为文本
+Manage Servers	管理服务器
+Manage Library	管理音乐库
+Plex Account	Plex 账户
+Your library	你的音乐库
+Profile Card…	个人资料卡…
+Profile Card...	个人资料卡…
+Update Available	有可用更新
+Check for available updates	检查可用更新
+You're up to date!	已是最新版本
+Restart the app to apply the update	重启应用以完成更新
+Failed to check for updates	检查更新失败
+Failed to download update	下载更新失败
+Just now	刚刚
+Released today	今天发行
+Today	今天
+Yesterday	昨天
+Recently Played	最近播放
+Played Lately	最近播放
+Recently Added	最近添加
+Latest Releases	最新发行
+Heavy Rotation	经常收听
+Discover	发现
+Genres	流派
+Radio	电台
+Favorites	收藏
+For You	为你推荐
+On This Day	历史上的今天
+Your Top Tracks	你最常听的曲目
+Top Tracks	热门曲目
+Top Artists	热门艺人
+Top Albums	热门专辑
+Popular Tracks	热门曲目
+Similar Artists	相似艺人
+Artist Radio	艺人电台
+Album Radio	专辑电台
+Playlist Radio	播放列表电台
+Library Radio	音乐库电台
+Play album	播放专辑
+Play Album	播放专辑
+Play Artist	播放艺人曲目
+Play Playlist	播放列表
+Smart Collection	智能收藏集
+New Smart Collection	新建智能收藏集
+New Smart Collection…	新建智能收藏集…
+Collection	收藏集
+Collection Order	收藏集顺序
+Pin to Sidebar	固定到侧栏
+Unpin from Sidebar	取消固定到侧栏
+Remove From History	从历史记录移除
+Remove from Played Lately	从最近播放中移除
+Remove from Favorites	取消收藏
+Make Available Offline	设为离线可用
+Remove Offline Copy	移除离线副本
+Nothing Available Offline	暂无离线内容
+Visit Website	访问网站
+Copy Stream Address	复制串流地址
+Stream Address Copied	已复制串流地址
+Around the World	全球电台
+From Radio Browser	来自 Radio Browser
+No stations found	未找到电台
+Couldn't Copy the Stream Address	无法复制串流地址
+Radio Browser didn't answer	Radio Browser 未响应
+Loading history...	正在加载播放历史…
+Loading earlier plays…	正在加载更早的播放记录…
+Couldn't load earlier plays	无法加载更早的播放记录
+Failed to load history	加载播放历史失败
+The start of your listening history	已到播放历史起点
+Syncing library...	正在同步音乐库…
+Failed to load albums	加载专辑失败
+Failed to load artists	加载艺人失败
+Failed to load tracks	加载曲目失败
+Failed to load track	加载曲目失败
+Failed to load playlist	加载播放列表失败
+No albums in library	音乐库中没有专辑
+No artists in library	音乐库中没有艺人
+No compilations in library	音乐库中没有合辑
+No record labels in library	音乐库中没有唱片厂牌
+No albums found for this label	未找到此厂牌的专辑
+Labels are extracted from album metadata	唱片厂牌信息来自专辑元数据
+No tracks found	未找到曲目
+No albums found for this artist	未找到此艺人的专辑
+Couldn't open the music video	无法打开音乐视频
+Failed to add tracks to playlist	无法将曲目添加到播放列表
+Failed to add to playlist	添加到播放列表失败
+Added to playlist	已添加到播放列表
+Add to playlist	添加到播放列表
+This playlist is empty	此播放列表为空
+No playlists in this folder	此文件夹中没有播放列表
+Failed to save playlist	保存播放列表失败
+Loading playlists…	正在加载播放列表…
+Loading tracks...	正在加载曲目…
+Loading chapters...	正在加载章节…
+Filter by server	按服务器筛选
+Show tracks from	显示以下来源的曲目
+Recommended	推荐
+Based on what's in this playlist	根据此播放列表推荐
+Refresh suggestions	刷新推荐
+Add a description...	添加描述…
+Description	描述
+My Playlist	我的播放列表
+My Smart Playlist	我的智能播放列表
+My Folder	我的文件夹
+Versions	版本
+This album on other servers and libraries	其他服务器和音乐库中的此专辑
+Album Artist	专辑艺人
+Date Released	发行日期
+Critic Rating	乐评人评分
+Date Played	播放日期
+Date Rated	评分日期
+Date Updated	更新日期
+Details	详情
+Tags	标签
+Background	背景
+Styles	风格
+Moods	情绪
+Country	国家或地区
+Add genres…	添加流派…
+Add styles…	添加风格…
+Add moods…	添加情绪…
+Add a country…	添加国家或地区…
+Add to collections…	添加到收藏集…
+Add artists…	添加艺人…
+Artist name	艺人姓名
+Sort as	排序名称
+Same as the name	与名称相同
+Biography	艺人简介
+Who they are, where they're from, what they've made…	介绍艺人、他们的来历和作品…
+Choose Image…	选择图片…
+Add from URL…	从网址添加…
+Cover Art	封面
+Show Logo	显示标志
+Show Name Instead	改为显示名称
+Upcoming Concerts	即将举行的演唱会
+Tickets	门票
+Off Sale	已停售
+Canceled	已取消
+Songs	歌曲
+Track	曲目
+Sound and Format	音质和格式
+Other	其他
+Choose…	选择…
+Choose a field…	选择字段…
+Choose a decade…	选择年代…
+Text	文本
+Rules	规则
+Remove this rule	移除这条规则
+Add a rule after this one	在此规则后添加规则
+No rules yet: every track matches.	暂无规则，所有曲目均匹配。
+No tracks match these rules yet.	暂无曲目符合这些规则。
+A set of rules matched together, e.g. any of several genres	一起匹配的一组规则，例如匹配任一指定流派
+Remove this group	移除此组规则
+Match	匹配
+Preview	预览
+Optional	可选
+Holds	包含
+No music library of your own	你没有自己的音乐库
+No collections yet	暂无收藏集
+No collections to show	没有可显示的收藏集
+View Options sets which collections show here.	可在显示选项中选择要展示的收藏集。
+Nothing here yet	这里暂时没有内容
+Col­lections as Box Sets	将收藏集显示为套装
+Collections as Box Sets	将收藏集显示为套装
+Box Sets	套装
+As Arranged	按自定义顺序
+As a Box Set	显示为套装
+Box Set and Albums	套装与专辑
+Albums Only	仅专辑
+Among Albums	在专辑中
+While the Albums page shows collections as box sets	适用于专辑页面将收藏集显示为套装时
+As Arranged keeps the order you drag its items into	按自定义顺序显示拖动排列后的项目
+Chapters	章节
+No chapters found	未找到章节
+No audiobook selected	未选择有声书
+No audiobooks in library	音乐库中没有有声书
+No authors in library	音乐库中没有作者
+Failed to load audiobooks	加载有声书失败
+No audiobooks found for this author	未找到此作者的有声书
+Resume	继续播放
+Clear	清除
+Collapse	折叠
+Fullscreen	全屏
+Minimize	最小化
+Cast To	投放到
+No other devices found	未找到其他设备
+Light	浅色
+Dark	深色
+Auto	自动
+Custom	自定义
+Notifications	通知
+When the Track Changes	切换曲目时
+Show the new track, its artist and cover while you're using another app	使用其他应用时显示新曲目、艺人及封面
+Open Notification Settings	打开通知设置
+Credits from MusicBrainz	从 MusicBrainz 获取制作人员信息
+Delete MusicBrainz Data	删除 MusicBrainz 数据
+Theme	主题
+OpAmp's own colors, or a popular open-source palette	使用 OpAmp 默认配色或常见的开源配色
+Accent Color	强调色
+Customize the app highlight color	自定义应用的高亮颜色
+Show Album Reviews	显示专辑评论
+Display album review text on the album detail page	在专辑详情页显示评论
+Show Popular Tracks	显示热门曲目
+Display fire icon for top 3 popular tracks on albums	在专辑中为最热门的三首曲目标注火焰图标
+Show Playlist Recommendations	显示播放列表推荐
+Suggest tracks to add below playlists, based on what's in them	在播放列表下方推荐适合添加的曲目
+Show Artist Logos	显示艺人标志
+Show an artist's logo in place of their name on their page	在艺人页面用标志代替姓名
+Music Videos from YouTube	来自 YouTube 的音乐视频
+Show artists' music videos from YouTube on their pages and albums, beside your server's	在艺人和专辑页面同时显示 YouTube 和服务器中的音乐视频
+Rating System	评分方式
+Choose how you rate your music	选择为音乐评分的方式
+Like (Heart)	喜欢（爱心）
+Mini and Flat Players	迷你与精简播放器
+Always on Top	始终置顶
+Keep the mini and flat players in front of all other windows	让迷你和精简播放器保持在所有窗口前面
+Analysis	分析
+Analyze Library	分析音乐库
+Analyze on a Schedule	定时分析
+Analyze on Battery	电池供电时也分析
+Wait for Power on Battery	电池供电时等待接通电源
+Save Analysis to Plex	将分析结果保存到 Plex
+Finds tempo, key, energy and loudness for every track, on the server.	在服务器上分析每首曲目的速度、调性、能量和响度。
+Analyzes only between the times you choose, and waits for them otherwise.	仅在选定时间段内进行分析。
+Analyzing Tempo and Key	正在分析速度与调性
+Tempo and Key Paused	速度与调性分析已暂停
+Analyzing Beat Grids	正在分析节拍网格
+Beat Grids Paused	节拍网格分析已暂停
+Analysis Paused	分析已暂停
+Indexing Failed	索引失败
+Indexing library…	正在为音乐库建立索引…
+Couldn't index your library	无法为音乐库建立索引
+Key Notation	调性记法
+Display format for musical keys	调性的显示格式
+Standard (Am, C)	标准（Am、C）
+Queue Only the Song You Play	仅将所选歌曲加入队列
+Playing a song from an album, playlist, search or any other list queues just that song, not the rest of the list	从专辑、播放列表、搜索结果或其他列表播放时，只将所选歌曲加入队列
+Play the Best Copy	播放音质最佳的版本
+How long the two tracks overlap, in beats	两首曲目重叠的拍数
+Mixes start on a phrase boundary so they land with the music	在乐句交界处开始混音，以便衔接自然
+Mix Album Tracks	混合专辑曲目
+Auto Mix prefers tracks in a compatible key	自动混音优先选择调性相容的曲目
+How far from the current tempo Auto Mix will stray	自动混音允许偏离当前速度的范围
+Anything goes	不限
+How music streams away from home and on cellular. At home it always plays as it is	设置外出及使用蜂窝数据时的串流音质。在家始终以原始音质播放
+Linear (fast)	线性（快速）
+Surround tracks play on the front pair of surround speakers	环绕曲目由前方的一对扬声器播放
+Surround & Dolby Atmos	环绕声与杜比全景声
+Dolby and DTS Passthrough	杜比和 DTS 直通
+Passthrough (no changes)	直通（不改动音频）
+Highest DSD Rate	最高 DSD 采样率
+DSD above it is converted to PCM	超过此采样率的 DSD 将转换为 PCM
+Gaps between tracks	曲目之间留有间隔
+Each track runs straight into the next	曲目之间无缝衔接
+Tracks crossfade into each other	曲目之间交叉淡化
+Tracks mix on the beat, like a DJ	像 DJ 一样按节拍衔接曲目
+Change how tracks transition during playback	更改播放时的曲目衔接方式
+Clear the rating for this track	清除这首曲目的评分
+Guest DJ deactivated	客座 DJ 已停用
+Guest DJ activated	客座 DJ 已启用
+Create AI Playlist	创建 AI 播放列表
+Generate a playlist from a natural language description	根据文字描述生成播放列表
+Describe the music you want...	描述想听的音乐…
+Generate	生成
+Generation Failed	生成失败
+Failed to generate playlist	生成播放列表失败
+Failed to find similar tracks	未能找到相似曲目
+Back to actions	返回操作列表
+Search DJs...	搜索 DJ…
+Search transitions...	搜索过渡效果…
+Search ratings...	搜索评分…
+Type a command...	输入命令…
+Go To...	前往…
+Go to...	前往…
+Navigate to a library page	前往音乐库页面
+Look for new and changed files in your libraries	查找音乐库中新增和变更的文件
+Find Similar Music	查找相似音乐
+Couldn't Download	无法下载
+How music is kept on this device	管理在这台设备上保存的音乐
+Otherwise music waits for Wi-Fi to download	关闭后，音乐会等到连接 Wi-Fi 时下载
+Remove All	全部移除
+Remove all cached audio files, but not music available offline	清除缓存的音频文件，保留已保存的离线音乐
+Remove all cached covers, which load from your servers again as you browse	清除所有封面缓存，浏览时会从服务器重新加载
+Download over Wi-Fi Only	仅通过 Wi-Fi 下载
+Content Cache	内容缓存
+Library Metadata Cache	音乐库元数据缓存
+Clear Content Cache	清除内容缓存
+Clears the library data and analysis results kept on this device. The library syncs again the next time OpAmp opens.	清除此设备保存的音乐库数据和分析结果。下次打开 OpAmp 时会重新同步。
+Provider	服务提供商
+Model	模型
+OpAmp's AI	OpAmp 的 AI
+Listening	收听记录
+Edits	编辑记录
+Review…	审核…
+What AI Apps May Do	AI 应用权限
+Make Edits Without Asking	无需确认便可修改
+No AI Apps Found	未找到 AI 应用
+What AI apps changed in your library, with Undo	查看 AI 应用对音乐库的修改，并可撤销
+Server URL	服务器网址
+API Key	API 密钥
+API key...	API 密钥…
+Connection	连接
+Test Connection	测试连接
+Lidarr Downloads	Lidarr 下载
+Root Folder	根文件夹
+Where Lidarr stores downloaded music	Lidarr 保存下载音乐的位置
+Quality Profile	音质配置
+Metadata Profile	元数据配置
+Lidarr Suggestions	Lidarr 推荐
+Suggest Again	重新推荐
+Authentication failed	身份验证失败
+User token...	用户令牌…
+Scrobbling	记录播放
+Show Recommendations	显示推荐
+Show personalized album recommendations based on your Last.fm listening history	根据 Last.fm 收听历史显示个性化专辑推荐
+Client ID	客户端 ID
+Connect…	连接…
+Search for a city…	搜索城市…
+No city by that name	未找到该城市
+How far away a concert may be	演唱会与当前位置的最大距离
+Show concerts by artists in your library near you on Home	在首页显示音乐库中艺人在附近举办的演唱会
+Open Location Services	打开定位服务
+API key configured	已配置 API 密钥
+Anonymous Usage Count	匿名使用统计
+Early Features	抢先功能
+Active Filter	当前筛选条件
+Custom Filter	自定义筛选条件
+Restore the default log filter	恢复默认日志筛选条件
+Beat Grid Diagnostics	节拍网格诊断
+Couldn't export logs	无法导出日志
+Platform	平台
+macOS Version	macOS 版本
+Library Size	音乐库大小
+Feature Flags	功能开关
+Statistics	统计
+MAC	Mac
+Internal	内部
+Unknown error	未知错误
+An unknown error occurred	发生未知错误
+Couldn't Connect	无法连接
+Failed to create PIN	无法创建 PIN 码
+PIN expired. Please try again.	PIN 码已过期，请重试。
+Enter at plex.tv/link or use one-click sign in below	在 plex.tv/link 输入验证码，或在下方一键登录
+Couldn’t Load Your Plex Servers	无法加载 Plex 服务器
+Couldn't load your servers	无法加载服务器
+Your servers and the ones shared with you	你的服务器以及他人与你共享的服务器
+Create Profile	创建用户档案
+Remove Picture	移除头像
+Require PIN	要求输入 PIN 码
+Current PIN	当前 PIN 码
+Enter the PIN to switch to this profile	输入 PIN 码以切换到此用户档案
+Sign in to make your profile card	登录后创建个人资料卡
+Remove Link	移除链接
+Anyone with the link can ask you for access.	拥有链接的任何人都可以申请访问权限。
+Share…	共享…
+Owned	我的
+Asking for Access	请求访问
+People with Access	有权访问的人
+Shared with You	与我共享
+Nothing shared	暂无共享
+No music library to share	没有可共享的音乐库
+Can listen	可以收听
+Can listen and download	可以收听和下载
+Remove Access…	移除访问权限…
+Copy Invite Link	复制邀请链接
+Cancel Invite	取消邀请
+Invited	已邀请
+Invites for You	发给你的邀请
+Decline	拒绝
+Accept	接受
+Ignore	忽略
+Email or Plex username	邮箱或 Plex 用户名
+Looking them up on Plex…	正在 Plex 中查找…
+No Plex account has that username.	没有使用该用户名的 Plex 账户。
+That’s you.	这是你自己的账户。
+Link to Plex	关联 Plex
+Link to Plex…	关联 Plex…
+Linked to Plex	已关联 Plex
+Open plex.tv	打开 plex.tv
+Unlink…	解除关联…
+Player	播放器
+Players	播放器
+Shown on the Device	设备上显示的内容
+This Mac	这台 Mac
+Away from Home	外出访问
+Firewall	防火墙
+Only This Computer	仅这台电脑
+Only This Computer…	仅这台电脑…
+Turn On	开启
+Start	开始
+Not read yet	尚未读取
+Not Joined	尚未加入
+Set Up	设置
+Set Up…	设置…
+Not Answering	未响应
+Not Set Up	尚未设置
+Leave…	退出…
+Add Devices…	添加设备…
+No other devices found	未找到其他设备
+Kind of device	设备类型
+Another Device…	其他设备…
+Choose Another Device	选择其他设备
+Found Nearby	在附近找到
+Looking for devices nearby…	正在查找附近的设备…
+On This Network	在此网络上
+Join an OpAmp Server	加入 OpAmp 服务器
+Connect to Your Server	连接你的服务器
+Enter the server’s address below.	在下方输入服务器地址。
+Open OpAmp Server…	打开 OpAmp Server…
+Install OpAmp Server	安装 OpAmp Server
+Reconnect	重新连接
+Run a Command	运行命令
+By name or address	通过名称或地址
+Find on this network	在此网络中查找
+Found on this network	在此网络中找到
+In use	使用中
+Ready to Add	可以添加
+Your Library Is Ready	音乐库已就绪
+Bring it to your phone, your other computers and a speaker.	在手机、其他电脑和扬声器上使用你的音乐库。
+Scan This with Your Phone	用手机扫描
+Open the Camera app and point it at the code.	打开相机应用并对准二维码。
+Open in OpAmp	用 OpAmp 打开
+Type This Code on the Other Computer	在另一台电脑上输入此代码
+Have a Code?	已有代码？
+Who’s Listening?	谁在收听？
+Scan the Code from Your Computer	扫描电脑上显示的代码
+Allow…	允许…
+Deny	拒绝
+Asking to Join	请求加入
+Choose Another Folder	选择其他文件夹
+Move Your Library	迁移音乐库
+Move Library	迁移音乐库
+Moving Your Library	正在迁移音乐库
+Copying your library…	正在复制音乐库…
+Copied your library	音乐库已复制
+Move Anyway	仍要迁移
+Cancel Move	取消迁移
+Continue Move…	继续迁移…
+Remove Old Copy…	移除旧副本…
+Keep It	保留
+Old Copy Removed	旧副本已移除
+Forget…	忘记…
+Dismiss	关闭
+Tracks	曲目
+Select Server for Folders	选择存储文件夹的服务器
+Couldn't Make the Folder	无法创建文件夹
+The source didn't contain any tracks.	来源中没有曲目。
+Nothing to import	没有可导入的内容
+Checking Spotify connection…	正在检查 Spotify 连接…
+Load more	加载更多
+Matches	匹配结果
+Adding to Lidarr	正在添加到 Lidarr
+Added to Lidarr	已添加到 Lidarr
+Sent to Lidarr	已发送到 Lidarr
+Failed to add to Lidarr	无法添加到 Lidarr
+Searching for missing albums…	正在搜索缺失的专辑…
+Could not export playlist	无法导出播放列表
+No server connection available.	没有可用的服务器连接。
+Copy MusicBrainz Link	复制 MusicBrainz 链接
+MusicBrainz Link Copied	已复制 MusicBrainz 链接
+Open in MusicBrainz	在 MusicBrainz 中打开
+MusicBrainz Match…	匹配 MusicBrainz…
+MusicBrainz couldn’t be searched just now.	暂时无法搜索 MusicBrainz。
+Unmatch	取消匹配
+No releases found.	未找到发行版本。
+Matched	已匹配
+Another album	其他专辑
+Couldn't Copy the MusicBrainz Link	无法复制 MusicBrainz 链接
+No one is credited on this song yet.	这首歌还没有制作人员信息。
+The credits couldn’t be read.	无法读取制作人员信息。
+Origin	来源
+In library	已在音乐库中
+Photo	照片
+From the album	收录于专辑
+Listeners also play	听众也在听
+From Wikipedia	来自维基百科
+From Discogs	来自 Discogs
+Open Label	打开唱片厂牌
+Delete Album	删除专辑
+Album deleted	已删除专辑
+Failed to delete album	删除专辑失败
+Delete Copy	删除副本
+Open in Lidarr	在 Lidarr 中打开
+Couldn't Show the Files	无法显示文件
+Connecting to Shared Folder	正在连接共享文件夹
+Shared Folder Not Responding	共享文件夹无响应
+Album title	专辑标题
+Same as the title	与标题相同
+Notes or a review of the album…	专辑笔记或评论…
+The new cover is sent to your server when you save.	保存时会将新封面发送到你的服务器。
+The changes couldn't be saved	无法保存更改
+Update Complete	更新完成
+Metadata Updated	元数据已更新
+Check Whole Files	检查完整文件
+Beat grid	节拍网格
+No beat grid yet	暂无节拍网格
+Analyze track	分析曲目
+No bars	没有小节
+Keep the playhead in view	让播放指针保持可见
+Make beat 1	设为第一拍
+Beat 1	第一拍
+Move beat 1 one beat earlier	将第一拍提前一拍
+Move beat 1 one beat later	将第一拍推后一拍
+At playhead	在播放指针处
+Nudge	微调
+Keep Grid	保留网格
+Tempo, key and feel	速度、调性与律动
+Major	大调
+Minor	小调
+Sign in to Last.fm again	重新登录 Last.fm
+Your library is moving	正在迁移音乐库
+Changes will be saved in a moment.	稍后将保存更改。
+This Code Can’t Be Used	此代码无法使用
+Couldn’t Sign Out	无法退出登录
+Sign Out and Join	退出登录并加入
+No preview	暂无预览
+Approve All	全部批准
+Lidarr import timed out	Lidarr 导入超时
+This page couldn't be shown	无法显示此页面
+1 minute ago	1 分钟前
+1 hour ago	1 小时前
+Mixes For You	为你推荐的混音
+Mixes for You	为你推荐的混音
+From Radio Browser	来自 Radio Browser
+Scanning…	正在扫描…
+Scan Now	立即扫描
+Scan Library	扫描音乐库
+Home Sections	首页栏目
+Recently Added Jazz	最近添加的爵士乐
+Nothing in your library matches this smart collection.	音乐库中没有符合此智能收藏集条件的项目。
+Albums by Various Artists appear here.	多位艺人合辑会显示在这里。
+A managed profile in your Plex Home, with its own playlists, plays and history	Plex 家庭中的受管理档案，拥有独立的播放列表和播放历史
+None of your own servers has a music library to share	你的服务器上没有可共享的音乐库
+None of your own servers has a music library to share, so the profile starts without one	你的服务器没有可共享的音乐库，因此新档案暂时没有音乐库
+No Plex Media Servers are available. Make sure you have a server set up and that your account has access to it.	没有可用的 Plex 媒体服务器。请确认服务器已设置，而且当前账户拥有访问权限。
+The servers you own are shared from here, and the ones others share with you are listed here.	在这里管理你共享的服务器，也可查看他人与你共享的服务器。
+No Plex account uses this address. Plex emails an invite to sign up and listen.	此邮箱尚未关联 Plex 账户。Plex 会发邮件邀请对方注册并收听。
+Plex emails them an invite to listen.	Plex 将通过电子邮件邀请对方收听。
+What They Get	对方获得的权限
+Asking to Join	申请加入
+The sound card it plays on	用于播放的声卡
+Release Sound Card After	释放声卡的等待时间
+After a pause or stop, so AirPlay, Spotify Connect and other players can use it	暂停或停止播放后释放声卡，以便 AirPlay、Spotify Connect 等播放器使用
+Device Presets	设备预设
+Loading device presets…	正在加载设备预设…
+Clear preset	清除预设
+Brands	品牌
+Fix	修复
+For the room and speakers it plays to, on everything cast to it	针对房间和扬声器调整音效，应用于投放到此设备的所有内容
+Renaming restarts the player, which plays on in a second or two	重命名会重启播放器，一两秒后恢复播放
+Analyze Beat Grids	分析节拍网格
+Its plays and ratings go to this person	将此设备的播放记录和评分记到此用户
+Listens As	以此用户身份收听
+Let it in only if its screen shows these letters	仅当设备屏幕显示这些字母时才允许加入
+Someone New…	新用户…
+Reaching Your Library	访问音乐库
+Your phone, your other computers and a speaker.	在手机、其他电脑和扬声器上收听。
+Turn a Raspberry Pi or another Linux computer into a speaker.	将树莓派或其他 Linux 电脑用作扬声器。
+Turn a Linux Computer into a Speaker	将 Linux 电脑用作扬声器
+OpAmp Server is installed but not running. Open it to start it.	OpAmp Server 已安装，但尚未运行。请打开它以启动服务。
+Installed on this Mac, but not running. Open it to start it.	已在此 Mac 上安装，但尚未运行。请打开它以启动服务。
+On this Mac, but not running	已在本机安装，尚未运行
+OpAmp Server on this Mac	此 Mac 上的 OpAmp Server
+OpAmp Server on This Mac	此 Mac 上的 OpAmp Server
+OpAmp keeps your library up to date in the background, even while it’s closed, so new music is ready when you open it.	即使关闭 OpAmp，音乐库仍会在后台更新，下次打开即可收听新增音乐。
+OpAmp sets up your library on that device.	OpAmp 会在那台设备上建立音乐库。
+OpAmp sets up your library there	OpAmp 会在那里建立音乐库
+A Windows PC	一台 Windows 电脑
+You run one command there	在那台电脑上运行一条命令
+Passphrase	密钥口令
+Your SSH key is locked with a passphrase.	你的 SSH 密钥受口令保护。
+Only while it’s awake	仅在设备唤醒时
+Tap the link that appears. OpAmp opens and joins the library.	点按出现的链接，OpAmp 将打开并加入音乐库。
+Your phone joins as you.	手机会以你的身份加入。
+In an OpAmp Library	在 OpAmp 音乐库中
+The code works for an hour, on this network.	此代码在当前网络中有效，有效期为一小时。
+Your devices follow	你的设备会自动切换
+Copy your library	复制音乐库
+Your Library Is Moving	正在迁移音乐库
+Analyzes only between the times you choose, and waits for them otherwise.	只在指定时间内分析，其余时间等待。
+On battery power, a backlog of more than 500 songs waits until the computer is plugged in. New music is still analyzed at once.	使用电池时，积压超过 500 首的分析任务会等到接通电源再继续。新增音乐仍会立即分析。
+How far from the current tempo Auto Mix will stray	允许自动混音偏离当前速度的幅度
+Hold the incoming track at the outgoing track	使下一首曲目的速度与当前曲目一致
+Play only one bassline at a time through a mix, handing the low end over partway, avoid two kicks muddying each other	混音时逐步交接低频，避免两首曲目的低音和底鼓同时叠加
+The loudness tracks are leveled to, as far as each can go without clipping	在避免削波的前提下，将曲目尽量调整至此响度
+Search your music, browse it and read its details.	搜索和浏览音乐，并读取详情。
+Make and change playlists, and rate songs and albums.	创建和修改播放列表，并为歌曲和专辑评分。
+Play, queue and control music, here and on your speakers.	在本机或扬声器上播放、排队和控制音乐。
+See what you've played, how often, and your ratings.	查看播放记录、播放次数和评分。
+OpAmp looks for Claude and Claude Code, ChatGPT and Codex, LM Studio and Ollama on this computer.	OpAmp 会在本机查找 Claude、Claude Code、ChatGPT、Codex、LM Studio 和 Ollama。
+AI playlists and More Like This ask the provider chosen here. They send your request and the artists and albums in your library.	AI 播放列表和相似音乐功能会向选定的服务提供商发送请求，以及音乐库中的艺人和专辑信息。
+No one is credited on this song yet.	这首歌暂时没有制作人员信息。
+Save the last three days of logs to a file for troubleshooting, with server addresses, names and file paths taken out	导出最近三天的日志用于排查问题，导出时会移除服务器地址、名称和文件路径
+Mixes nonstop, matching key, tempo and energy.	连续混音，匹配调性、速度和能量。
+Slips a short track that sounds alike in after every two of yours.	每播放两首曲目，插入一首听感相近的短曲。
+Follows each of your tracks with the one that sounds most like it.	每首曲目后接一首听感最相近的曲目。
+Keeps the mood going with tracks like the last one.	播放相似曲目，延续上一首的氛围。
+Follows each of your tracks with another by the same artist.	每首曲目后接一首同艺人的作品。
+Keeps the mood going with tracks from the same era.	播放同一年代的曲目，延续氛围。
+Takes over after your queue with more and more by the same artist.	队列播放完后，继续播放同一艺人的更多作品。
+Slips in tracks that sound alike from your other libraries.	从其他音乐库穿插听感相近的曲目。
