@@ -29,6 +29,9 @@ const primaryFiles = [
   'zh-extra-0.4.7.tsv',
   'settings-extra-0.4.7.tsv',
   'zh-complete-0.4.7.tsv',
+  // 覆盖审计补齐：zh-gaps.tsv 为两版共有的历史遗漏，zh-0.4.8-new.tsv 为 0.4.8 新增文案。
+  'zh-gaps.tsv',
+  'zh-0.4.8-new.tsv',
 ];
 const settingsFiles = new Set([
   'settings-zh.tsv',

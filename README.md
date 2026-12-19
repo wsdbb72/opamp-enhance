@@ -1,6 +1,6 @@
 # opamp-enhance
 
-面向 **OpAmp 0.4.7（macOS）** 的简体中文本地化、封面黑图修复 + Dock 悬停正在播放面板项目。
+面向 **OpAmp 0.4.7 / 0.4.8（macOS）** 的简体中文本地化、封面黑图修复 + Dock 悬停正在播放面板项目。
 
 它在 OpAmp 的应用包中完成三件事：
 
@@ -8,7 +8,7 @@
 2. **封面显示修复**：避免专辑封面、艺人头像、播放器封面和菜单预览在 WKWebView 软件合成路径上偶发变黑。
 3. **原生增强库**：鼠标悬停 Dock 上的 OpAmp 图标时，在 OpAmp 图标正上方显示正在播放面板。
 
-> 这是针对 OpAmp 0.4.7 的个人修改项目，不是 OpAmp 官方项目。修改后需要对应用重新签名（ad-hoc），因此原厂签名会失效；OpAmp 后续更新也会覆盖本项目的修改。
+> 这是针对 OpAmp 0.4.7 / 0.4.8 的个人修改项目，不是 OpAmp 官方项目。修改后需要对应用重新签名（ad-hoc），因此原厂签名会失效；OpAmp 后续更新也会覆盖本项目的修改。
 
 - **项目仓库：** <https://github.com/wsdbb72/opamp-enhance>
 - **预打包下载：** <https://github.com/wsdbb72/opamp-enhance/releases/latest>
@@ -72,7 +72,7 @@
 
 ## 已验证环境
 
-- OpAmp **0.4.7**，`x86_64`
+- OpAmp **0.4.7 / 0.4.8**，`x86_64`
 - macOS **26.7.3**
 - 屏幕逻辑分辨率 **2560×1440**，Dock 位于底部，开启放大效果
 - 已实测：
@@ -85,7 +85,7 @@
   - 进度条拖动：自动从 15% 拖到 65%，OpAmp 实际位置由 `37.988s` 跳到 `165.316s`，与预期 `165.32s` 一致
   - 图标正上方对齐、不随鼠标漂移、Dock 位置变化跟随、移出自动隐藏
   - `install.command` 环境检查（dry-run）与预编译动态库构建路径
-  - 从原版 OpAmp 0.4.7 从零构建时，生成的 `opamp` 主程序与当前已验证安装版字节一致
+  - 从原版 OpAmp 0.4.7 / 0.4.8 从零构建时，生成的 `opamp` 主程序与当前已验证安装版字节一致
 
 代码层面也兼容 Dock 位于左侧/右侧、多屏、系统缩放变化；这些场景尚未逐一实机验证。
 
@@ -122,7 +122,9 @@ opamp-enhance/
 │   ├── settings-zh.tsv                # 设置项与说明
 │   ├── zh-extra-0.4.7.tsv             # 0.4.7 新增词条与补充词条
 │   ├── settings-extra-0.4.7.tsv       # 0.4.7 模板与动态文案
-│   └── zh-complete-0.4.7.tsv          # 完整逐页审计补充词条
+│   ├── zh-complete-0.4.7.tsv          # 完整逐页审计补充词条
+│   ├── zh-gaps.tsv                    # 覆盖审计补齐：两版共有的历史遗漏文案
+│   └── zh-0.4.8-new.tsv               # 覆盖审计补齐：0.4.8 新增文案
 └── vendor/
     └── acorn.cjs                      # Acorn 8.16.0（MIT，用于解析内嵌 JS）
 ```
@@ -141,7 +143,7 @@ opamp-enhance/
 
 **双击 `.command` 安装：**
 
-- `/Applications/OpAmp.app`：**OpAmp 0.4.7 x86_64**
+- `/Applications/OpAmp.app`：**OpAmp 0.4.7 或 0.4.8 x86_64**
 - **Node.js 18+**：用来解析并汉化 OpAmp 的内嵌 JS（已在本机 Node.js 22.24.0 验证）
 - Xcode Command Line Tools：**可选**。检测到时会从源码编译增强库；未检测到时自动改用项目自带的通用预编译库 `prebuilt/libOpAmpEnhance.dylib`（x86_64 + arm64）
 - 除首次安装 Node.js 外无需联网
@@ -155,7 +157,7 @@ opamp-enhance/
 
 ## 一键安装（推荐，双击 `.command`）
 
-1. 先安装 **OpAmp 0.4.7** 到 `/Applications/OpAmp.app`，并至少打开一次。
+1. 先安装 **OpAmp 0.4.7 或 0.4.8** 到 `/Applications/OpAmp.app`，并至少打开一次。
 2. 解压 `opamp-enhance.zip`。
 3. 双击 **`安装 OpAmp 增强.command`**（或 `install.command`）。macOS 会打开“终端”并自动执行安装。
 4. 如果电脑还没有 Node.js 18+，脚本会自动打开 Node.js 官方下载页；安装完成后回到终端按回车即可继续。
@@ -170,7 +172,7 @@ opamp-enhance/
   ```
 - 安装日志会保存在项目目录的 `logs/install-*.log`。
 - 安装过程会短暂关闭并重新打开 OpAmp。
-- 本项目只适配 **OpAmp 0.4.7**；版本不符时脚本会直接停止，不会修改应用。
+- 本项目只适配 **OpAmp 0.4.7 与 0.4.8**；版本不符时脚本会直接停止，不会修改应用。
 
 ---
 
@@ -189,7 +191,7 @@ make build
 ./scripts/build-app.sh /path/to/OpAmp.app
 ```
 
-建议始终用**未修改的 OpAmp 0.4.7 原版**作为输入。脚本支持对已增强版本再次构建（不会重复注入动态库），但如果以后补译后体积变化，可能会受原始压缩槽位限制。
+建议始终用**未修改的 OpAmp 0.4.7 / 0.4.8 原版**作为输入。脚本支持对已增强版本再次构建（不会重复注入动态库），但如果以后补译后体积变化，可能会受原始压缩槽位限制。
 
 ### 2. 安装到 `/Applications`
 
@@ -202,7 +204,7 @@ make install
 安装脚本会：
 
 1. 若 `backups/OpAmp-<版本>-original.app` 已存在，就用这份干净原版作为输入重新构建 `build/OpAmp-enhance.app`；否则先以当前安装版构建。可用 `OPAMP_SKIP_BUILD=1` 跳过构建。
-2. 将当前 `/Applications/OpAmp.app` 备份到 `backups/OpAmp-0.4.7-original.app`（已存在则不覆盖）。
+2. 将当前 `/Applications/OpAmp.app` 备份到 `backups/OpAmp-<版本>-original.app`（已存在则不覆盖）。
 3. 正常退出 OpAmp；如未退出则发送 `TERM`，仍不退出才强制结束。
 4. 原子替换应用包；新的应用无法通过签名验证或无法保持运行时自动恢复旧版本。
 5. 启动 OpAmp。
@@ -245,7 +247,7 @@ make rollback
 ./scripts/install.sh
 
 # 只构建测试版时，请使用原始备份作为输入
-./scripts/build-app.sh backups/OpAmp-0.4.7-original.app
+./scripts/build-app.sh backups/OpAmp-0.4.8-original.app
 ```
 
 > 如果直接对已经汉化过的应用再次运行 `build-app.sh`，脚本会保持幂等（不重复注入、不改坏已有汉化），但新增翻译不会再次套用；补译或改译文时务必使用原版作为输入。
@@ -281,7 +283,7 @@ make rollback
 - 本项目不包含 OpAmp 本体或任何受版权保护的音乐文件；`install.sh` 从本机已安装的 OpAmp 生成备份，请保留原版备份。
 - 修改并重新签名后，官方签名/公证状态不再保留；Gatekeeper 或系统权限提示可能需要你手动确认。
 - 翻译资源、OpAmp 的 KVC 键、`NSScriptCommand` 类名与 SkyLight 私有符号均可能随 OpAmp 或 macOS 更新变化；OpAmp 更新后需要重新构建并按需调整。
-- 当前按 **OpAmp 0.4.7** 的资源和脚本接口适配。构建脚本默认会拒绝其他版本，除非显式设置 `OPAMP_ALLOW_OTHER_VERSION=1`。
+- 当前按 **OpAmp 0.4.7 与 0.4.8** 的资源和脚本接口适配（补丁脚本会自动识别版本并选择对应的压缩符号表）。构建脚本默认会拒绝其他版本，除非显式设置 `OPAMP_ALLOW_OTHER_VERSION=1`。
 - 声音输出、曲库、账户、网络请求等行为仍由 OpAmp 本体负责；本增强库不收集或上传任何数据。
 - 面板宽度固定为 360pt，在 1080p 逻辑分辨率下占屏宽约 18.75%，在 2560×1440 下约 14.1%；在高分屏上由 AppKit 自动按 2x 渲染。
 

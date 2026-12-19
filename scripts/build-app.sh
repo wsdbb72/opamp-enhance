@@ -13,8 +13,11 @@ if [[ ! -d "$SOURCE_APP" ]]; then
 fi
 
 VERSION="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$SOURCE_APP/Contents/Info.plist")"
-if [[ "$VERSION" != "0.4.7" && "${OPAMP_ALLOW_OTHER_VERSION:-0}" != "1" ]]; then
-  echo "This project targets OpAmp 0.4.7 (found $VERSION)." >&2
+# 已适配的版本：0.4.7 与 0.4.8。补丁脚本按版本自动选择压缩符号表，
+# 但其他版本仍需先核对锚点，不能盲目放行。
+SUPPORTED_VERSIONS=("0.4.7" "0.4.8")
+if [[ ! " ${SUPPORTED_VERSIONS[*]} " =~ " ${VERSION} " && "${OPAMP_ALLOW_OTHER_VERSION:-0}" != "1" ]]; then
+  echo "This project targets OpAmp ${SUPPORTED_VERSIONS[*]} (found $VERSION)." >&2
   echo "Set OPAMP_ALLOW_OTHER_VERSION=1 only when adapting the translations/offsets for another version." >&2
   exit 2
 fi

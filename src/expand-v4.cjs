@@ -566,14 +566,36 @@ function replaceRequired(source, from, to, label) {
   if (!source.includes(from)) {
     throw new Error(`[opamp-enhance] ${label} pattern not found; refusing to build a half-patched app`);
   }
-  return source.replace(from, to);
+  // Use a replacer function: a string replacement would interpret `$$`, `$&`,
+  // `` $` ``, `$'` and `$n` inside `to`. Minified 0.4.8 code legitimately
+  // contains `$$` identifiers, and silently collapsing them breaks the app.
+  return source.replace(from, () => to);
 }
+
+// Detect which OpAmp build a start bundle came from. 0.4.8 removed the
+// frontend NativeMediaControls class (media keys / Dock events now live in the
+// native layer) and renamed every minified symbol.
+function isOpAmp048(source) {
+  return source.includes('function fhe(){let e=!0,t=(t,n)=>p(t,({payload:t})=>{e&&n(t)}),n=[t(`applescript-command`');
+}
+
+const CONTROL_BRIDGE_047 = 'globalThis.__opampControlBridge={command(a,v){try{const s=X.getState(),b=s.status,t=s.currentTrack?.id??null;if(a===`play`)s.play();else if(a===`pause`)s.pause();else if(a===`toggle`)s.togglePlayPause();else if(a===`next`)s.next();else if(a===`previous`)s.previous();else if(a===`seek`)s.seek(v);else return JSON.stringify({ok:!1,action:a,error:`unknown_action`});const n=X.getState();return JSON.stringify({ok:!0,action:a,statusBefore:b,statusAfter:n.status,trackBefore:t,trackAfter:n.currentTrack?.id??null,startsPaused:n.startsPaused??null})}catch(e){return JSON.stringify({ok:!1,action:a,error:String(e?.message??e)})}}}';
+const CONTROL_BRIDGE_048 = CONTROL_BRIDGE_047.replaceAll('X.getState()', 'Y.getState()');
 
 // Make the native media-control bridge await listener registration before the
 // app reports startup complete. Cold-start Dock clicks can otherwise arrive
 // before Tauri has attached its applescript-command listener and be dropped.
 function fixNativeMediaControls(source) {
   let out = source;
+  if (isOpAmp048(out)) {
+    // 0.4.8 dropped the frontend media-control class, so there is no listener
+    // readiness to gate. The Dock hover panel still needs a way to drive the
+    // player, so expose the store through the same global bridge contract.
+    return replaceRequired(out,
+      'function fhe(){let e=!0,t=(t,n)=>p(t,({payload:t})=>{e&&n(t)}),n=[t(`applescript-command`',
+      `${CONTROL_BRIDGE_048};function fhe(){let e=!0,t=(t,n)=>p(t,({payload:t})=>{e&&n(t)}),n=[t(\`applescript-command\``,
+      'frontend control bridge');
+  }
   out = replaceRequired(out,
     "return Promise.all(n).then(()=>console.log(`[NativeMediaControls] Initialized and listening for events`)).catch(e=>console.error(`[NativeMediaControls] Failed to initialize:`,e)),()=>{",
     "return this.ready=Promise.all(n).then(()=>console.log(`[NativeMediaControls] Initialized and listening for events`)).catch(e=>console.error(`[NativeMediaControls] Failed to initialize:`,e)),()=>{",
@@ -583,7 +605,7 @@ function fixNativeMediaControls(source) {
   // directly so the Dock panel can invoke the same action as the in-app button.
   out = replaceRequired(out,
     'function v6e(){U4.setCallbacks({onPlay:',
-    'function v6e(){globalThis.__opampControlBridge={command(a,v){try{const s=X.getState(),b=s.status,t=s.currentTrack?.id??null;if(a===`play`)s.play();else if(a===`pause`)s.pause();else if(a===`toggle`)s.togglePlayPause();else if(a===`next`)s.next();else if(a===`previous`)s.previous();else if(a===`seek`)s.seek(v);else return JSON.stringify({ok:!1,action:a,error:`unknown_action`});const n=X.getState();return JSON.stringify({ok:!0,action:a,statusBefore:b,statusAfter:n.status,trackBefore:t,trackAfter:n.currentTrack?.id??null,startsPaused:n.startsPaused??null})}catch(e){return JSON.stringify({ok:!1,action:a,error:String(e?.message??e)})}}},U4.setCallbacks({onPlay:',
+    `function v6e(){${CONTROL_BRIDGE_047},U4.setCallbacks({onPlay:`,
     'frontend control bridge');
   out = replaceRequired(out,
     "xS=us.init().catch(e=>console.error(`[AppServices] Couldn't listen to the engine:`,e));let e=[vie(wce),v6e(),Y2e(),T6e(),M6e(),N6e(),eye()];",
@@ -592,26 +614,38 @@ function fixNativeMediaControls(source) {
   return out;
 }
 
-// OpAmp 0.4.7's hidden-Image preloader can leave a stale failure or mount a
-// second request after its timeout. Let the visible <img> load directly, wait
-// for the native artwork servers to be registered, decode eagerly, and retry
-// transient errors without touching the cached files.
+// OpAmp's hidden-Image preloader can leave a stale failure or mount a second
+// request after its timeout. Let the visible <img> load directly, wait for the
+// native artwork servers to be registered, decode eagerly, and retry transient
+// errors without touching the cached files.
 function fixImagePipeline(source) {
-  const oldHook = 'i;i=!e||!S_e(e)?`ready`:n?.url===e?n.ok?`ready`:`failed`:C_e(e)?`ready`:`waiting`';
-  const directHook = 'i;i=!0||!e||!S_e(e)?`ready`:n?.url===e?n.ok?`ready`:`failed`:C_e(e)?`ready`:`waiting`';
+  const is048 = isOpAmp048(source);
+  // Only the minified helper names differ between the two builds.
+  const oldHook = is048
+    ? 'i;i=!e||!j6e(e)?`ready`:n?.url===e?n.ok?`ready`:`failed`:M6e(e)?`ready`:`waiting`'
+    : 'i;i=!e||!S_e(e)?`ready`:n?.url===e?n.ok?`ready`:`failed`:C_e(e)?`ready`:`waiting`';
+  const directHook = oldHook.replace('i;i=!e||', 'i;i=!0||!e||');
   if (!source.includes(oldHook)) {
     throw new Error('[opamp-enhance] artwork preload hook pattern not found');
   }
   let out = source
     .replace(oldHook, directHook)
     .replaceAll('loading:`lazy`', 'loading:`eager`');
-  const startup = 'Promise.all([Soe(),_l(),Ue(),re?udt():void 0,Edt()]).then(async()=>{let t;if(Idt(t),';
-  const readyStartup = 'Promise.all([Soe(),_l(),Ue(),re?udt():void 0,Edt()]).then(async()=>{let t;globalThis.__opampNativeControlsReady=!0;await Promise.race([E_e(),new Promise(r=>setTimeout(r,5000))]);if(Idt(t),';
+  const startup = is048
+    ? 'Promise.all([qoe(),mf(),ct(),Se?rJe():void 0,_Je()]).then(async()=>{let t;if($$(t),'
+    : 'Promise.all([Soe(),_l(),Ue(),re?udt():void 0,Edt()]).then(async()=>{let t;if(Idt(t),';
+  // 0.4.8 has no frontend media-control readiness promise to await.
+  const readyStartup = is048
+    ? startup.replace('let t;if(', 'let t;globalThis.__opampNativeControlsReady=!0;if(')
+    : startup.replace('let t;if(', 'let t;globalThis.__opampNativeControlsReady=!0;await Promise.race([E_e(),new Promise(r=>setTimeout(r,5000))]);if(');
   out = replaceRequired(out, startup, readyStartup, 'main startup readiness');
-  out = replaceRequired(out,
-    '}).catch(t=>{console.error(`[Main] App initialization failed:`,t),Idt(),re&&setTimeout(()=>{e().show()},50)});',
-    '}).catch(t=>{console.error(`[Main] App initialization failed:`,t),Idt(),globalThis.__opampNativeControlsReady=!0,re&&setTimeout(()=>{e().show()},50)});',
-    'main startup error readiness');
+  const failure = is048
+    ? '}).catch(t=>{console.error(`[Main] App initialization failed:`,t),$$(),Se&&setTimeout(()=>{e().show()},50)});'
+    : '}).catch(t=>{console.error(`[Main] App initialization failed:`,t),Idt(),re&&setTimeout(()=>{e().show()},50)});';
+  const failureReady = is048
+    ? '}).catch(t=>{console.error(`[Main] App initialization failed:`,t),$$(),globalThis.__opampNativeControlsReady=!0,Se&&setTimeout(()=>{e().show()},50)});'
+    : '}).catch(t=>{console.error(`[Main] App initialization failed:`,t),Idt(),globalThis.__opampNativeControlsReady=!0,re&&setTimeout(()=>{e().show()},50)});';
+  out = replaceRequired(out, failure, failureReady, 'main startup error readiness');
   out += `
 ;(function installArtworkRetry(){
   if(globalThis.__opampArtworkRetryInstalled)return;
@@ -817,6 +851,11 @@ module.exports = function translate(source, dictionary, used, settingsDictionary
         if (!(isDisplay(node, parents, uiProperties) || isSettingsText(node, original) || anywhere.has(original))) {
           globalThis.__humanValuePositions?.push({start: node.start, original});
         }
+      } else if (!translation && globalThis.__opampMissing && typeof original === 'string' &&
+          (isDisplay(node, parents, uiProperties) || (isMain && isHumanValue(node, parents)))) {
+        // Coverage audit only: the translator considered this a visible label
+        // but the dictionary has no entry for it. Never affects the build.
+        globalThis.__opampMissing.add(original);
       }
     }
     parents.push(node);

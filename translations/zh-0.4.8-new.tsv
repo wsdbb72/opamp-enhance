@@ -1,0 +1,122 @@
+ playing on its own	 自行播放
+'s current queue	 的当前队列
+16 Bits in 24-Bit Files	24 位文件仅含 16 位
+16 bits in a 24-bit file.	24 位文件中仅有 16 位。
+24-bit files holding a 16-bit recording. They play the same, but the badge says more than they have.	24 位文件里装的是 16 位录音。播放效果相同，但徽标显示的位数高于实际。
+Account Settings	账户设置
+Albums a server holds as several, each with some of the tracks, like files added later. Each shows as one album with all of them.	服务器把一张专辑存成多份，每份只含部分曲目，例如后来添加的文件。OpAmp 会把它们合并显示为一张专辑。
+Albums, playlists and songs you made available offline yourself stay.	你自己设为离线可用的专辑、播放列表和歌曲会保留。
+Audio Engineer	音频工程师
+Audio Settings	音频设置
+Available Offline 	离线可用 
+Balance Engineer	平衡工程师
+Checks are paused.	检查已暂停。
+Checks read a 30-second stretch of each file once you start them. That finds lossy, upsampled and padded files.	开始检查后，会读取每个文件的 30 秒片段。这能找出有损、升频和填充过的文件。
+Checks read a 30-second stretch of each file. That finds lossy, upsampled and padded files, but damage only where it happens to fall.	检查会读取每个文件的 30 秒片段。这能找出有损、升频和填充过的文件，但损坏只在恰好被读到的那一段才会被发现。
+Choose Folder…	选择文件夹…
+Choose Make Available Offline in an album's, playlist's or song's menu, or switch on a whole library below	在专辑、播放列表或歌曲的菜单中选择「设为离线可用」，或在下方开启整个音乐库
+Choose Make Available Offline in an album's, playlist's or song's menu, or switch on a whole library in Settings › Storage.	在专辑、播放列表或歌曲的菜单中选择「设为离线可用」，或在「设置 › 存储」中开启整个音乐库。
+Choose Where to Keep Offline Music	选择离线音乐的存放位置
+Connect your Last.fm account for scrobbling	连接你的 Last.fm 账号以启用播放记录
+Continue here and stop 	在此继续并停止 
+Continue on 	在以下设备继续播放：
+Couldn't Be Analyzed	无法分析
+Couldn't Change Where Offline Music Is Kept	无法更改离线音乐的存放位置
+Couldn't Check the Folder	无法检查该文件夹
+Couldn't analyze the tracks:	无法分析这些曲目：
+Couldn't be read	无法读取
+Couldn't switch profiles	无法切换配置文件
+Doesn't Match Its Checksum	校验和不匹配
+Doesn't match its checksum: it plays to its end, but changed since it was saved.	校验和不匹配：可以一直播放到结尾，但保存后内容已发生变化。
+Downloading for Offline	正在下载以供离线使用
+Drive its playback without stopping music	控制其播放而不中断音乐
+East Germany	东德
+FLAC files whose audio doesn't match the checksum saved in them. Every frame reads, so it's often a tool that rewrote them, not damage.	音频与文件内保存的校验和不符的 FLAC 文件。每一帧都能正常读取，因此多半是某个工具重写过文件，而非文件损坏。
+Free up space or lower Leave Free to keep more.	腾出空间或调低「保留可用空间」以保留更多。
+Free up space, lower Leave Free, or keep offline music on a bigger drive.	腾出空间、调低「保留可用空间」，或把离线音乐放到更大的硬盘上。
+Hi-res files made from CD-quality audio	由 CD 音质音频升频而成的高解析文件
+Hi-res files whose sound stops where their 44.1 or 48 kHz source did. They take more room than the CD-quality audio they hold, and sound the same.	声音在 44.1 或 48 kHz 音源截止处就结束的高解析文件。它们比所含的 CD 音质音频占用更多空间，听感却完全一样。
+Instrument Arranger	器乐编曲
+Its songs can't be read right now. Try again once its server can be reached	暂时无法读取其歌曲。请在其服务器可访问后重试
+Keep What Fits	保留能放下的部分
+Leave Free	保留可用空间
+Libraries keep each song once, as its best copy. A song another library already keeps adds nothing.	各音乐库对每首歌只保留一份最佳副本。另一个音乐库已保留的歌不会再占用空间。
+Made from a lossy file	由有损文件制成
+Made from a lossy file.	由有损文件制成。
+Made from lossy files	由有损文件制成
+Mastering Engineer	母带处理工程师
+Most Tracks	多数曲目
+Move Here	移到这里
+Move Playback Here	把播放移到这里
+Move What Fits	移动能放下的部分
+Move playback to This Device?	把播放移到这台设备？
+Move to 	移动到 
+Moving Offline Music	正在移动离线音乐
+Music downloads while OpAmp is open or playing.	OpAmp 打开或正在播放时才会下载音乐。
+No one is signed in to OpAmp.	没有登录 OpAmp。
+No songs of the album could be read	无法读取该专辑的任何歌曲
+No tempo, key or beat grid for Beat Match	没有可用于节拍匹配的节奏、调性或节拍网格
+Not connected. Music kept there plays again when it's back.	未连接。那里保存的音乐会在恢复连接后重新播放。
+Nothing Playing	未在播放
+On a network share: won't play away from home	位于网络共享：离开家后无法播放
+Other files 	其他文件 
+Play cleanly to their end	可正常播放到结尾
+Play to their end, but changed since they were saved	可一直播放到结尾，但保存后内容已发生变化
+Plays cleanly to its end	可正常播放到结尾
+Reads every file once to find damage anywhere and checksum mismatches	完整读取每个文件一次，以发现任何位置的损坏和校验和不匹配
+Ready to play on 	可在以下设备播放：
+Recording Engineer	录音工程师
+Remove Everything Kept Offline?	移除所有离线保存的内容？
+Serbia and Montenegro	塞尔维亚和黑山
+Show in Explorer	在资源管理器中显示
+Show in File Explorer	在文件资源管理器中显示
+Show in Files	在文件中显示
+Show in Finder	在访达中显示
+Silent throughout	全程静音
+Silent throughout.	全程静音。
+Skip or stop early	提前跳过或停止
+Skips once	跳过 1 次
+Skips twice	跳过 2 次
+Some Tracks	部分曲目
+Sound Engineer	音响工程师
+Sound like the MP3 or AAC they were made from	听感与制作它的 MP3 或 AAC 一致
+Soviet Union	苏联
+Start Fresh	重新开始
+Starts once Analyze Library has gone through every track	在「分析音乐库」处理完所有曲目后开始
+Starts once every file's stretch is checked	在每个文件的片段都检查完后开始
+Starts once you start the checks	在你启动检查后开始
+Still to download 	仍待下载 
+Switch back to 	切回 
+The last 8 bits are empty	最后 8 位为空
+The offline folder	离线文件夹
+This device isn't signed in to the server any more.	这台设备已不再登录该服务器。
+This month	本月
+This week	本周
+Tracks the analysis couldn't read, so they have no tempo, key or beat grid and Beat Match passes over them. Most are silent on purpose, such as a gap before a hidden track.	分析无法读取的曲目，因此没有节奏、调性或节拍网格，节拍匹配会跳过它们。多数是有意静音的，例如隐藏曲目前的空白段。
+Upsampled from CD-quality audio	由 CD 音质音频升频而来
+Upsampled from CD-quality audio.	由 CD 音质音频升频而来。
+Use Folder	使用文件夹
+Use Share	使用共享
+Vocal Arranger	声乐编曲
+Waiting for Space	等待空间
+Waiting for a Connection	等待连接
+Waiting for space	等待空间
+Waiting while music moves	音乐移动期间请等待
+Where music kept offline is stored	离线保存的音乐存放位置
+Whole Library	整个音乐库
+Wikipedia, Wikimedia Commons and Discogs	Wikipedia、Wikimedia Commons 和 Discogs
+Wikipedia, Wikimedia Commons, fanart.tv and Discogs	Wikipedia、Wikimedia Commons、fanart.tv 和 Discogs
+Worst First	最严重优先
+ and stop 	 并停止 
+change its volume	调整其音量
+count the analyzed tracks	统计已分析的曲目
+forget what failed	忽略失败项
+is damaged	已损坏
+is made from a lossy file	由有损文件制成
+is made from lossy files	由有损文件制成
+is upsampled from CD-quality audio	由 CD 音质音频升频而来
+it reads	可读取
+the offline folder	离线文件夹
+the share	该共享
+they read	可读取
+where a CD reaches 22 kHz	CD 可达到 22 kHz 处

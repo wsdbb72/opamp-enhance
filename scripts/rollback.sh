@@ -3,7 +3,16 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 APP="/Applications/OpAmp.app"
-BACKUP="${1:-$ROOT/backups/OpAmp-0.4.7-original.app}"
+BACKUP="${1:-}"
+if [[ -z "$BACKUP" ]]; then
+  # 未显式指定时，回退到与已安装版本相符的原版备份。
+  INSTALLED_VERSION="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP/Contents/Info.plist" 2>/dev/null || true)"
+  if [[ -n "$INSTALLED_VERSION" && -d "$ROOT/backups/OpAmp-${INSTALLED_VERSION}-original.app" ]]; then
+    BACKUP="$ROOT/backups/OpAmp-${INSTALLED_VERSION}-original.app"
+  else
+    BACKUP="$ROOT/backups/OpAmp-0.4.7-original.app"
+  fi
+fi
 
 if [[ ! -d "$BACKUP" ]]; then
   echo "Backup not found: $BACKUP" >&2

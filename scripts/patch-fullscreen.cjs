@@ -24,9 +24,80 @@ const buildDir = process.argv[2] || path.join(ROOT, 'build');
 const localizedDir = path.join(buildDir, 'localized');
 const checkDir = path.join(buildDir, 'syntax-check');
 
-// OpAmp 0.4.7 的入口打包文件名（带内容哈希，随版本变化）。
-const JS_NAME = 'start-Bdb14RF4.js';
-const CSS_NAME = 'start-DYrNt10b.css';
+// 入口打包文件名带内容哈希，随版本变化，因此从资源清单里按前缀识别，
+// 而不是写死某个版本的哈希。
+const manifest = JSON.parse(
+  fs.readFileSync(path.join(buildDir, 'asset-rows.json'), 'utf8')
+);
+function findAsset(prefix, ext) {
+  const row = manifest.find((r) => r.name.startsWith(`/assets/${prefix}-`) && r.name.endsWith(ext));
+  if (!row) throw new Error(`资源清单中找不到 ${prefix}-*${ext}`);
+  return path.basename(row.name);
+}
+const JS_NAME = findAsset('start', '.js');
+const CSS_NAME = findAsset('start', '.css');
+
+// 压缩后的符号名每个版本都不同；这里按版本给出映射，注入代码只引用这些键。
+// 判定依据：0.4.8 起全屏面板组件改名为 TEe，且不再有 fze。
+const SYMBOLS_047 = {
+  panelFn: 'fze',
+  panelCss: 'lG',
+  clsx: 'B',
+  icon: 'R',
+  rating: 'bB',
+  titleText: 'yW',
+  artImage: 'NI',
+  thumbUrl: 'Gb',
+  lyrics: 'hW',
+  credits: 'cG',
+  queueActive: 'iG',
+  upNext: 'ne',
+  progress: 'jRe',
+  badge: 'UB',
+  formatInfo: 'df',
+  panelStore: 'QB',
+  playerStore: 'X',
+  settingsSection: 'xt',
+  settingRow: 'z',
+  switchControl: 'm9',
+  tooltipCss: 'DB',
+  lyricsCss: 'eW',
+  // 面板组件内部的局部变量
+  artistNames: 'ee',
+  artistNode: 'P',
+  settingsAnchor: 'se&&(0,U.jsx)(nZe,{})',
+  menuAnchor: 'onClick:T},...uV(_e,ve)]',
+  lyricsLinesAnchor: 'ref:d,className:eW.lines,children:[',
+};
+const SYMBOLS_048 = {
+  panelFn: 'TEe',
+  panelCss: 'jR',
+  clsx: 'V',
+  icon: 'z',
+  rating: 'HN',
+  titleText: 'VL',
+  artImage: 'fA',
+  thumbUrl: 'Rh',
+  lyrics: 'LL',
+  credits: 'AR',
+  queueActive: 'ER',
+  upNext: 'te',
+  progress: 'WTe',
+  badge: 'fP',
+  formatInfo: 'hl',
+  panelStore: 'xP',
+  playerStore: 'Y',
+  settingsSection: 'Bt',
+  settingRow: 'B',
+  switchControl: 'n4',
+  tooltipCss: 'YN',
+  lyricsCss: 'SL',
+  artistNames: 'I',
+  artistNode: 'F',
+  settingsAnchor: 'De&&(0,U.jsx)(qIe,{})',
+  menuAnchor: 'onClick:T},...NP(_e,ve)]',
+  lyricsLinesAnchor: 'ref:d,className:SL.lines,children:[',
+};
 
 const CSS_MARK = '/* opamp-enhance: fullscreen panel v2 */';
 const JS_MARK = '/*opamp-enhance:fullscreen-v2*/';
@@ -38,6 +109,13 @@ for (const file of [jsPath, cssPath]) {
     throw new Error(`Missing localized asset: ${file}（请先运行 extract-assets.cjs 与 build-localized.cjs）`);
   }
 }
+
+const rawJs = fs.readFileSync(jsPath, 'utf8');
+const S = rawJs.includes(`function ${SYMBOLS_048.panelFn}(){`) ? SYMBOLS_048 : SYMBOLS_047;
+if (!rawJs.includes(`function ${S.panelFn}(){`)) {
+  throw new Error(`未找到全屏面板组件（尝试过 ${SYMBOLS_047.panelFn} / ${SYMBOLS_048.panelFn}），该版本需要重新适配`);
+}
+console.log(`  识别到 OpAmp 构建符号表：${S === SYMBOLS_048 ? '0.4.8+' : '0.4.7'}（面板组件 ${S.panelFn}）`);
 
 /** 从 openIndex 处的 `[` 开始扫描，返回配对 `]` 之后的下标。 */
 function matchBracket(source, openIndex) {
@@ -90,56 +168,56 @@ function __opampFsGet(){try{return localStorage.getItem(__opampFsKey)!==\`0\`}ca
 var __opampFsSubs=new Set;
 function __opampFsSub(f){__opampFsSubs.add(f);return()=>{__opampFsSubs.delete(f)}}
 function __opampFsSet(v){try{localStorage.setItem(__opampFsKey,v?\`1\`:\`0\`)}catch{}__opampFsSubs.forEach(f=>{try{f()}catch{}})}
-function __opampFsFmt(f){if(!f)return null;try{let p=df(f,!1);return[p.name,p.detail].filter(Boolean).join(\` \`)}catch{return f}}
-function __opampFsOpen(){try{__opampFsSet(!0);let e=QB.getState();e.open(),e.setFullscreen(!0)}catch(t){console.warn(\`[opamp-enhance] 无法进入全屏展示\`,t)}}
-function __opampFsRow(){let[e,t]=(0,H.useState)(__opampFsGet);return(0,H.useEffect)(()=>__opampFsSub(()=>t(__opampFsGet())),[]),(0,U.jsx)(xt,{title:\`OpAmp 增强\`,children:(0,U.jsx)(z,{label:\`新版全屏播放界面\`,description:\`上半部分左侧为专辑封面，右侧为歌曲信息、进度条与播放控制；下半部分为独立歌词区。关闭后恢复原版全屏面板。\`,children:(0,U.jsx)(m9,{checked:e,onChange:e=>__opampFsSet(e)})})})}
+function __opampFsFmt(f){if(!f)return null;try{let p=${S.formatInfo}(f,!1);return[p.name,p.detail].filter(Boolean).join(\` \`)}catch{return f}}
+function __opampFsOpen(){try{__opampFsSet(!0);let e=${S.panelStore}.getState();e.open(),e.setFullscreen(!0)}catch(t){console.warn(\`[opamp-enhance] 无法进入全屏展示\`,t)}}
+function __opampFsRow(){let[e,t]=(0,H.useState)(__opampFsGet);return(0,H.useEffect)(()=>__opampFsSub(()=>t(__opampFsGet())),[]),(0,U.jsx)(${S.settingsSection},{title:\`OpAmp 增强\`,children:(0,U.jsx)(${S.settingRow},{label:\`新版全屏播放界面\`,description:\`上半部分左侧为专辑封面，右侧为歌曲信息、进度条与播放控制；下半部分为独立歌词区。关闭后恢复原版全屏面板。\`,children:(0,U.jsx)(${S.switchControl},{checked:e,onChange:e=>__opampFsSet(e)})})})}
 `;
 
 // 全局「液态玻璃」背景层：取自当前播放曲目的封面，挂在 document.body 最底层，
 // 通过双图层交叉淡入淡出实现换曲时的平滑过渡。
 const GLASS = `
 var __opampGlass={root:null,imgs:null,cur:0,src:void 0};
-function __opampGlassUrl(e){if(!e)return null;try{return!e.serverId||!e.albumThumb?e.thumbUrl||null:Gb(e.serverId,e.albumThumb,800,800)||e.thumbUrl||null}catch{return e.thumbUrl||null}}
+function __opampGlassUrl(e){if(!e)return null;try{return!e.serverId||!e.albumThumb?e.thumbUrl||null:${S.thumbUrl}(e.serverId,e.albumThumb,800,800)||e.thumbUrl||null}catch{return e.thumbUrl||null}}
 function __opampGlassSync(e){let t=__opampGlass;if(!t.root)return;let n=__opampGlassUrl(e);if(n===t.src)return;t.src=n;let r=t.imgs[t.cur^1],i=t.imgs[t.cur];t.cur^=1;if(!n){r.removeAttribute(\`src\`),r.classList.remove(\`on\`),i.classList.remove(\`on\`);return}r.onload=()=>{r.classList.add(\`on\`),i.classList.remove(\`on\`)},r.onerror=()=>{r.classList.remove(\`on\`)},r.src=n}
-function __opampGlassInit(){if(__opampGlass.root||typeof document==\`undefined\`||!document.body)return;let e=document.createElement(\`div\`);e.className=\`opamp-glass-root\`,e.setAttribute(\`aria-hidden\`,\`true\`);let t=document.createElement(\`img\`),n=document.createElement(\`img\`);t.className=n.className=\`opamp-glass-img\`,t.alt=n.alt=\`\`;let r=document.createElement(\`div\`);r.className=\`opamp-glass-tint\`,e.append(t,n,r),document.body.appendChild(e),__opampGlass.root=e,__opampGlass.imgs=[t,n];try{X.subscribe((e,t)=>{let n=e.currentTrack,r=t.currentTrack;((n?.id??null)!==(r?.id??null)||(n?.albumThumb??null)!==(r?.albumThumb??null))&&__opampGlassSync(n)})}catch(t){console.warn(\`[opamp-enhance] 玻璃背景订阅失败\`,t)}try{__opampGlassSync(X.getState().currentTrack)}catch{}}
+function __opampGlassInit(){if(__opampGlass.root||typeof document==\`undefined\`||!document.body)return;let e=document.createElement(\`div\`);e.className=\`opamp-glass-root\`,e.setAttribute(\`aria-hidden\`,\`true\`);let t=document.createElement(\`img\`),n=document.createElement(\`img\`);t.className=n.className=\`opamp-glass-img\`,t.alt=n.alt=\`\`;let r=document.createElement(\`div\`);r.className=\`opamp-glass-tint\`,e.append(t,n,r),document.body.appendChild(e),__opampGlass.root=e,__opampGlass.imgs=[t,n];try{${S.playerStore}.subscribe((e,t)=>{let n=e.currentTrack,r=t.currentTrack;((n?.id??null)!==(r?.id??null)||(n?.albumThumb??null)!==(r?.albumThumb??null))&&__opampGlassSync(n)})}catch(t){console.warn(\`[opamp-enhance] 玻璃背景订阅失败\`,t)}try{__opampGlassSync(${S.playerStore}.getState().currentTrack)}catch{}}
 typeof document<\`u\`&&(document.body?__opampGlassInit():document.addEventListener(\`DOMContentLoaded\`,__opampGlassInit));
 `;
 
 const HOOK = `let[__fsNew,__setFsNew]=(0,H.useState)(__opampFsGet);(0,H.useEffect)(()=>__opampFsSub(()=>__setFsNew(__opampFsGet())),[]);let[__fsCover,__setFsCover]=(0,H.useState)(!1),__fsPull=(0,H.useRef)(0),__fsOnWheel=e=>{if(__fsCover){if(e.deltaY>0){__fsPull.current+=e.deltaY;if(__fsPull.current>140){__fsPull.current=0,__setFsCover(!1)}}else __fsPull.current=0;return}let t=e.target,n=null;for(;t&&t!==e.currentTarget;t=t.parentElement){if(t.scrollHeight>t.clientHeight+1){n=t;break}}if(n&&n.scrollTop>0){__fsPull.current=0;return}if(e.deltaY<0){__fsPull.current-=e.deltaY;if(__fsPull.current>140){__fsPull.current=0,__setFsCover(!0)}}else __fsPull.current=0};`;
 
-// 标题行右侧的喜欢/评分按钮，与原版 te 中的实现保持一致。
-const LIKE = `o&&!o.live&&d&&(u===\`like\`?(0,U.jsx)(\`button\`,{onClick:()=>{p||g.current?.play(\`bounce\`),m()},className:B(lG.likeButton,p&&lG.likeButtonActive),"aria-pressed":p,title:p?\`Unlike ( ⌘L )\`:\`Like ( ⌘L )\`,children:(0,U.jsx)(R,{ref:g,name:\`heart\`,size:20,axes:{fill:+!!p}})}):(0,U.jsx)(bB,{rating:f,onRate:h,size:18,showEmpty:!0}))`;
+// 标题行右侧的喜欢/评分按钮，与原版实现保持一致。
+const LIKE = `o&&!o.live&&d&&(u===\`like\`?(0,U.jsx)(\`button\`,{onClick:()=>{p||g.current?.play(\`bounce\`),m()},className:${S.clsx}(${S.panelCss}.likeButton,p&&${S.panelCss}.likeButtonActive),"aria-pressed":p,title:p?\`Unlike ( ⌘L )\`:\`Like ( ⌘L )\`,children:(0,U.jsx)(${S.icon},{ref:g,name:\`heart\`,size:20,axes:{fill:+!!p}})}):(0,U.jsx)(${S.rating},{rating:f,onRate:h,size:18,showEmpty:!0}))`;
 
-const NOTES = "(0,U.jsxs)(`div`,{className:`opamp-fs-notes`,children:[(0,U.jsx)(cG,{variant:`fullscreen`}),!o?.live&&(0,U.jsx)(iG,{active:e,variant:`fullscreen`}),ne]})";
+const NOTES = `(0,U.jsxs)(\`div\`,{className:\`opamp-fs-notes\`,children:[(0,U.jsx)(${S.credits},{variant:\`fullscreen\`}),!o?.live&&(0,U.jsx)(${S.queueActive},{active:e,variant:\`fullscreen\`}),${S.upNext}]})`;
 
-const LYRICS_AREA = "(0,U.jsx)(`div`,{className:`opamp-fs-lyrics`,children:y||v?(0,U.jsx)(hW,{lyrics:_,variant:`fullscreen`,expanded:!0,footer:" + NOTES + "}):(0,U.jsxs)(`div`,{className:`opamp-fs-empty`,children:[(0,U.jsx)(`span`,{className:`opamp-fs-emptyLabel`,children:`纯音乐`})," + NOTES + "]})})";
+const LYRICS_AREA = `(0,U.jsx)(\`div\`,{className:\`opamp-fs-lyrics\`,children:y||v?(0,U.jsx)(${S.lyrics},{lyrics:_,variant:\`fullscreen\`,expanded:!0,footer:${NOTES}}):(0,U.jsxs)(\`div\`,{className:\`opamp-fs-empty\`,children:[(0,U.jsx)(\`span\`,{className:\`opamp-fs-emptyLabel\`,children:\`纯音乐\`}),${NOTES}]})})`;
 
-const META = `(0,U.jsxs)(\`div\`,{className:\`opamp-fs-meta\`,children:[(0,U.jsxs)(\`div\`,{className:\`opamp-fs-titleRow\`,children:[(0,U.jsx)(yW,{className:\`opamp-fs-title\`,title:o?.title,children:o?.title},\`fs-title-\${o?.id}\`),${LIKE}]}),(0,U.jsx)(\`span\`,{className:\`opamp-fs-badge\`,children:(0,U.jsx)(UB,{format:o?.format,popover:\`hover\`,placement:\`bottom\`,fallback:__opampFsFmt(o?.format)?(0,U.jsx)(\`span\`,{className:\`opamp-fs-fallback\`,children:__opampFsFmt(o?.format)}):null})}),(0,U.jsx)(\`span\`,{className:\`opamp-fs-artist\`,title:ee,children:P}),(0,U.jsx)(\`span\`,{className:\`opamp-fs-album\`,title:o?.album,children:o?.album})]})`;
+const META = `(0,U.jsxs)(\`div\`,{className:\`opamp-fs-meta\`,children:[(0,U.jsxs)(\`div\`,{className:\`opamp-fs-titleRow\`,children:[(0,U.jsx)(${S.titleText},{className:\`opamp-fs-title\`,title:o?.title,children:o?.title},\`fs-title-\${o?.id}\`),${LIKE}]}),(0,U.jsx)(\`span\`,{className:\`opamp-fs-badge\`,children:(0,U.jsx)(${S.badge},{format:o?.format,popover:\`hover\`,placement:\`bottom\`,fallback:__opampFsFmt(o?.format)?(0,U.jsx)(\`span\`,{className:\`opamp-fs-fallback\`,children:__opampFsFmt(o?.format)}):null})}),(0,U.jsx)(\`span\`,{className:\`opamp-fs-artist\`,title:${S.artistNames},children:${S.artistNode}}),(0,U.jsx)(\`span\`,{className:\`opamp-fs-album\`,title:o?.album,children:o?.album})]})`;
 
-const TOP_AREA = `(0,U.jsxs)(\`div\`,{className:\`opamp-fs-top\`,children:[N,(0,U.jsxs)(\`div\`,{className:\`opamp-fs-side\`,children:[${META},(0,U.jsx)(jRe,{})]})]})`;
+const TOP_AREA = `(0,U.jsxs)(\`div\`,{className:\`opamp-fs-top\`,children:[N,(0,U.jsxs)(\`div\`,{className:\`opamp-fs-side\`,children:[${META},(0,U.jsx)(${S.progress},{})]})]})`;
 
 // 在歌词区顶部继续向上滚动时切换到的「全屏封面」布局。
-const COVER_AREA = `(0,U.jsxs)(\`div\`,{className:\`opamp-fs-cover\`,children:[N,(0,U.jsxs)(\`div\`,{className:\`opamp-fs-coverSide\`,children:[${META},(0,U.jsx)(jRe,{})]})]})`;
+const COVER_AREA = `(0,U.jsxs)(\`div\`,{className:\`opamp-fs-cover\`,children:[N,(0,U.jsxs)(\`div\`,{className:\`opamp-fs-coverSide\`,children:[${META},(0,U.jsx)(${S.progress},{})]})]})`;
 
 const NEW_CHILDREN = `__fsCover?${COVER_AREA}:(0,U.jsxs)(U.Fragment,{children:[${TOP_AREA},${LYRICS_AREA}]})`;
 
-let js = fs.readFileSync(jsPath, 'utf8');
+let js = rawJs;
 if (js.includes(JS_MARK)) {
   console.log('  start JS 已包含全屏面板补丁，跳过');
 } else {
   // 1) 注入状态存储与设置行组件（放在全屏面板组件之前）
-  js = replaceOnce(js, 'function fze(){', `${STORE}${GLASS}function fze(){${HOOK}`, 'fze 组件');
+  js = replaceOnce(js, `function ${S.panelFn}(){`, `${STORE}${GLASS}function ${S.panelFn}(){${HOOK}`, '全屏面板组件');
 
   // 2) 面板根节点追加新布局标记类
   js = replaceOnce(
     js,
-    'B(lG.panel,lG.fullscreen)',
-    'B(lG.panel,lG.fullscreen,__fsNew?`opamp-fs-panel`:``)',
+    `${S.clsx}(${S.panelCss}.panel,${S.panelCss}.fullscreen)`,
+    `${S.clsx}(${S.panelCss}.panel,${S.panelCss}.fullscreen,__fsNew?\`opamp-fs-panel\`:\`\`)`,
     '全屏面板根节点'
   );
 
   // 3) 用条件表达式包裹原有的两栏布局
-  const anchor = 'className:lG.fullscreenLayout,children:[';
+  const anchor = `className:${S.panelCss}.fullscreenLayout,children:[`;
   const anchorIndex = js.indexOf(anchor);
   if (anchorIndex < 0) throw new Error(`未找到锚点（全屏布局）：${anchor}`);
   if (js.indexOf(anchor, anchorIndex + anchor.length) >= 0) {
@@ -149,7 +227,7 @@ if (js.includes(JS_MARK)) {
   const closeIndex = matchBracket(js, openIndex);
   const originalChildren = js.slice(openIndex + 1, closeIndex - 1);
   const replacement =
-    'className:B(lG.fullscreenLayout,__fsNew?`opamp-fs`:``),' +
+    `className:${S.clsx}(${S.panelCss}.fullscreenLayout,__fsNew?\`opamp-fs\`:\`\`),` +
     'onWheel:__fsNew?__fsOnWheel:void 0,' +
     `children:__fsNew?[${NEW_CHILDREN}]:[${originalChildren}]`;
   js = js.slice(0, anchorIndex) + replacement + js.slice(closeIndex);
@@ -157,16 +235,16 @@ if (js.includes(JS_MARK)) {
   // 4) 在外观设置面板末尾加入开关行
   js = replaceOnce(
     js,
-    'se&&(0,U.jsx)(nZe,{})',
-    '(0,U.jsx)(__opampFsRow,{}),se&&(0,U.jsx)(nZe,{})',
+    S.settingsAnchor,
+    `(0,U.jsx)(__opampFsRow,{}),${S.settingsAnchor}`,
     '外观设置面板'
   );
 
   // 5) 让音质徽标的音频链路悬浮窗支持向下展开（默认行为保持向上）
   js = replaceOnce(
     js,
-    'function UB({format:e,popover:t,compact:n=!1,className:r})',
-    'function UB({format:e,popover:t,compact:n=!1,className:r,placement:__fsPlace=`top`,fallback:__fsFallback})',
+    `function ${S.badge}({format:e,popover:t,compact:n=!1,className:r})`,
+    `function ${S.badge}({format:e,popover:t,compact:n=!1,className:r,placement:__fsPlace=\`top\`,fallback:__fsFallback})`,
     '音质徽标组件签名'
   );
   js = replaceOnce(
@@ -190,8 +268,8 @@ if (js.includes(JS_MARK)) {
     );
     js = replaceOnce(
       js,
-      `className:DB.tooltip,style:${variable},`,
-      `className:B(DB.tooltip,e.placement===\`bottom\`?\`opamp-fs-tip-down\`:\`\`),style:${variable},`,
+      `className:${S.tooltipCss}.tooltip,style:${variable},`,
+      `className:${S.clsx}(${S.tooltipCss}.tooltip,e.placement===\`bottom\`?\`opamp-fs-tip-down\`:\`\`),style:${variable},`,
       `${name} 根节点`
     );
   }
@@ -199,12 +277,12 @@ if (js.includes(JS_MARK)) {
   // 6) 歌词组件支持在歌词末尾追加信息区（滚动到底部即可看到艺人/厂牌/专辑等信息）
   js = replaceOnce(
     js,
-    'function hW({lyrics:e,variant:t,expanded:n,className:r})',
-    'function hW({lyrics:e,variant:t,expanded:n,className:r,footer:__fsFooter})',
+    `function ${S.lyrics}({lyrics:e,variant:t,expanded:n,className:r})`,
+    `function ${S.lyrics}({lyrics:e,variant:t,expanded:n,className:r,footer:__fsFooter})`,
     '歌词组件签名'
   );
   {
-    const linesAnchor = 'ref:d,className:eW.lines,children:[';
+    const linesAnchor = S.lyricsLinesAnchor;
     const linesIndex = js.indexOf(linesAnchor);
     if (linesIndex < 0) throw new Error(`未找到锚点（歌词行容器）：${linesAnchor}`);
     if (js.indexOf(linesAnchor, linesIndex + linesAnchor.length) >= 0) {
@@ -218,8 +296,8 @@ if (js.includes(JS_MARK)) {
   // 7) 底部播放栏右键菜单新增「全屏展示」入口（位于「正在播放」之后）
   js = replaceOnce(
     js,
-    'onClick:T},...uV(_e,ve)]',
-    'onClick:T},{id:`fullscreen-display`,label:"全屏展示",icon:(0,U.jsx)(R,{name:`fullScreen`,size:16}),onClick:__opampFsOpen},...uV(_e,ve)]',
+    S.menuAnchor,
+    `onClick:T},{id:\`fullscreen-display\`,label:"全屏展示",icon:(0,U.jsx)(${S.icon},{name:\`fullScreen\`,size:16}),onClick:__opampFsOpen},${S.menuAnchor.slice('onClick:T},'.length)}`,
     '播放栏右键菜单'
   );
 
@@ -235,7 +313,7 @@ if (js.includes(JS_MARK)) {
 // 主题补丁：强制使用深色外观
 // ---------------------------------------------------------------------------
 
-const THEMES_NAME = 'themes-D_puKLLV.js';
+const THEMES_NAME = findAsset('themes', '.js');
 const THEMES_MARK = '/*opamp-enhance:force-dark*/';
 const themesPath = path.join(localizedDir, THEMES_NAME);
 if (fs.existsSync(themesPath)) {
