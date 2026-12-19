@@ -660,6 +660,8 @@ static void OpAmpInstallWebKitArtworkFix(void) {
 
 #pragma mark - Chinese menu localization
 
+static NSString *OscBrandizeMenuTitle(NSString *s);
+
 static NSString *LocalizedMenuTitle(NSString *title) {
     static NSDictionary<NSString *, NSString *> *titles;
     static dispatch_once_t once;
@@ -767,7 +769,14 @@ static NSString *LocalizedMenuTitle(NSString *title) {
             @"About": @"关于",
         };
     });
-    return title ? (titles[title] ?: title) : nil;
+    return title ? OscBrandizeMenuTitle(titles[title] ?: title) : nil;
+}
+
+// 宇宙音乐品牌化：菜单标题里的 "OpAmp" 统一替换为品牌名。
+static NSString *OscBrandizeMenuTitle(NSString *s) {
+    if (!s || s.length == 0) return s;
+    if ([s containsString:@"宇宙音乐"]) return s;
+    return [s stringByReplacingOccurrencesOfString:@"OpAmp" withString:@"宇宙音乐"];
 }
 
 static void TranslateMenu(NSMenu *menu) {
@@ -1399,7 +1408,7 @@ static NSString *OscFormatTime(double seconds) {
                                  NSWindowCollectionBehaviorIgnoresCycle |
                                  NSWindowCollectionBehaviorStationary);
     _panel.appearance = [NSAppearance appearanceNamed:NSAppearanceNameDarkAqua];
-    _panel.title = @"OpAmp";
+    _panel.title = @"宇宙音乐";
 
     OpAmpHoverRootView *root = [[OpAmpHoverRootView alloc] initWithFrame:contentRect];
     root.autoresizingMask = NSViewWidthSizable | NSViewHeightSizable;
@@ -1560,11 +1569,11 @@ static NSString *OscFormatTime(double seconds) {
     if ([bundleID isEqualToString:NSBundle.mainBundle.bundleIdentifier] ||
         [bundleID isEqualToString:@"com.itsnwa.opamp"]) return YES;
     NSString *label = OscStringValue(data[@"file-label"]);
-    if ([label isEqualToString:@"OpAmp"]) return YES;
+    if ([label isEqualToString:@"OpAmp"] || [label isEqualToString:@"宇宙音乐"]) return YES;
     NSDictionary *fileData = data[@"file-data"];
     if ([fileData isKindOfClass:NSDictionary.class]) {
         NSString *urlString = OscStringValue(fileData[@"_CFURLString"]);
-        if ([urlString containsString:@"/OpAmp.app"]) return YES;
+        if ([urlString containsString:@"/OpAmp.app"] || [urlString containsString:@"/宇宙音乐.app"]) return YES;
     }
     return NO;
 }
@@ -1780,7 +1789,8 @@ static AXUIElementRef OscFindOpAmpDockItem(AXUIElementRef element, int depth) {
         }
         if ([subrole isEqualToString:@"AXApplicationDockItem"] &&
             ([title isEqualToString:@"OpAmp"] || [description isEqualToString:@"OpAmp"] ||
-             [title isEqualToString:@"Opamp"] || [description isEqualToString:@"Opamp"])) {
+             [title isEqualToString:@"Opamp"] || [description isEqualToString:@"Opamp"] ||
+             [title isEqualToString:@"宇宙音乐"] || [description isEqualToString:@"宇宙音乐"])) {
             return (AXUIElementRef)CFRetain(element);
         }
     }

@@ -37,6 +37,13 @@ node "$ROOT/scripts/build-localized.cjs" "$BUILD"
 echo "==> Applying the redesigned fullscreen player panel"
 node "$ROOT/scripts/patch-fullscreen.cjs" "$BUILD"
 
+# 宇宙音乐品牌化：替换前端可见的 OpAmp 文案（OPAMP_BRAND=0 可关闭）。
+BRAND="${OPAMP_BRAND:-宇宙音乐}"
+if [[ "$BRAND" != "0" ]]; then
+  echo "==> Applying \"$BRAND\" branding to frontend text"
+  node "$ROOT/scripts/patch-brand.cjs" "$BUILD" "$BRAND"
+fi
+
 echo "==> Patching the staging executable"
 node "$ROOT/scripts/patch-assets.cjs" "$STAGE/Contents/MacOS/opamp" "$BUILD"
 
@@ -55,6 +62,25 @@ else
   "$ROOT/scripts/build-dylib.sh" "$DYLIB_OUT" "$ARCH"
 fi
 node "$ROOT/scripts/inject-dylib.cjs" "$STAGE/Contents/MacOS/opamp" '@executable_path/../Frameworks/libOpAmpEnhance.dylib'
+
+# 品牌化打包：显示名 / 图标 / bundle 命名（标识符保持 com.itsnwa.opamp 不变，
+# 以免丢失 Application Support 里的资料库、设置与 Plex 登录）。
+if [[ "$BRAND" != "0" ]]; then
+  PLIST="$STAGE/Contents/Info.plist"
+  ICNS="$ROOT/brand/$BRAND.icns"
+  echo "==> Rebranding bundle as $BRAND"
+  /usr/libexec/PlistBuddy -c "Set :CFBundleName $BRAND" "$PLIST"
+  /usr/libexec/PlistBuddy -c "Add :CFBundleDisplayName string $BRAND" "$PLIST" 2>/dev/null ||
+    /usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName $BRAND" "$PLIST"
+  if [[ -f "$ICNS" ]]; then
+    cp "$ICNS" "$STAGE/Contents/Resources/$BRAND.icns"
+    /usr/libexec/PlistBuddy -c "Set :CFBundleIconFile $BRAND" "$PLIST"
+  else
+    echo "  (brand/$BRAND.icns missing; keeping original icon)"
+  fi
+  mv "$STAGE" "$BUILD/$BRAND.app"
+  STAGE="$BUILD/$BRAND.app"
+fi
 
 echo "==> Codesigning"
 for nested in \

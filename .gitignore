@@ -3,3 +3,5 @@ backups/
 .DS_Store
 *.log
 logs/
+win/
+dist/

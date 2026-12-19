@@ -44,7 +44,8 @@ for (const row of manifest) {
   // legitimately exceed the original English Brotli size by a few kilobytes,
   // so allow the stream to grow into that verified zero padding.
   let capacity = row.dataLength;
-  while (row.dataOffset + capacity < binary.length &&
+  const limit = row.dataEndLimit ?? binary.length;
+  while (row.dataOffset + capacity < limit &&
          binary[row.dataOffset + capacity] === 0) {
     capacity++;
   }
