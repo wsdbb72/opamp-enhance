@@ -19,7 +19,7 @@ if (binary.length < 40 || binary.readUInt32LE(0) !== 0xfeedfacf) {
 
 const SCAN_BYTES = 6_000_000;
 const scanStart = Math.max(0, Math.floor((binary.length - SCAN_BYTES) / 8) * 8);
-const assetNamePattern = /^\/(?:assets\/[^/]+\.(?:js|html)|(?:index|about|acknowledgements)\.html)$/;
+const assetNamePattern = /^\/(?:assets\/[^/]+\.(?:js|html|css)|(?:index|about|acknowledgements)\.html)$/;
 const assetRows = new Map();
 
 for (let row = scanStart; row + 32 <= binary.length; row += 8) {
@@ -76,7 +76,7 @@ for (const row of rows) {
 
 const manifest = rows.map(({ raw, ...rest }) => rest);
 fs.writeFileSync(path.join(buildDir, 'asset-rows.json'), JSON.stringify(manifest, null, 2) + '\n');
-console.log(`Extracted ${rows.length} JS/HTML assets from ${binaryPath}`);
+console.log(`Extracted ${rows.length} JS/HTML/CSS assets from ${binaryPath}`);
 for (const row of rows) {
   console.log(`  ${row.name}  raw=${row.rawLength}  packed=${row.dataLength}`);
 }

@@ -25,11 +25,14 @@ mkdir -p "$BUILD"
 ditto "$SOURCE_APP" "$STAGE"
 mkdir -p "$STAGE/Contents/Frameworks"
 
-echo "==> Extracting embedded JS/HTML assets"
+echo "==> Extracting embedded JS/HTML/CSS assets"
 node "$ROOT/scripts/extract-assets.cjs" "$STAGE/Contents/MacOS/opamp" "$BUILD"
 
 echo "==> Applying Simplified Chinese translations"
 node "$ROOT/scripts/build-localized.cjs" "$BUILD"
+
+echo "==> Applying the redesigned fullscreen player panel"
+node "$ROOT/scripts/patch-fullscreen.cjs" "$BUILD"
 
 echo "==> Patching the staging executable"
 node "$ROOT/scripts/patch-assets.cjs" "$STAGE/Contents/MacOS/opamp" "$BUILD"

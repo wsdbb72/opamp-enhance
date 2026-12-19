@@ -2582,12 +2582,93 @@ static AXUIElementRef OscFindOpAmpDockItem(AXUIElementRef element, int depth) {
 
 @end
 
+#pragma mark - 主窗口铺满屏幕
+
+// Tauri 会按上一次保存的尺寸恢复窗口；如果那个尺寸来自另一块屏幕，窗口就会有一大部分
+// 落在当前屏幕之外，全屏播放面板的内容也会跟着跑到屏幕外。这里在启动时把主窗口铺满它
+// 所在屏幕的可见区域，之后只在窗口越界时纠正，不打断用户手动调整尺寸。
+
+static NSWindow *OpAmpFindMainWindow(void) {
+    NSWindow *candidate = NSApp.mainWindow ?: NSApp.keyWindow;
+    if (candidate && !candidate.isMiniaturized && ![candidate isKindOfClass:[NSPanel class]]) {
+        return candidate;
+    }
+    for (NSWindow *window in NSApp.windows) {
+        if (!window.isVisible || window.isMiniaturized) continue;
+        if ([window isKindOfClass:[NSPanel class]]) continue;
+        return window;
+    }
+    return nil;
+}
+
+static BOOL OpAmpWindowCanBeFitted(NSWindow *window) {
+    if (!window || window.isMiniaturized) return NO;
+    if ([window isKindOfClass:[NSPanel class]]) return NO;
+    if (window.styleMask & NSWindowStyleMaskFullScreen) return NO;
+    if (!window.isVisible) return NO;
+    return YES;
+}
+
+static NSScreen *OpAmpPreferredScreen(void) {
+    // 优先使用竖屏（高 > 宽）的屏幕，其次是鼠标所在的屏幕。
+    for (NSScreen *screen in NSScreen.screens) {
+        NSRect frame = screen.frame;
+        if (frame.size.height > frame.size.width) return screen;
+    }
+    NSPoint mouse = NSEvent.mouseLocation;
+    for (NSScreen *screen in NSScreen.screens) {
+        if (NSPointInRect(mouse, screen.frame)) return screen;
+    }
+    return NSScreen.mainScreen;
+}
+
+static void OpAmpFitWindowToItsScreen(NSWindow *window, BOOL force) {
+    if (!OpAmpWindowCanBeFitted(window)) return;
+    NSScreen *screen = force ? OpAmpPreferredScreen() : (window.screen ?: NSScreen.mainScreen);
+    if (!screen) return;
+    NSRect visible = screen.visibleFrame;
+    if (NSIsEmptyRect(visible)) return;
+    NSRect frame = window.frame;
+    BOOL overflows = !NSContainsRect(visible, frame);
+    if (!force && !overflows) return;
+    if (NSEqualRects(frame, visible)) return;
+    [window setFrame:visible display:YES animate:NO];
+}
+
+static void OpAmpInstallWindowFitting(void) {
+    static dispatch_once_t once;
+    dispatch_once(&once, ^{
+        // 启动后把主窗口铺满其所在屏幕（窗口可能稍晚才创建，因此重试两次）。
+        for (NSNumber *delay in @[@1.2, @3.0]) {
+            dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(delay.doubleValue * NSEC_PER_SEC)),
+                           dispatch_get_main_queue(), ^{
+                @autoreleasepool {
+                    NSWindow *window = OpAmpFindMainWindow();
+                    if (window) OpAmpFitWindowToItsScreen(window, YES);
+                }
+            });
+        }
+        // 之后仅在窗口越出屏幕时纠正。
+        [[NSNotificationCenter defaultCenter] addObserverForName:NSWindowDidBecomeKeyNotification
+                                                          object:nil
+                                                           queue:NSOperationQueue.mainQueue
+                                                      usingBlock:^(NSNotification *note) {
+            NSWindow *window = note.object;
+            if (![window isKindOfClass:[NSWindow class]]) return;
+            OpAmpFitWindowToItsScreen(window, NO);
+        }];
+    });
+}
+
 #pragma mark - Installation
 
 static void StartOpAmpEnhancements(void) {
     static dispatch_once_t once;
     dispatch_once(&once, ^{
         @autoreleasepool {
+#ifndef OPAMP_DISABLE_WINDOW_FIT
+            OpAmpInstallWindowFitting();
+#endif
 #ifndef OPAMP_DISABLE_DOCK_HOVER
             [[OpAmpDockHoverController sharedController] start];
 #endif
