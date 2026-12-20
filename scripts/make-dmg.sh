@@ -22,10 +22,14 @@ VOLNAME="宇宙音乐 0.4.8 ${ARCH}"
 STAGE="$(mktemp -d /tmp/cosmos-dmg-stage.XXXXXX)"
 chmod 755 "$STAGE"
 RW="$(mktemp -u /tmp/cosmos-dmg-rw.XXXXXX).dmg"
-trap 'hdiutil detach "/Volumes/${VOLNAME}" >/dev/null 2>&1 || true; rm -rf "$STAGE" "$RW"' EXIT
+trap 'hdiutil detach "/Volumes/${VOLNAME}" >/dev/null 2>&1 || true; /bin/rm -rf "$STAGE" "$RW"' EXIT
 
 echo "==> Staging $APP"
 ditto "$APP" "$STAGE/宇宙音乐.app"
+if [[ -e "$STAGE/宇宙音乐.app/Contents/CodeResources" ]]; then
+  echo "Refusing to package: stale notarization ticket found in $APP" >&2
+  exit 4
+fi
 ln -s /Applications "$STAGE/Applications"
 cp "$ROOT/brand/宇宙音乐.icns" "$STAGE/.VolumeIcon.icns"
 

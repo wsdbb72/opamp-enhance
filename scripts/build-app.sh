@@ -23,7 +23,9 @@ if [[ ! " ${SUPPORTED_VERSIONS[*]} " =~ " ${VERSION} " && "${OPAMP_ALLOW_OTHER_V
 fi
 
 echo "==> Staging $SOURCE_APP (version $VERSION)"
-rm -rf "$BUILD"
+# 直接删除构建目录：避免沙箱把 rm 包装成“移入废纸篓”，导致带公证票据的旧包
+# 被 Spotlight/LaunchServices 重新索引而卡住签名校验。
+/bin/rm -rf "$BUILD"
 mkdir -p "$BUILD"
 ditto "$SOURCE_APP" "$STAGE"
 mkdir -p "$STAGE/Contents/Frameworks"
@@ -83,6 +85,11 @@ if [[ "$BRAND" != "0" ]]; then
 fi
 
 echo "==> Codesigning"
+# 移除官方包残留的公证票据（Contents/CodeResources 是 stapled ticket，不是
+# _CodeSignature/CodeResources 资源封条）。重签为 ad-hoc 后票据与签名不再匹配，
+# macOS 26 的 Security 在校验时会向 trustd 同步注册票据并可能无限阻塞，
+# 导致 tccd 预检卡死、应用启动即挂起（codesign --verify 也会卡住）。
+rm -f "$STAGE/Contents/CodeResources"
 for nested in \
   "$STAGE"/Contents/Helpers/* \
   "$STAGE"/Contents/PlugIns/*.appex
@@ -97,6 +104,14 @@ codesign --force --sign - --options runtime \
 codesign --force --sign - --options runtime \
   --entitlements "$ROOT/config/opamp-entitlements.plist" "$STAGE"
 xattr -dr com.apple.quarantine "$STAGE" 2>/dev/null || true
+if [[ -e "$STAGE/Contents/CodeResources" ]]; then
+  echo "Stale notarization ticket still present in bundle: $STAGE/Contents/CodeResources" >&2
+  exit 4
+fi
+if codesign -dv --verbose=2 "$STAGE" 2>&1 | grep -q 'Notarization Ticket=stapled'; then
+  echo "Bundle still reports a stapled notarization ticket: $STAGE" >&2
+  exit 4
+fi
 codesign --verify --strict --deep "$STAGE"
 
 echo "Built: $STAGE"

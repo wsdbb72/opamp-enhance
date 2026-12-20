@@ -83,7 +83,7 @@ fi
 restore_previous() {
   mv "$SWAP_DIR/installed.app" "$OLD_APP"
   [[ "$LEGACY_MOVED" == "1" ]] && mv "$SWAP_DIR/OpAmp-legacy.app" "$LEGACY_APP"
-  rm -rf "$SWAP_DIR"
+  /bin/rm -rf "$SWAP_DIR"
 }
 if ! ditto "$STAGE" "$APP"; then
   restore_previous
@@ -107,7 +107,9 @@ if ! pgrep -x opamp >/dev/null 2>&1; then
   exit 7
 fi
 
-rm -rf "$SWAP_DIR"
+# 旧安装包可能带有官方公证票据，直接删除而不是移入废纸篓（否则会被 lsd 重新
+# 索引并触发票据注册，卡住 LaunchServices）。
+/bin/rm -rf "$SWAP_DIR"
 echo "Installed OpAmp enhance into $APP"
 echo "Original backup: $ORIGINAL_BACKUP"
 echo "Rollback with: $ROOT/scripts/rollback.sh"
