@@ -819,6 +819,29 @@ static void InstallChineseMenus(void) {
 
 #pragma mark - Geometry helpers
 
+enum {
+    OscDockOrientationBottom = 0,
+    OscDockOrientationLeft = 1,
+    OscDockOrientationRight = 2,
+    OscDockOrientationTop = 3,
+};
+
+static int OscDockOrientationCode(NSString *orientation) {
+    if ([orientation isEqualToString:@"left"]) return OscDockOrientationLeft;
+    if ([orientation isEqualToString:@"right"]) return OscDockOrientationRight;
+    if ([orientation isEqualToString:@"top"]) return OscDockOrientationTop;
+    return OscDockOrientationBottom;
+}
+
+static NSString *OscDockOrientationName(int code) {
+    switch (code) {
+        case OscDockOrientationLeft: return @"left";
+        case OscDockOrientationRight: return @"right";
+        case OscDockOrientationTop: return @"top";
+        default: return @"bottom";
+    }
+}
+
 typedef struct {
     CGRect iconRectCG;      // Resting Dock icon frame, CG top-left coordinates
     CGRect hitRectCG;       // Region that starts the hover timer
@@ -827,9 +850,29 @@ typedef struct {
     CGRect screenRectCG;    // The Dock's screen in CG coordinates
     __unsafe_unretained NSScreen *screen;
     CGFloat magnificationLift; // How far the hovered Dock icon grows toward the screen center
+    int orientation;        // OscDockOrientation* resolved from preferences / live Dock rect
     BOOL fromAX;
     BOOL fromDockSPI;
 } OpAmpDockGeometry;
+
+// Everything about the Dock that does not depend on where our own tile sits:
+// the screen it lives on, its orientation, tile metrics and live bar rectangle.
+typedef struct {
+    __unsafe_unretained NSScreen *screen;
+    CGRect screenRectCG;
+    int orientation;
+    BOOL autoHide;
+    BOOL magnification;
+    CGFloat magnificationLift;
+    CGFloat tileSize;
+    CGFloat itemExtent;
+    CGFloat thickness;
+    CGFloat padding;
+    CGFloat edgeGap;
+    CGFloat separatorExtent;
+    CGRect dockRectCG;
+    BOOL haveDockRect;
+} OpAmpDockContext;
 
 // SkyLight exposes the Dock's actual laid-out bar rectangle to GUI clients even
 // without Accessibility permission. We resolve it dynamically and always keep a
@@ -1301,6 +1344,14 @@ static NSString *OscFormatTime(double seconds) {
     _started = YES;
     [self buildPanelIfNeeded];
 
+    // Dock 悬浮窗首选辅助功能（AX）读取图标的真实位置，这样 Dock 里插入临时磁贴、
+    // 文件夹堆栈或放大动画都不会让悬浮窗错位。未授权时弹一次系统授权提示，
+    // 同时在未授权期间仍使用估算几何作为回退。
+    if (!AXIsProcessTrusted()) {
+        NSDictionary *promptOptions = @{(__bridge id)kAXTrustedCheckOptionPrompt: @YES};
+        AXIsProcessTrustedWithOptions((__bridge CFDictionaryRef)promptOptions);
+    }
+
     __weak typeof(self) weakSelf = self;
     NSNotificationCenter *center = NSNotificationCenter.defaultCenter;
     [_observers addObject:[center addObserverForName:NSApplicationWillTerminateNotification
@@ -1332,6 +1383,21 @@ static NSString *OscFormatTime(double seconds) {
         }]];
     }
 
+    // The Dock announces layout changes (tile size, orientation, auto-hide,
+    // reordering, added or removed tiles) through a distributed notification.
+    // React immediately so a freshly rearranged Dock never uses stale geometry.
+    id dockPrefObserver = [NSDistributedNotificationCenter.defaultCenter
+        addObserverForName:@"com.apple.dock.prefchanged"
+                    object:nil
+                     queue:nil
+                usingBlock:^(__unused NSNotification *note) {
+        dispatch_async(dispatch_get_main_queue(), ^{
+            OpAmpDockHoverController *strongSelf = weakSelf;
+            if (strongSelf) [strongSelf refreshGeometryAllowingAccessibility:YES];
+        });
+    }];
+    if (dockPrefObserver) [_observers addObject:dockPrefObserver];
+
     [self refreshGeometry];
     _activity = [[NSProcessInfo processInfo]
         beginActivityWithOptions:(NSActivityUserInitiatedAllowingIdleSystemSleep | NSActivityLatencyCritical)
@@ -1357,6 +1423,7 @@ static NSString *OscFormatTime(double seconds) {
     for (id observer in _observers) {
         [NSNotificationCenter.defaultCenter removeObserver:observer];
         [NSWorkspace.sharedWorkspace.notificationCenter removeObserver:observer];
+        [NSDistributedNotificationCenter.defaultCenter removeObserver:observer];
     }
     [_observers removeAllObjects];
     [_panel orderOut:nil];
@@ -1588,32 +1655,190 @@ static NSString *OscFormatTime(double seconds) {
     if (geometry.magnificationLift <= 0.5) return CGRectZero;
     CGRect icon = geometry.iconRectCG;
     CGFloat lift = geometry.magnificationLift;
-    NSString *orientation = OscStringValue([self dockPreference:CFSTR("orientation")]) ?: @"bottom";
-    if ([orientation isEqualToString:@"left"] || [orientation isEqualToString:@"right"]) {
+    int orientation = geometry.orientation;
+    if (orientation == OscDockOrientationLeft || orientation == OscDockOrientationRight) {
         CGFloat along = MAX(CGRectGetHeight(icon) + 32.0, CGRectGetHeight(icon) + lift - 20.0);
         CGFloat cross = MAX(CGRectGetWidth(icon), CGRectGetWidth(icon) + lift - 24.0);
-        CGFloat x = [orientation isEqualToString:@"left"] ? CGRectGetMinX(icon) : CGRectGetMaxX(icon) - cross;
+        CGFloat x = (orientation == OscDockOrientationLeft) ? CGRectGetMinX(icon) : CGRectGetMaxX(icon) - cross;
         return CGRectMake(x, CGRectGetMidY(icon) - along / 2.0, cross, along);
     }
     CGFloat along = MAX(CGRectGetWidth(icon) + 32.0, CGRectGetWidth(icon) + lift - 20.0);
     CGFloat cross = MAX(CGRectGetHeight(icon), CGRectGetHeight(icon) + lift - 24.0);
-    CGFloat y = [orientation isEqualToString:@"top"] ? CGRectGetMinY(icon) : CGRectGetMaxY(icon) - cross;
+    CGFloat y = (orientation == OscDockOrientationTop) ? CGRectGetMinY(icon) : CGRectGetMaxY(icon) - cross;
     return CGRectMake(CGRectGetMidX(icon) - along / 2.0, y, along, cross);
 }
 
-- (BOOL)computeGeometry:(OpAmpDockGeometry *)geometry {
-    if (!geometry) return NO;
-    NSScreen *screen = [self preferredDockScreen];
-    if (!screen) return NO;
-    CGRect screenCG = OscScreenRectCG(screen);
+- (BOOL)computeDockContext:(OpAmpDockContext *)context {
+    if (!context) return NO;
+    memset(context, 0, sizeof(*context));
 
-    NSString *orientation = OscStringValue([self dockPreference:CFSTR("orientation")]) ?: @"bottom";
+    NSString *orientationPref = OscStringValue([self dockPreference:CFSTR("orientation")]);
+    if (![orientationPref isKindOfClass:NSString.class] ||
+        ![@[@"bottom", @"left", @"right", @"top"] containsObject:orientationPref]) {
+        orientationPref = nil;
+    }
     double tileSize = 64.0;
     if (!OscDoubleValue([self dockPreference:CFSTR("tilesize")], &tileSize) || tileSize < 16) tileSize = 64.0;
     id magnificationValue = [self dockPreference:CFSTR("magnification")];
     BOOL magnification = magnificationValue ? [magnificationValue boolValue] : YES;
     id autoHideValue = [self dockPreference:CFSTR("autohide")];
     BOOL autoHide = autoHideValue ? [autoHideValue boolValue] : NO;
+    double largeSize = 128.0;
+    if (!OscDoubleValue([self dockPreference:CFSTR("largesize")], &largeSize) || largeSize < tileSize) largeSize = 128.0;
+
+    CGRect dockRect = CGRectZero;
+    int slsA = 0, slsB = 0;
+    BOOL haveRect = OscGetDockRectSPI(&dockRect, &slsA, &slsB);
+    if (haveRect) {
+        BOOL finite = isfinite(dockRect.origin.x) && isfinite(dockRect.origin.y) &&
+                      isfinite(dockRect.size.width) && isfinite(dockRect.size.height) &&
+                      dockRect.size.width >= 20.0 && dockRect.size.height >= 20.0;
+        if (!finite) haveRect = NO;
+    }
+
+    // The screen that hosts the Dock is the one containing the live Dock bar;
+    // fall back to the window-based lookup when the SPI is unavailable.
+    NSScreen *screen = nil;
+    if (haveRect) {
+        CGPoint dockCenter = CGPointMake(CGRectGetMidX(dockRect), CGRectGetMidY(dockRect));
+        for (NSScreen *candidate in NSScreen.screens) {
+            if (CGRectContainsPoint(OscScreenRectCG(candidate), dockCenter)) { screen = candidate; break; }
+        }
+    }
+    if (!screen) screen = [self preferredDockScreen];
+    if (!screen) return NO;
+    CGRect screenCG = OscScreenRectCG(screen);
+    if (haveRect && !CGRectIntersectsRect(CGRectInset(dockRect, -2, -2), screenCG)) haveRect = NO;
+
+    // Orientation: trust the preference when it is present, otherwise derive it
+    // from the live Dock rectangle. A missing/renamed preference must never
+    // misplace the panel or the hit area on a left/right/top Dock.
+    int orientation;
+    if (orientationPref) {
+        orientation = OscDockOrientationCode(orientationPref);
+    } else if (haveRect) {
+        if (dockRect.size.width >= dockRect.size.height) {
+            orientation = (CGRectGetMidY(dockRect) < CGRectGetMidY(screenCG)) ? OscDockOrientationTop
+                                                                              : OscDockOrientationBottom;
+        } else {
+            orientation = (CGRectGetMidX(dockRect) < CGRectGetMidX(screenCG)) ? OscDockOrientationLeft
+                                                                             : OscDockOrientationRight;
+        }
+    } else {
+        orientation = OscDockOrientationBottom;
+    }
+
+    context->screen = screen;
+    context->screenRectCG = screenCG;
+    context->orientation = orientation;
+    context->autoHide = autoHide;
+    context->magnification = magnification;
+    context->magnificationLift = (magnification && largeSize > tileSize) ? (CGFloat)(largeSize - tileSize) : 0.0;
+    context->tileSize = (CGFloat)tileSize;
+    context->itemExtent = (CGFloat)tileSize + 4.0;
+    context->thickness = (CGFloat)tileSize + 20.0;
+    context->padding = 8.0;
+    context->edgeGap = 10.0;
+    context->separatorExtent = context->itemExtent * 0.45;
+    context->dockRectCG = dockRect;
+    context->haveDockRect = haveRect;
+    return YES;
+}
+
+- (void)fillBaseGeometry:(OpAmpDockGeometry *)geometry context:(OpAmpDockContext)ctx {
+    memset(geometry, 0, sizeof(*geometry));
+    geometry->screen = ctx.screen;
+    geometry->screenRectCG = ctx.screenRectCG;
+    geometry->magnificationLift = ctx.magnificationLift;
+    geometry->orientation = ctx.orientation;
+    geometry->fromDockSPI = ctx.haveDockRect;
+}
+
+// Derive the hover regions from the resting icon frame. Works for both the
+// exact Accessibility frame and the estimated frame, for every Dock edge and
+// with or without auto-hide.
+- (void)finishGeometry:(OpAmpDockGeometry *)geometry iconRect:(CGRect)iconRect context:(OpAmpDockContext)ctx {
+    geometry->iconRectCG = iconRect;
+    CGRect hit = CGRectInset(iconRect, -4, -6);
+    CGRect keep = CGRectInset(iconRect, -5, -5);
+    if (ctx.autoHide) {
+        CGRect screenCG = geometry->screenRectCG;
+        const CGFloat strip = 130.0;
+        const CGFloat span = MAX(60.0, ctx.itemExtent + 16.0);
+        CGRect band = CGRectZero;
+        switch (ctx.orientation) {
+            case OscDockOrientationLeft:
+                band = CGRectMake(CGRectGetMinX(screenCG), CGRectGetMidY(iconRect) - span / 2.0, strip, span);
+                break;
+            case OscDockOrientationRight:
+                band = CGRectMake(CGRectGetMaxX(screenCG) - strip, CGRectGetMidY(iconRect) - span / 2.0, strip, span);
+                break;
+            case OscDockOrientationTop:
+                band = CGRectMake(CGRectGetMidX(iconRect) - span / 2.0, CGRectGetMinY(screenCG), span, strip);
+                break;
+            default:
+                band = CGRectMake(CGRectGetMidX(iconRect) - span / 2.0, CGRectGetMaxY(screenCG) - strip, span, strip);
+                break;
+        }
+        // While the Dock is tucked off-screen the icon frame is not on screen,
+        // so the matching screen-edge strip keeps auto-hide activation working.
+        if (!CGRectIntersectsRect(iconRect, band)) {
+            hit = CGRectUnion(hit, band);
+            keep = CGRectUnion(keep, band);
+        }
+    }
+    geometry->hitRectCG = hit;
+    geometry->keepRectCG = keep;
+    geometry->sustainRectCG = CGRectUnion(hit, keep);
+    // Dock magnification moves the enlarged icon beyond its resting slot. Keep
+    // that larger footprint for sustaining an already-started hover, without
+    // widening the initial entry hit-test into adjacent Dock icons. An
+    // Accessibility frame already *is* the live (possibly magnified) icon
+    // frame, so expanding it again would spill onto neighbouring icons.
+    if (!geometry->fromAX) {
+        CGRect magnified = [self magnifiedHoverRectForGeometry:*geometry];
+        if (!CGRectIsEmpty(magnified)) {
+            geometry->sustainRectCG = CGRectUnion(geometry->sustainRectCG, CGRectInset(magnified, -2, -2));
+        }
+    }
+}
+
+- (NSInteger)runningTransientAppTileCountExcludingPersistent:(NSArray *)persistentApps
+                                                      recent:(NSArray *)recentApps
+                                                  showRecents:(BOOL)showRecents {
+    NSMutableSet<NSString *> *known = [NSMutableSet set];
+    NSArray *lists = showRecents ? @[persistentApps, recentApps] : @[persistentApps];
+    for (NSArray *list in lists) {
+        for (NSDictionary *tile in list) {
+            NSDictionary *data = tile[@"tile-data"];
+            if (![data isKindOfClass:NSDictionary.class]) continue;
+            NSString *bundleID = OscStringValue(data[@"bundle-identifier"]);
+            if (bundleID.length) [known addObject:bundleID];
+        }
+    }
+    NSString *ownBundleID = NSBundle.mainBundle.bundleIdentifier;
+    NSInteger count = 0;
+    for (NSRunningApplication *app in NSWorkspace.sharedWorkspace.runningApplications) {
+        if (app.isTerminated) continue;
+        if (app.activationPolicy != NSApplicationActivationPolicyRegular) continue;
+        NSString *bundleID = app.bundleIdentifier;
+        if (bundleID.length == 0) continue;
+        if ([bundleID isEqualToString:@"com.apple.finder"]) continue;
+        if ([bundleID isEqualToString:ownBundleID]) continue;
+        if ([known containsObject:bundleID]) continue;
+        count++;
+    }
+    return count;
+}
+
+// Preference-based estimate used only while Accessibility is not available.
+// It replicates the Dock's tile layout from com.apple.dock and the live Dock
+// bar rectangle; once Accessibility is granted the exact path takes over.
+- (BOOL)computeEstimatedGeometry:(OpAmpDockGeometry *)geometry context:(OpAmpDockContext)ctx {
+    if (!geometry) return NO;
+    CGRect screenCG = ctx.screenRectCG;
+    int orientationCode = ctx.orientation;
+
     id showRecentsValue = [self dockPreference:CFSTR("show-recents")];
     BOOL showRecents = showRecentsValue ? [showRecentsValue boolValue] : YES;
     NSArray *persistentApps = [self dockPreference:CFSTR("persistent-apps")];
@@ -1623,14 +1848,13 @@ static NSString *OscFormatTime(double seconds) {
     if (![recentApps isKindOfClass:NSArray.class]) recentApps = @[];
     if (![persistentOthers isKindOfClass:NSArray.class]) persistentOthers = @[];
 
-    const CGFloat padding = 8.0;
-    const CGFloat edgeGap = 10.0;
-    const CGFloat itemExtent = (CGFloat)tileSize + 4.0;
-    const CGFloat thickness = (CGFloat)tileSize + 20.0;
-    const CGFloat separatorExtent = itemExtent * 0.45;
-    double largeSize = 128.0;
-    if (!OscDoubleValue([self dockPreference:CFSTR("largesize")], &largeSize) || largeSize < tileSize) largeSize = 128.0;
-    const CGFloat magnificationLift = (magnification && largeSize > tileSize) ? (CGFloat)(largeSize - tileSize) : 0.0;
+    const CGFloat padding = ctx.padding;
+    const CGFloat edgeGap = ctx.edgeGap;
+    const CGFloat itemExtent = ctx.itemExtent;
+    const CGFloat thickness = ctx.thickness;
+    const CGFloat separatorExtent = ctx.separatorExtent;
+    const CGFloat magnificationLift = ctx.magnificationLift;
+    const CGFloat tileSize = ctx.tileSize;
 
     NSInteger persistentIndex = NSNotFound;
     NSInteger recentIndex = NSNotFound;
@@ -1644,7 +1868,23 @@ static NSString *OscFormatTime(double seconds) {
     }
     if (persistentIndex == NSNotFound && recentIndex == NSNotFound) return NO;
 
-    CGFloat before = itemExtent; // Finder always comes first
+    // The Dock always draws Finder in the first slot. Older macOS releases list
+    // Finder explicitly in persistent-apps, while macOS 26 starts the list with
+    // the App launcher tile and omits Finder, so only prepend the implicit slot
+    // when the plist really does not contain a Finder tile anywhere.
+    BOOL plistHasFinder = NO;
+    for (NSDictionary *tile in persistentApps) {
+        NSDictionary *data = tile[@"tile-data"];
+        if (![data isKindOfClass:NSDictionary.class]) continue;
+        NSString *bundleID = OscStringValue(data[@"bundle-identifier"]);
+        NSString *label = OscStringValue(data[@"file-label"]);
+        if ([bundleID isEqualToString:@"com.apple.finder"] ||
+            [label isEqualToString:@"Finder"] || [label isEqualToString:@"访达"]) {
+            plistHasFinder = YES;
+            break;
+        }
+    }
+    CGFloat before = plistHasFinder ? 0.0 : itemExtent;
     if (persistentIndex != NSNotFound) {
         for (NSInteger i = 0; i < persistentIndex; i++) {
             before += [self extentForTile:persistentApps[i] itemExtent:itemExtent separatorExtent:separatorExtent];
@@ -1662,7 +1902,7 @@ static NSString *OscFormatTime(double seconds) {
     // Fallback width calculation. The live Dock bar rectangle from SkyLight is
     // preferred because it already accounts for running apps, minimized windows,
     // folders and every other dynamic tile that shifts the centered Dock.
-    CGFloat total = itemExtent; // Finder
+    CGFloat total = plistHasFinder ? 0.0 : itemExtent;
     for (NSDictionary *tile in persistentApps) {
         total += [self extentForTile:tile itemExtent:itemExtent separatorExtent:separatorExtent];
     }
@@ -1681,13 +1921,10 @@ static NSString *OscFormatTime(double seconds) {
     total += itemExtent; // Trash
     CGFloat dockLength = padding * 2.0 + total;
 
-    CGRect dockRectSPI = CGRectZero;
-    int slsA = 0, slsB = 0;
-    BOOL haveDockRect = OscGetDockRectSPI(&dockRectSPI, &slsA, &slsB) &&
-                        CGRectIntersectsRect(dockRectSPI, screenCG);
+    CGRect dockRectSPI = ctx.dockRectCG;
     BOOL useDockRect = NO;
-    if (haveDockRect) {
-        if ([orientation isEqualToString:@"left"] || [orientation isEqualToString:@"right"]) {
+    if (ctx.haveDockRect) {
+        if (orientationCode == OscDockOrientationLeft || orientationCode == OscDockOrientationRight) {
             useDockRect = CGRectGetHeight(dockRectSPI) > CGRectGetWidth(dockRectSPI) &&
                           CGRectGetHeight(dockRectSPI) <= screenCG.size.height * 1.10;
         } else {
@@ -1696,102 +1933,147 @@ static NSString *OscFormatTime(double seconds) {
         }
     }
 
-    memset(geometry, 0, sizeof(*geometry));
-    geometry->screen = screen;
-    geometry->screenRectCG = screenCG;
-    geometry->magnificationLift = magnificationLift;
-    geometry->fromDockSPI = useDockRect;
+    // Cross-check the live Dock length against the tile list. Tiles the Dock
+    // renders inside the main region without a plist entry (apps that are
+    // running but not pinned yet, or freshly added tiles before the
+    // preferences are flushed) each consume one icon slot. Minimized windows
+    // also widen the bar, so the residual is only trusted when it is an exact
+    // integer number of icons AND matches the number of running, unpinned,
+    // non-recent regular applications.
+    if (useDockRect) {
+        CGFloat knownTail = 0.0;
+        if (showRecents && recentApps.count > 0) {
+            knownTail += separatorExtent;
+            for (NSDictionary *tile in recentApps) {
+                knownTail += [self extentForTile:tile itemExtent:itemExtent separatorExtent:separatorExtent];
+            }
+        }
+        if (persistentOthers.count > 0) {
+            knownTail += separatorExtent;
+            for (NSDictionary *tile in persistentOthers) {
+                knownTail += [self extentForTile:tile itemExtent:itemExtent separatorExtent:separatorExtent];
+            }
+        }
+        knownTail += itemExtent; // Trash
+        BOOL verticalDock = (orientationCode == OscDockOrientationLeft || orientationCode == OscDockOrientationRight);
+        CGFloat dockLen = verticalDock ? CGRectGetHeight(dockRectSPI) : CGRectGetWidth(dockRectSPI);
+        CGFloat knownMain = itemExtent * (CGFloat)((plistHasFinder ? 0 : 1) + (NSInteger)persistentApps.count);
+        CGFloat residual = dockLen - padding * 2.0 - knownTail - knownMain;
+        double ratio = residual / itemExtent;
+        NSInteger extraTiles = (NSInteger)llround(ratio);
+        NSInteger runningTransient = [self runningTransientAppTileCountExcludingPersistent:persistentApps
+                                                                                    recent:recentApps
+                                                                               showRecents:showRecents];
+        if (extraTiles > 0 && extraTiles <= 8 &&
+            fabs(ratio - (double)extraTiles) <= 0.15 &&
+            extraTiles == runningTransient) {
+            before += extraTiles * itemExtent;
+            OscLog(@"dock extra inline tiles=%ld (dockLen=%.0f knownMain=%.0f tail=%.0f residual=%.1f)",
+                   (long)extraTiles, dockLen, knownMain, knownTail, residual);
+        }
+    }
 
-    if ([orientation isEqualToString:@"left"]) {
+    CGRect iconRect = CGRectZero;
+    if (orientationCode == OscDockOrientationLeft) {
         CGFloat originY = useDockRect ? dockRectSPI.origin.y
                                       : screenCG.origin.y + (screenCG.size.height - dockLength) / 2.0;
         CGFloat iconY = originY + padding + before;
         CGFloat x = screenCG.origin.x + edgeGap;
-        geometry->iconRectCG = CGRectMake(x, iconY, thickness, itemExtent);
-        geometry->hitRectCG = CGRectInset(geometry->iconRectCG, -4, -6);
-        geometry->keepRectCG = CGRectInset(geometry->iconRectCG, -5, -5);
-        if (autoHide) {
-            CGRect edge = CGRectMake(screenCG.origin.x, iconY - 8, 130, itemExtent + 16);
-            geometry->hitRectCG = CGRectUnion(geometry->hitRectCG, edge);
-            geometry->keepRectCG = CGRectUnion(geometry->keepRectCG, edge);
-        }
-    } else if ([orientation isEqualToString:@"right"]) {
+        iconRect = CGRectMake(x, iconY, thickness, itemExtent);
+    } else if (orientationCode == OscDockOrientationRight) {
         CGFloat originY = useDockRect ? dockRectSPI.origin.y
                                       : screenCG.origin.y + (screenCG.size.height - dockLength) / 2.0;
         CGFloat iconY = originY + padding + before;
         CGFloat x = CGRectGetMaxX(screenCG) - edgeGap - thickness;
-        geometry->iconRectCG = CGRectMake(x, iconY, thickness, itemExtent);
-        geometry->hitRectCG = CGRectInset(geometry->iconRectCG, -4, -6);
-        geometry->keepRectCG = CGRectInset(geometry->iconRectCG, -5, -5);
-        if (autoHide) {
-            CGRect edge = CGRectMake(CGRectGetMaxX(screenCG) - 130, iconY - 8, 130, itemExtent + 16);
-            geometry->hitRectCG = CGRectUnion(geometry->hitRectCG, edge);
-            geometry->keepRectCG = CGRectUnion(geometry->keepRectCG, edge);
-        }
+        iconRect = CGRectMake(x, iconY, thickness, itemExtent);
+    } else if (orientationCode == OscDockOrientationTop) {
+        CGFloat originX = useDockRect ? dockRectSPI.origin.x
+                                      : screenCG.origin.x + (screenCG.size.width - dockLength) / 2.0;
+        CGFloat iconX = originX + padding + before;
+        CGFloat y = screenCG.origin.y + edgeGap;
+        iconRect = CGRectMake(iconX, y, itemExtent, thickness);
     } else {
         CGFloat originX = useDockRect ? dockRectSPI.origin.x
                                       : screenCG.origin.x + (screenCG.size.width - dockLength) / 2.0;
         CGFloat iconX = originX + padding + before;
         CGFloat y = CGRectGetMaxY(screenCG) - edgeGap - thickness;
-        geometry->iconRectCG = CGRectMake(iconX, y, itemExtent, thickness);
-        geometry->hitRectCG = CGRectInset(geometry->iconRectCG, -4, -6);
-        geometry->keepRectCG = CGRectInset(geometry->iconRectCG, -5, -5);
-        if (autoHide) {
-            CGRect edge = CGRectMake(iconX - 8, CGRectGetMaxY(screenCG) - 130, itemExtent + 16, 130);
-            geometry->hitRectCG = CGRectUnion(geometry->hitRectCG, edge);
-            geometry->keepRectCG = CGRectUnion(geometry->keepRectCG, edge);
-        }
+        iconRect = CGRectMake(iconX, y, itemExtent, thickness);
     }
 
-    // Dock magnification moves the enlarged icon beyond its resting slot. Keep
-    // that larger footprint for sustaining an already-started hover, without
-    // widening the initial entry hit-test into adjacent Dock icons.
-    geometry->sustainRectCG = CGRectUnion(geometry->hitRectCG, geometry->keepRectCG);
-    CGRect magnified = [self magnifiedHoverRectForGeometry:*geometry];
-    if (!CGRectIsEmpty(magnified)) {
-        geometry->sustainRectCG = CGRectUnion(geometry->sustainRectCG, CGRectInset(magnified, -2, -2));
-    }
+    [self fillBaseGeometry:geometry context:ctx];
+    geometry->fromDockSPI = useDockRect;
+    [self finishGeometry:geometry iconRect:iconRect context:ctx];
     geometry->fromAX = NO;
-    OscLog(@"geometry: orientation=%@ tile=%.1f item=%.1f icon=(%.1f,%.1f %.1fx%.1f) autoHide=%d mag=%d lift=%.0f spi=%d dockRect=(%.0f,%.0f %.0fx%.0f a=%d b=%d) persistentIndex=%ld",
-           orientation, tileSize, itemExtent,
+    OscLog(@"geometry(estimated): orientation=%@ tile=%.1f item=%.1f icon=(%.1f,%.1f %.1fx%.1f) autoHide=%d mag=%d lift=%.0f spi=%d dockRect=(%.0f,%.0f %.0fx%.0f) persistentIndex=%ld",
+           OscDockOrientationName(orientationCode), tileSize, itemExtent,
            geometry->iconRectCG.origin.x, geometry->iconRectCG.origin.y,
            geometry->iconRectCG.size.width, geometry->iconRectCG.size.height,
-           autoHide, magnification, magnificationLift, useDockRect,
+           ctx.autoHide, ctx.magnification, magnificationLift, useDockRect,
            dockRectSPI.origin.x, dockRectSPI.origin.y, dockRectSPI.size.width, dockRectSPI.size.height,
-           slsA, slsB, (long)persistentIndex);
+           (long)persistentIndex);
     return YES;
 }
 
-static AXUIElementRef OscFindOpAmpDockItem(AXUIElementRef element, int depth) {
-    if (!element || depth > 6) return NULL;
-    NSString *role = nil;
+static NSString *OscCopyAXStringAttribute(AXUIElementRef element, CFStringRef attribute) {
+    if (!element || !attribute) return nil;
     CFTypeRef value = NULL;
-    if (AXUIElementCopyAttributeValue(element, kAXRoleAttribute, &value) == kAXErrorSuccess && value) {
-        if (CFGetTypeID(value) == CFStringGetTypeID()) role = CFBridgingRelease(value);
-        else CFRelease(value);
+    if (AXUIElementCopyAttributeValue(element, attribute, &value) != kAXErrorSuccess || !value) return nil;
+    NSString *result = nil;
+    if (CFGetTypeID(value) == CFStringGetTypeID()) {
+        result = CFBridgingRelease(value);
+    } else if (CFGetTypeID(value) == CFURLGetTypeID()) {
+        result = [(__bridge NSURL *)value path];
+        CFRelease(value);
+    } else {
+        CFRelease(value);
     }
+    return result;
+}
+
+// 2 = exact bundle path, 1 = same bundle folder name (app launched from another
+// copy), 0 = not our app.
+static int OscAXPathMatchStrength(NSString *path) {
+    if (![path isKindOfClass:NSString.class] || path.length == 0) return 0;
+    NSString *ours = NSBundle.mainBundle.bundleURL.path;
+    if (ours.length == 0) return 0;
+    NSString *standard = path.stringByStandardizingPath;
+    NSString *oursStandard = ours.stringByStandardizingPath;
+    if ([standard isEqualToString:oursStandard]) return 2;
+    if ([standard.stringByResolvingSymlinksInPath isEqualToString:oursStandard.stringByResolvingSymlinksInPath]) return 2;
+    NSString *name = standard.lastPathComponent;
+    if (name.length && [name isEqualToString:oursStandard.lastPathComponent]) return 1;
+    return 0;
+}
+
+static BOOL OscDockItemTitleMatchesOurApp(NSString *title, NSString *description) {
+    NSMutableSet<NSString *> *names = [NSMutableSet setWithObjects:@"OpAmp", @"Opamp", @"OPAMP", @"宇宙音乐", nil];
+    NSBundle *bundle = NSBundle.mainBundle;
+    for (NSString *key in @[@"CFBundleDisplayName", @"CFBundleName"]) {
+        NSString *value = [bundle objectForInfoDictionaryKey:key];
+        if ([value isKindOfClass:NSString.class] && value.length) [names addObject:value];
+    }
+    NSString *executable = bundle.executableURL.lastPathComponent;
+    if (executable.length) [names addObject:executable];
+    return (title && [names containsObject:title]) || (description && [names containsObject:description]);
+}
+
+// Walk the Dock's Accessibility tree. An exact bundle-URL match wins outright;
+// a tile that only matches by name (or by a same-named copy of the app) is
+// remembered as a fallback and used when no URL match exists.
+static AXUIElementRef OscFindOpAmpDockItem(AXUIElementRef element, int depth, AXUIElementRef *nameFallback) {
+    if (!element || depth > 8) return NULL;
+    NSString *role = OscCopyAXStringAttribute(element, kAXRoleAttribute);
     if ([role isEqualToString:@"AXDockItem"]) {
-        NSString *title = nil, *description = nil, *subrole = nil;
-        value = NULL;
-        if (AXUIElementCopyAttributeValue(element, kAXTitleAttribute, &value) == kAXErrorSuccess && value) {
-            if (CFGetTypeID(value) == CFStringGetTypeID()) title = CFBridgingRelease(value);
-            else CFRelease(value);
-        }
-        value = NULL;
-        if (AXUIElementCopyAttributeValue(element, kAXDescriptionAttribute, &value) == kAXErrorSuccess && value) {
-            if (CFGetTypeID(value) == CFStringGetTypeID()) description = CFBridgingRelease(value);
-            else CFRelease(value);
-        }
-        value = NULL;
-        if (AXUIElementCopyAttributeValue(element, kAXSubroleAttribute, &value) == kAXErrorSuccess && value) {
-            if (CFGetTypeID(value) == CFStringGetTypeID()) subrole = CFBridgingRelease(value);
-            else CFRelease(value);
-        }
-        if ([subrole isEqualToString:@"AXApplicationDockItem"] &&
-            ([title isEqualToString:@"OpAmp"] || [description isEqualToString:@"OpAmp"] ||
-             [title isEqualToString:@"Opamp"] || [description isEqualToString:@"Opamp"] ||
-             [title isEqualToString:@"宇宙音乐"] || [description isEqualToString:@"宇宙音乐"])) {
-            return (AXUIElementRef)CFRetain(element);
+        NSString *subrole = OscCopyAXStringAttribute(element, kAXSubroleAttribute);
+        if ([subrole isEqualToString:@"AXApplicationDockItem"]) {
+            NSString *urlPath = OscCopyAXStringAttribute(element, kAXURLAttribute);
+            int strength = OscAXPathMatchStrength(urlPath);
+            if (strength == 2) return (AXUIElementRef)CFRetain(element);
+            BOOL nameMatch = OscDockItemTitleMatchesOurApp(OscCopyAXStringAttribute(element, kAXTitleAttribute),
+                                                           OscCopyAXStringAttribute(element, kAXDescriptionAttribute));
+            if ((strength == 1 || nameMatch) && nameFallback && !*nameFallback) {
+                *nameFallback = (AXUIElementRef)CFRetain(element);
+            }
         }
     }
     CFTypeRef childrenValue = NULL;
@@ -1799,7 +2081,7 @@ static AXUIElementRef OscFindOpAmpDockItem(AXUIElementRef element, int depth) {
         if (CFGetTypeID(childrenValue) == CFArrayGetTypeID()) {
             NSArray *children = (__bridge NSArray *)childrenValue;
             for (id child in children) {
-                AXUIElementRef found = OscFindOpAmpDockItem((__bridge AXUIElementRef)child, depth + 1);
+                AXUIElementRef found = OscFindOpAmpDockItem((__bridge AXUIElementRef)child, depth + 1, nameFallback);
                 if (found) {
                     CFRelease(childrenValue);
                     return found;
@@ -1811,16 +2093,29 @@ static AXUIElementRef OscFindOpAmpDockItem(AXUIElementRef element, int depth) {
     return NULL;
 }
 
-- (BOOL)applyAccessibilityGeometry:(OpAmpDockGeometry *)geometry {
+// Resolve our own Dock tile fresh on every query. The Dock rebuilds its
+// Accessibility tree while magnification animates, and stale element handles
+// can be recycled for a neighbouring tile, so caching the element reference is
+// not safe; matching by bundle URL / name each time always finds the real tile.
+- (AXUIElementRef)copyOwnDockItemForDockPID:(pid_t)dockPID {
+    AXUIElementRef appElement = AXUIElementCreateApplication(dockPID);
+    if (!appElement) return NULL;
+    AXUIElementSetMessagingTimeout(appElement, 0.25);
+    AXUIElementRef nameFallback = NULL;
+    AXUIElementRef item = OscFindOpAmpDockItem(appElement, 0, &nameFallback);
+    CFRelease(appElement);
+    if (!item) item = nameFallback;
+    else if (nameFallback) CFRelease(nameFallback);
+    if (item) AXUIElementSetMessagingTimeout(item, 0.25);
+    return item;
+}
+
+- (BOOL)applyAccessibilityGeometry:(OpAmpDockGeometry *)geometry context:(OpAmpDockContext)ctx {
     if (!AXIsProcessTrusted()) return NO;
     NSRunningApplication *dockApp = [NSRunningApplication runningApplicationsWithBundleIdentifier:@"com.apple.dock"].firstObject;
     pid_t dockPID = dockApp.processIdentifier;
     if (!dockPID) return NO;
-    AXUIElementRef appElement = AXUIElementCreateApplication(dockPID);
-    if (!appElement) return NO;
-    AXUIElementSetMessagingTimeout(appElement, 0.25);
-    AXUIElementRef item = OscFindOpAmpDockItem(appElement, 0);
-    CFRelease(appElement);
+    AXUIElementRef item = [self copyOwnDockItemForDockPID:dockPID];
     if (!item) return NO;
 
     CFTypeRef positionValue = NULL, sizeValue = NULL;
@@ -1832,7 +2127,7 @@ static AXUIElementRef OscFindOpAmpDockItem(AXUIElementRef element, int depth) {
         positionValue && sizeValue &&
         AXValueGetValue((AXValueRef)positionValue, kAXValueCGPointType, &position) &&
         AXValueGetValue((AXValueRef)sizeValue, kAXValueCGSizeType, &size)) {
-        ok = (size.width >= 16 && size.height >= 16);
+        ok = (size.width >= 16 && size.height >= 16 && isfinite(position.x) && isfinite(position.y));
     }
     if (positionValue) CFRelease(positionValue);
     if (sizeValue) CFRelease(sizeValue);
@@ -1840,34 +2135,31 @@ static AXUIElementRef OscFindOpAmpDockItem(AXUIElementRef element, int depth) {
     if (!ok) return NO;
 
     CGRect rect = CGRectMake(position.x, position.y, size.width, size.height);
-    if (!CGRectIntersectsRect(rect, geometry->screenRectCG)) return NO;
-
-    // Keep the orientation/autoHide flags derived from preferences, but use the exact Dock tile frame.
-    // A few pixels of vertical slack cover Dock magnification's moving icon edge.
-    geometry->iconRectCG = rect;
-    CGRect hit = CGRectInset(rect, -4, -6);
-    CGRect keep = CGRectInset(rect, -5, -5);
-    // A hidden Dock can have its tile below the screen; cover the edge activation strip as well.
-    id autoHideValue = [self dockPreference:CFSTR("autohide")];
-    BOOL autoHide = autoHideValue ? [autoHideValue boolValue] : NO;
-    if (autoHide) {
-        CGRect screenCG = geometry->screenRectCG;
-        CGRect edge = CGRectIntersectsRect(rect, CGRectMake(screenCG.origin.x, CGRectGetMaxY(screenCG) - 140, screenCG.size.width, 140))
-                          ? CGRectZero
-                          : CGRectMake(CGRectGetMidX(rect) - 40, CGRectGetMaxY(screenCG) - 130, 80, 130);
-        if (!CGRectIsEmpty(edge)) {
-            hit = CGRectUnion(hit, edge);
-            keep = CGRectUnion(keep, edge);
+    NSScreen *screen = ctx.screen;
+    CGRect screenCG = ctx.screenRectCG;
+    if (CGRectIntersectsRect(rect, screenCG)) {
+        // Multi-display: follow the tile onto whichever screen actually hosts it.
+        CGPoint center = CGPointMake(CGRectGetMidX(rect), CGRectGetMidY(rect));
+        for (NSScreen *candidate in NSScreen.screens) {
+            CGRect candidateCG = OscScreenRectCG(candidate);
+            if (CGRectContainsPoint(candidateCG, center)) { screen = candidate; screenCG = candidateCG; break; }
         }
+    } else {
+        // An auto-hidden Dock parks its tiles just outside the screen edge; only
+        // accept such a frame when it is still anchored near this screen.
+        if (!ctx.autoHide) return NO;
+        CGFloat slack = ctx.thickness + 80.0;
+        CGPoint center = CGPointMake(CGRectGetMidX(rect), CGRectGetMidY(rect));
+        if (center.x < CGRectGetMinX(screenCG) - slack || center.x > CGRectGetMaxX(screenCG) + slack ||
+            center.y < CGRectGetMinY(screenCG) - slack || center.y > CGRectGetMaxY(screenCG) + slack) return NO;
     }
-    geometry->hitRectCG = hit;
-    geometry->keepRectCG = keep;
-    geometry->sustainRectCG = CGRectUnion(hit, keep);
-    CGRect magnified = [self magnifiedHoverRectForGeometry:*geometry];
-    if (!CGRectIsEmpty(magnified)) {
-        geometry->sustainRectCG = CGRectUnion(geometry->sustainRectCG, CGRectInset(magnified, -2, -2));
-    }
+
+    OpAmpDockContext local = ctx;
+    local.screen = screen;
+    local.screenRectCG = screenCG;
+    [self fillBaseGeometry:geometry context:local];
     geometry->fromAX = YES;
+    [self finishGeometry:geometry iconRect:rect context:local];
     return YES;
 }
 
@@ -1881,8 +2173,30 @@ static AXUIElementRef OscFindOpAmpDockItem(AXUIElementRef element, int depth) {
 - (void)refreshGeometryAllowingAccessibility:(BOOL)allowAccessibility {
     NSTimeInterval now = CACurrentMediaTime();
     _lastGeometryUpdate = now;
+
+    OpAmpDockContext ctx;
     OpAmpDockGeometry computed;
-    if (![self computeGeometry:&computed]) {
+    BOOL haveComputed = NO;
+    BOOL appliedAccessibility = NO;
+
+    if ([self computeDockContext:&ctx]) {
+        if (allowAccessibility && [self applyAccessibilityGeometry:&computed context:ctx]) {
+            haveComputed = YES;
+            appliedAccessibility = YES;
+        } else if (allowAccessibility && AXIsProcessTrusted() &&
+                   _haveGeometry && _geometry.fromAX && (_hoveringIcon || _panelVisible) &&
+                   now - _lastAXGeometryUpdate < 1.2) {
+            // If AX was working a moment ago and one query fails while the
+            // pointer is on the icon or panel, retain the last exact frame
+            // instead of snapping to the estimated fallback (which differs
+            // during Dock magnification).
+            return;
+        } else if ([self computeEstimatedGeometry:&computed context:ctx]) {
+            haveComputed = YES;
+        }
+    }
+
+    if (!haveComputed) {
         if (_haveGeometry) {
             if (_geometryInvalidSince == 0.0) _geometryInvalidSince = now;
             _geometryFailureCount++;
@@ -1895,22 +2209,15 @@ static AXUIElementRef OscFindOpAmpDockItem(AXUIElementRef element, int depth) {
         return;
     }
 
-    BOOL appliedAccessibility = NO;
-    if (allowAccessibility && [self applyAccessibilityGeometry:&computed]) {
-        appliedAccessibility = YES;
+    if (appliedAccessibility) {
         _lastAXGeometryUpdate = now;
-        OscLog(@"using Accessibility Dock geometry: icon=(%.1f,%.1f %.1fx%.1f)",
-               computed.iconRectCG.origin.x, computed.iconRectCG.origin.y,
-               computed.iconRectCG.size.width, computed.iconRectCG.size.height);
-    }
-
-    // If AX was working a moment ago and one query fails while the pointer is
-    // on the icon or panel, retain the last exact frame instead of snapping to
-    // the estimated fallback (which differs during Dock magnification).
-    if (allowAccessibility && !appliedAccessibility && AXIsProcessTrusted() &&
-        _haveGeometry && _geometry.fromAX && (_hoveringIcon || _panelVisible) &&
-        now - _lastAXGeometryUpdate < 1.2) {
-        return;
+        BOOL wasAX = _haveGeometry && _geometry.fromAX;
+        BOOL moved = !wasAX || [self iconRectChangedFrom:_geometry.iconRectCG to:computed.iconRectCG];
+        if (moved) {
+            OscLog(@"using Accessibility Dock geometry: icon=(%.1f,%.1f %.1fx%.1f)",
+                   computed.iconRectCG.origin.x, computed.iconRectCG.origin.y,
+                   computed.iconRectCG.size.width, computed.iconRectCG.size.height);
+        }
     }
 
     _geometryInvalidSince = 0.0;
@@ -1922,7 +2229,10 @@ static AXUIElementRef OscFindOpAmpDockItem(AXUIElementRef element, int depth) {
         _previousIconRectCG = oldGeometry.iconRectCG;
         _geometryTransitionUntil = now + 0.55;
     }
-    if (now < _geometryTransitionUntil && !CGRectIsEmpty(_previousIconRectCG)) {
+    // The estimate can jump while the Dock re-centres itself, so bridge the old
+    // frame for a moment. Exact AX frames track the icon continuously and need
+    // no bridging (bridging them would let a hover linger on a neighbour).
+    if (!computed.fromAX && now < _geometryTransitionUntil && !CGRectIsEmpty(_previousIconRectCG)) {
         computed.hitRectCG = CGRectUnion(computed.hitRectCG,
                                          CGRectInset(_previousIconRectCG, -4, -6));
         computed.keepRectCG = CGRectUnion(computed.keepRectCG,
@@ -1932,24 +2242,9 @@ static AXUIElementRef OscFindOpAmpDockItem(AXUIElementRef element, int depth) {
     }
     _geometry = computed;
     _haveGeometry = YES;
-
-    if (_panelVisible && hadGeometry && iconMoved) {
-        CGPoint anchor = [self panelAnchorForGeometry:_geometry];
-        CGRect newPanel = [self panelRectForGeometry:_geometry anchorPoint:anchor];
-        NSRect newFrame = NSRectFromCGOnScreen(newPanel, _geometry.screen);
-        [NSAnimationContext runAnimationGroup:^(NSAnimationContext *context) {
-            context.duration = 0.18;
-            context.timingFunction = [CAMediaTimingFunction functionWithName:kCAMediaTimingFunctionEaseInEaseOut];
-            [[self->_panel animator] setFrame:newFrame display:YES];
-        } completionHandler:^{}];
-        _panelRectCG = newPanel;
-        _bridgeRectCG = [self bridgeRectForGeometry:_geometry panelRect:newPanel];
-        _outsideBegan = 0.0;
-        _realignGraceUntil = now + 0.26;
-        OscLog(@"realigned panel to icon: icon=(%.1f,%.1f) panel=(%.1f,%.1f) anchor=(%.1f,%.1f)",
-               computed.iconRectCG.origin.x, computed.iconRectCG.origin.y,
-               newPanel.origin.x, newPanel.origin.y, anchor.x, anchor.y);
-    }
+    // The panel is intentionally not repositioned while visible: it appears in
+    // place above the icon, stays put (no pointer tracking, no re-align jitter
+    // while the Dock magnifies), and only fades out when the pointer leaves.
 }
 
 - (void)refreshGeometry {
@@ -1973,25 +2268,32 @@ static AXUIElementRef OscFindOpAmpDockItem(AXUIElementRef element, int depth) {
 
 - (CGRect)panelRectForGeometry:(OpAmpDockGeometry)geometry anchorPoint:(CGPoint)anchor {
     const CGFloat panelWidth = 360.0, panelHeight = 96.0;
-    const CGFloat gap = 6.0;
     CGRect icon = geometry.iconRectCG;
     CGRect screen = geometry.screenRectCG;
     CGRect panel = CGRectMake(0, 0, panelWidth, panelHeight);
-    // The full Dock magnification box includes transparent padding above the visible
-    // icon. Reserve 24px of that space so the panel sits just above the visible
-    // focus-enlarged icon instead of floating too high.
-    CGFloat lift = MAX(0.0, geometry.magnificationLift - 24.0);
+    // The panel is placed right above (or beside) the icon frame measured when
+    // it appears. It deliberately does not track magnification or pointer
+    // movement afterwards: it simply appears and disappears in place.
+    // The Dock's tile frame is the tile plus 10pt of transparent padding on each
+    // side of the thickness axis (both at rest and while magnified), so measure
+    // from the visible glyph edge instead of the padded frame edge. That keeps
+    // the panel hugging the icon instead of floating high above the Dock.
+    const CGFloat gap = 4.0;
+    const CGFloat glyphInset = 10.0;
 
-    NSString *orientation = OscStringValue([self dockPreference:CFSTR("orientation")]) ?: @"bottom";
-    if ([orientation isEqualToString:@"left"]) {
-        panel.origin.x = CGRectGetMaxX(icon) + lift + gap;
+    int orientation = geometry.orientation;
+    if (orientation == OscDockOrientationLeft) {
+        panel.origin.x = CGRectGetMaxX(icon) - glyphInset + gap;
         panel.origin.y = anchor.y - panelHeight / 2.0;
-    } else if ([orientation isEqualToString:@"right"]) {
-        panel.origin.x = icon.origin.x - lift - panelWidth - gap;
+    } else if (orientation == OscDockOrientationRight) {
+        panel.origin.x = icon.origin.x + glyphInset - gap - panelWidth;
         panel.origin.y = anchor.y - panelHeight / 2.0;
+    } else if (orientation == OscDockOrientationTop) {
+        panel.origin.x = anchor.x - panelWidth / 2.0;
+        panel.origin.y = CGRectGetMaxY(icon) - glyphInset + gap;
     } else {
         panel.origin.x = anchor.x - panelWidth / 2.0;
-        panel.origin.y = icon.origin.y - lift - panelHeight - gap;
+        panel.origin.y = icon.origin.y + glyphInset - gap - panelHeight;
     }
     panel.origin.x = OscClamp(panel.origin.x, screen.origin.x + 8.0, CGRectGetMaxX(screen) - panelWidth - 8.0);
     panel.origin.y = OscClamp(panel.origin.y, screen.origin.y + 8.0, CGRectGetMaxY(screen) - panelHeight - 8.0);
@@ -2000,16 +2302,21 @@ static AXUIElementRef OscFindOpAmpDockItem(AXUIElementRef element, int depth) {
 
 - (CGRect)bridgeRectForGeometry:(OpAmpDockGeometry)geometry panelRect:(CGRect)panel {
     CGRect icon = geometry.keepRectCG;
-    NSString *orientation = OscStringValue([self dockPreference:CFSTR("orientation")]) ?: @"bottom";
-    if ([orientation isEqualToString:@"left"]) {
+    int orientation = geometry.orientation;
+    if (orientation == OscDockOrientationLeft) {
         CGFloat minY = MIN(panel.origin.y, icon.origin.y);
         CGFloat maxY = MAX(CGRectGetMaxY(panel), CGRectGetMaxY(icon));
         return CGRectMake(CGRectGetMaxX(icon), minY, MAX(0.0, panel.origin.x - CGRectGetMaxX(icon)), maxY - minY);
     }
-    if ([orientation isEqualToString:@"right"]) {
+    if (orientation == OscDockOrientationRight) {
         CGFloat minY = MIN(panel.origin.y, icon.origin.y);
         CGFloat maxY = MAX(CGRectGetMaxY(panel), CGRectGetMaxY(icon));
         return CGRectMake(CGRectGetMaxX(panel), minY, MAX(0.0, icon.origin.x - CGRectGetMaxX(panel)), maxY - minY);
+    }
+    if (orientation == OscDockOrientationTop) {
+        CGFloat bottom = CGRectGetMinY(panel);
+        CGFloat top = icon.origin.y + icon.size.height - 8.0;
+        return CGRectMake(panel.origin.x, top, panel.size.width, MAX(0.0, bottom - top));
     }
     // The vertical bridge lets the cursor travel from the Dock icon to the panel
     // without a flicker, while still hiding promptly if it moves anywhere else.
@@ -2035,11 +2342,9 @@ static AXUIElementRef OscFindOpAmpDockItem(AXUIElementRef element, int depth) {
     CGPoint anchor = [self panelAnchorForGeometry:_geometry];
     CGRect panelCG = [self panelRectForGeometry:_geometry anchorPoint:anchor];
     NSRect finalFrame = NSRectFromCGOnScreen(panelCG, _geometry.screen);
+    // Appear in place: no slide, no tracking. The panel fades in at its final
+    // position and stays exactly there until it fades out again.
     NSRect startFrame = finalFrame;
-    NSString *orientation = OscStringValue([self dockPreference:CFSTR("orientation")]) ?: @"bottom";
-    if ([orientation isEqualToString:@"left"]) startFrame.origin.x -= 10.0;
-    else if ([orientation isEqualToString:@"right"]) startFrame.origin.x += 10.0;
-    else startFrame.origin.y -= 10.0;
 
     _panelRectCG = panelCG;
     _bridgeRectCG = [self bridgeRectForGeometry:_geometry panelRect:panelCG];
@@ -2060,8 +2365,10 @@ static AXUIElementRef OscFindOpAmpDockItem(AXUIElementRef element, int depth) {
     } completionHandler:^{
         if (self->_panelVisible) self->_panelRectCG = panelCG;
     }];
-    OscLog(@"showing panel at CG (%.1f,%.1f %.1fx%.1f) mouse=(%.1f,%.1f)",
-           panelCG.origin.x, panelCG.origin.y, panelCG.size.width, panelCG.size.height, mouse.x, mouse.y);
+    OscLog(@"showing panel at CG (%.1f,%.1f %.1fx%.1f) icon=(%.1f,%.1f %.1fx%.1f) mouse=(%.1f,%.1f)",
+           panelCG.origin.x, panelCG.origin.y, panelCG.size.width, panelCG.size.height,
+           _geometry.iconRectCG.origin.x, _geometry.iconRectCG.origin.y,
+           _geometry.iconRectCG.size.width, _geometry.iconRectCG.size.height, mouse.x, mouse.y);
 }
 
 - (void)hidePanelIfVisible {
@@ -2073,11 +2380,8 @@ static AXUIElementRef OscFindOpAmpDockItem(AXUIElementRef element, int depth) {
     _realignGraceUntil = 0.0;
     _previousIconRectCG = CGRectZero;
     _geometryTransitionUntil = 0.0;
+    // Fade out in place; the panel never slides or follows the pointer.
     NSRect targetFrame = _panel.frame;
-    NSString *orientation = OscStringValue([self dockPreference:CFSTR("orientation")]) ?: @"bottom";
-    if ([orientation isEqualToString:@"left"]) targetFrame.origin.x -= 6.0;
-    else if ([orientation isEqualToString:@"right"]) targetFrame.origin.x += 6.0;
-    else targetFrame.origin.y -= 6.0;
     [NSAnimationContext runAnimationGroup:^(NSAnimationContext *context) {
         context.duration = 0.16;
         context.timingFunction = [CAMediaTimingFunction functionWithName:kCAMediaTimingFunctionEaseInEaseOut];
@@ -2527,13 +2831,42 @@ static AXUIElementRef OscFindOpAmpDockItem(AXUIElementRef element, int depth) {
 
     if (!_panelVisible) {
         BOOL nearIcon = CGRectContainsPoint(CGRectInset(_geometry.hitRectCG, -32, -24), mouse);
+        // Also treat the Dock's activation band along the screen edge as "near":
+        // if icons were rearranged, the stored icon frame may be stale while the
+        // pointer is already entering the Dock somewhere else.
+        if (!nearIcon) {
+            CGRect screenCG = _geometry.screenRectCG;
+            const CGFloat band = 130.0;
+            switch (_geometry.orientation) {
+                case OscDockOrientationLeft:
+                    nearIcon = mouse.x <= CGRectGetMinX(screenCG) + band &&
+                               mouse.y >= CGRectGetMinY(screenCG) && mouse.y <= CGRectGetMaxY(screenCG);
+                    break;
+                case OscDockOrientationRight:
+                    nearIcon = mouse.x >= CGRectGetMaxX(screenCG) - band &&
+                               mouse.y >= CGRectGetMinY(screenCG) && mouse.y <= CGRectGetMaxY(screenCG);
+                    break;
+                case OscDockOrientationTop:
+                    nearIcon = mouse.y <= CGRectGetMinY(screenCG) + band &&
+                               mouse.x >= CGRectGetMinX(screenCG) && mouse.x <= CGRectGetMaxX(screenCG);
+                    break;
+                default:
+                    nearIcon = mouse.y >= CGRectGetMaxY(screenCG) - band &&
+                               mouse.x >= CGRectGetMinX(screenCG) && mouse.x <= CGRectGetMaxX(screenCG);
+                    break;
+            }
+        }
         // Refresh immediately when the pointer approaches the Dock slot. This
         // avoids acting on an icon frame that may be almost a second old.
         if (!_hoveringIcon && nearIcon && now - _lastGeometryUpdate >= 0.10) {
             [self refreshGeometryAllowingAccessibility:YES];
             nearIcon = CGRectContainsPoint(CGRectInset(_geometry.hitRectCG, -32, -24), mouse);
         }
-        NSTimeInterval interval = _hoveringIcon ? 0.12 : (nearIcon ? 0.14 : 0.55);
+        // Away from the Dock the layout can only change through a notification
+        // (Dock preferences, app launch/quit, screen change), so an exact AX
+        // frame does not need frequent re-reads.
+        NSTimeInterval idleInterval = AXIsProcessTrusted() ? 1.2 : 0.55;
+        NSTimeInterval interval = _hoveringIcon ? 0.12 : (nearIcon ? 0.14 : idleInterval);
         if (now - _lastGeometryUpdate >= interval) {
             [self refreshGeometryAllowingAccessibility:YES];
         }
