@@ -89,7 +89,7 @@ echo "==> Codesigning"
 # _CodeSignature/CodeResources 资源封条）。重签为 ad-hoc 后票据与签名不再匹配，
 # macOS 26 的 Security 在校验时会向 trustd 同步注册票据并可能无限阻塞，
 # 导致 tccd 预检卡死、应用启动即挂起（codesign --verify 也会卡住）。
-rm -f "$STAGE/Contents/CodeResources"
+/bin/rm -f "$STAGE/Contents/CodeResources"
 for nested in \
   "$STAGE"/Contents/Helpers/* \
   "$STAGE"/Contents/PlugIns/*.appex
