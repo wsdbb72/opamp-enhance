@@ -1,21 +1,30 @@
-#!/bin/zsh
+#!/usr/bin/env bash
 set -euo pipefail
 
 # Windows 版构建流水线：官方 NSIS 安装包 -> 提取 -> 汉化/全屏/品牌 -> 回写 PE 资源 -> 图标/版本 -> 便携 zip
+# 可在 macOS 与 Linux x86_64 上运行（Linux 需要 node、7zz、zip 所需组件；图标 PNG 由仓库预置）。
 # 前置：win/OpAmp_0.4.8_x64-setup.exe（官方 0.4.8 x64 安装包）
-#       7zz（7-Zip 26.x，用于解 NSIS）；node 依赖在 win/tools（png-to-ico、resedit-cli）
+#       7zz（7-Zip 26.x，用于解 NSIS；可用 SEVENZ 环境变量指定）；node 依赖在 win/tools（png-to-ico、resedit-cli）
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 WIN="$ROOT/win"
-7Z="${7ZZ:-/tmp/7zdir/7zz}"
 BRAND="${OPAMP_BRAND:-宇宙音乐}"
+OS="$(uname -s)"
+OUT_ZIP="$ROOT/dist/$BRAND-0.4.8-windows-x64.zip"
 
 [[ -f "$WIN/OpAmp_0.4.8_x64-setup.exe" ]] || { echo "缺少 win/OpAmp_0.4.8_x64-setup.exe" >&2; exit 2; }
-command -v "$7Z" >/dev/null || { echo "找不到 7zz（设 7ZZ 环境变量或安装 7-Zip）" >&2; exit 2; }
 
-echo "==> Extracting NSIS installer"
-rm -rf "$WIN/extracted" "$WIN/build" "$WIN/stage"
-"$7Z" x -y -o"$WIN/extracted" "$WIN/OpAmp_0.4.8_x64-setup.exe" >/dev/null
+SEVENZ="${SEVENZ:-${SEVEN_ZIP:-}}"
+if [[ -z "$SEVENZ" ]]; then
+  for cand in /tmp/7zdir/7zz "$WIN/tools/7zz" "$(command -v 7zz 2>/dev/null || true)" "$(command -v 7z 2>/dev/null || true)"; do
+    if [[ -n "$cand" && -x "$cand" ]]; then SEVENZ="$cand"; break; fi
+  done
+fi
+[[ -n "$SEVENZ" && -x "$SEVENZ" ]] || { echo "找不到 7zz（设 SEVENZ 环境变量或安装 7-Zip）" >&2; exit 2; }
+
+echo "==> Extracting NSIS installer ($OS, 7z: $SEVENZ)"
+/bin/rm -rf "$WIN/extracted" "$WIN/build" "$WIN/stage"
+"$SEVENZ" x -y -o"$WIN/extracted" "$WIN/OpAmp_0.4.8_x64-setup.exe" >/dev/null
 
 echo "==> Extracting embedded assets (PE)"
 node "$ROOT/scripts/extract-assets-pe.cjs" "$WIN/extracted/opamp.exe" "$WIN/build"
@@ -41,17 +50,24 @@ node "$ROOT/scripts/patch-assets.cjs" "$WIN/stage/opamp.exe" "$WIN/build"
 if [[ "$BRAND" != "0" && -f "$ROOT/brand/$BRAND.icns" ]]; then
   echo "==> Building ICO and patching PE icon/version"
   ICO_DIR="$WIN/ico"
-  rm -rf "$ICO_DIR"; mkdir -p "$ICO_DIR"
-  for s in 16 32 48 64 128 256; do
-    sips -s format png -z $s $s "$ROOT/brand/$BRAND.iconset/icon_128x128.png" --out "$ICO_DIR/icon_$s.png" >/dev/null 2>&1 || true
-  done
-  # iconset 自带 16/32/128/256 及 @2x，逐档取最合适的源
-  cp "$ROOT/brand/$BRAND.iconset/icon_16x16.png" "$ICO_DIR/icon_16.png" 2>/dev/null || true
-  cp "$ROOT/brand/$BRAND.iconset/icon_32x32.png" "$ICO_DIR/icon_32.png" 2>/dev/null || true
-  sips -s format png -z 48 48 "$ROOT/brand/$BRAND.iconset/icon_128x128.png" --out "$ICO_DIR/icon_48.png" >/dev/null 2>&1 || true
-  sips -s format png -z 64 64 "$ROOT/brand/$BRAND.iconset/icon_128x128.png" --out "$ICO_DIR/icon_64.png" >/dev/null 2>&1 || true
-  cp "$ROOT/brand/$BRAND.iconset/icon_128x128.png" "$ICO_DIR/icon_128.png" 2>/dev/null || true
-  cp "$ROOT/brand/$BRAND.iconset/icon_256x256.png" "$ICO_DIR/icon_256.png" 2>/dev/null || true
+  if [[ "$OS" == "Darwin" ]]; then
+    /bin/rm -rf "$ICO_DIR"; mkdir -p "$ICO_DIR"
+    for s in 16 32 48 64 128 256; do
+      sips -s format png -z $s $s "$ROOT/brand/$BRAND.iconset/icon_128x128.png" --out "$ICO_DIR/icon_$s.png" >/dev/null 2>&1 || true
+    done
+    # iconset 自带 16/32/128/256 及 @2x，逐档取最合适的源
+    cp "$ROOT/brand/$BRAND.iconset/icon_16x16.png" "$ICO_DIR/icon_16.png" 2>/dev/null || true
+    cp "$ROOT/brand/$BRAND.iconset/icon_32x32.png" "$ICO_DIR/icon_32.png" 2>/dev/null || true
+    sips -s format png -z 48 48 "$ROOT/brand/$BRAND.iconset/icon_128x128.png" --out "$ICO_DIR/icon_48.png" >/dev/null 2>&1 || true
+    sips -s format png -z 64 64 "$ROOT/brand/$BRAND.iconset/icon_128x128.png" --out "$ICO_DIR/icon_64.png" >/dev/null 2>&1 || true
+    cp "$ROOT/brand/$BRAND.iconset/icon_128x128.png" "$ICO_DIR/icon_128.png" 2>/dev/null || true
+    cp "$ROOT/brand/$BRAND.iconset/icon_256x256.png" "$ICO_DIR/icon_256.png" 2>/dev/null || true
+  else
+    # 非 macOS 没有 sips：直接使用仓库中已按 iconset 生成的 6 档 PNG（win/ico）。
+    for s in 16 32 48 64 128 256; do
+      [[ -f "$ICO_DIR/icon_$s.png" ]] || { echo "缺少 $ICO_DIR/icon_$s.png（非 macOS 环境需预先准备图标 PNG）" >&2; exit 2; }
+    done
+  fi
   node -e "
     const pngToIco = require('$WIN/tools/node_modules/png-to-ico');
     const fs = require('fs');
@@ -70,7 +86,7 @@ if [[ "$BRAND" != "0" && -f "$ROOT/brand/$BRAND.icns" ]]; then
 fi
 
 echo "==> Packaging portable zip"
-rm -rf "$WIN/dist" "$ROOT/dist/宇宙音乐-0.4.8-windows-x64.zip"
+/bin/rm -rf "$WIN/dist" "$OUT_ZIP"
 mkdir -p "$WIN/dist/$BRAND"
 cp "$WIN/stage/opamp.exe" "$WIN/dist/$BRAND/$BRAND.exe"
 cp "$WIN/stage/OpAmp Library.exe" "$WIN/dist/$BRAND/"
@@ -87,5 +103,10 @@ $BRAND (OpAmp 增强版) 0.4.8 - Windows x64 便携版
 功能：简体中文界面、新版全屏播放面板、强制深色主题、品牌图标。
 EOF
 mkdir -p "$ROOT/dist"
-ditto -ck --keepParent "$WIN/dist/$BRAND" "$ROOT/dist/宇宙音乐-0.4.8-windows-x64.zip"
-echo "Built: $ROOT/dist/宇宙音乐-0.4.8-windows-x64.zip"
+if [[ "$OS" == "Darwin" ]]; then
+  ditto -ck --keepParent "$WIN/dist/$BRAND" "$OUT_ZIP"
+else
+  # 7-Zip 生成标准 zip（UTF-8 文件名），Windows 资源管理器可直接解压。
+  (cd "$WIN/dist" && "$SEVENZ" a -tzip -mx=9 "$OUT_ZIP" "$BRAND" >/dev/null)
+fi
+echo "Built: $OUT_ZIP"
