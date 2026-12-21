@@ -221,6 +221,10 @@ make rollback
 ./scripts/rollback.sh /path/to/OpAmp-original.app
 ```
 
+### 4. Windows 便携版
+
+Windows 包（`dist/宇宙音乐-0.4.8-windows-x64.zip`）由 `scripts/build-win.sh` 构建，macOS 与 Linux x86_64 均可运行；在 Linux 云机（instabox）上的完整步骤、验证哈希与常见问题见 [BUILD-WINDOWS.md](BUILD-WINDOWS.md)。
+
 ---
 
 ## 可调参数
