@@ -57,24 +57,22 @@ fi
 if [[ "$BRAND" != "0" && -f "$ROOT/brand/$BRAND.icns" ]]; then
   echo "==> Building ICO and patching PE icon/version"
   ICO_DIR="$WIN/ico"
+  # 图标 PNG 输入统一取 win/ico 下已有的 6 档（缺失时才在 macOS 上用 iconset/sips 生成）。
+  # 不在每次构建时覆盖已有文件：sips 不同版本生成的 48px PNG 字节可能不同，会导致
+  # macOS 与 Linux 构建出的 exe 哈希不一致。
+  mkdir -p "$ICO_DIR"
   if [[ "$OS" == "Darwin" ]]; then
-    /bin/rm -rf "$ICO_DIR"; mkdir -p "$ICO_DIR"
-    for s in 16 32 48 64 128 256; do
-      sips -s format png -z $s $s "$ROOT/brand/$BRAND.iconset/icon_128x128.png" --out "$ICO_DIR/icon_$s.png" >/dev/null 2>&1 || true
-    done
-    # iconset 自带 16/32/128/256 及 @2x，逐档取最合适的源
-    cp "$ROOT/brand/$BRAND.iconset/icon_16x16.png" "$ICO_DIR/icon_16.png" 2>/dev/null || true
-    cp "$ROOT/brand/$BRAND.iconset/icon_32x32.png" "$ICO_DIR/icon_32.png" 2>/dev/null || true
-    sips -s format png -z 48 48 "$ROOT/brand/$BRAND.iconset/icon_128x128.png" --out "$ICO_DIR/icon_48.png" >/dev/null 2>&1 || true
-    sips -s format png -z 64 64 "$ROOT/brand/$BRAND.iconset/icon_128x128.png" --out "$ICO_DIR/icon_64.png" >/dev/null 2>&1 || true
-    cp "$ROOT/brand/$BRAND.iconset/icon_128x128.png" "$ICO_DIR/icon_128.png" 2>/dev/null || true
-    cp "$ROOT/brand/$BRAND.iconset/icon_256x256.png" "$ICO_DIR/icon_256.png" 2>/dev/null || true
-  else
-    # 非 macOS 没有 sips：直接使用仓库中已按 iconset 生成的 6 档 PNG（win/ico）。
-    for s in 16 32 48 64 128 256; do
-      [[ -f "$ICO_DIR/icon_$s.png" ]] || { echo "缺少 $ICO_DIR/icon_$s.png（非 macOS 环境需预先准备图标 PNG）" >&2; exit 2; }
-    done
+    ISET="$ROOT/brand/$BRAND.iconset"
+    [[ -f "$ICO_DIR/icon_16.png" ]]  || cp "$ISET/icon_16x16.png" "$ICO_DIR/icon_16.png"
+    [[ -f "$ICO_DIR/icon_32.png" ]]  || cp "$ISET/icon_32x32.png" "$ICO_DIR/icon_32.png"
+    [[ -f "$ICO_DIR/icon_128.png" ]] || cp "$ISET/icon_128x128.png" "$ICO_DIR/icon_128.png"
+    [[ -f "$ICO_DIR/icon_256.png" ]] || cp "$ISET/icon_256x256.png" "$ICO_DIR/icon_256.png"
+    [[ -f "$ICO_DIR/icon_48.png" ]]  || sips -s format png -z 48 48 "$ISET/icon_128x128.png" --out "$ICO_DIR/icon_48.png" >/dev/null 2>&1 || true
+    [[ -f "$ICO_DIR/icon_64.png" ]]  || sips -s format png -z 64 64 "$ISET/icon_128x128.png" --out "$ICO_DIR/icon_64.png" >/dev/null 2>&1 || true
   fi
+  for s in 16 32 48 64 128 256; do
+    [[ -f "$ICO_DIR/icon_$s.png" ]] || { echo "缺少 $ICO_DIR/icon_$s.png（非 macOS 环境需预先准备图标 PNG）" >&2; exit 2; }
+  done
   node -e "
     const pngToIco = require('$WIN/tools/node_modules/png-to-ico');
     const fs = require('fs');
@@ -110,10 +108,11 @@ $BRAND (OpAmp 增强版) 0.4.8 - Windows x64 便携版
 功能：简体中文界面、新版全屏播放面板、强制深色主题、品牌图标。
 EOF
 mkdir -p "$ROOT/dist"
-if [[ "$OS" == "Darwin" ]]; then
-  ditto -ck --keepParent "$WIN/dist/$BRAND" "$OUT_ZIP"
-else
-  # 7-Zip 生成标准 zip（UTF-8 文件名），Windows 资源管理器可直接解压。
-  (cd "$WIN/dist" && "$SEVENZ" a -tzip -mx=9 "$OUT_ZIP" "$BRAND" >/dev/null)
-fi
+# 统一用 7-Zip 生成标准 zip（UTF-8 文件名标志），macOS 与 Linux 产物一致，Windows 资源管理器解压中文目录名不乱码。
+(cd "$WIN/dist" && "$SEVENZ" a -tzip -mx=9 "$OUT_ZIP" "$BRAND" >/dev/null)
 echo "Built: $OUT_ZIP"
+
+# 若本机有 makensis，顺便生成 NSIS 安装程序（.exe）；OPAMP_SKIP_INSTALLER=1 可跳过。
+if [[ "${OPAMP_SKIP_INSTALLER:-0}" != "1" ]] && command -v "${MAKENSIS:-makensis}" >/dev/null 2>&1; then
+  bash "$ROOT/scripts/build-win-installer.sh"
+fi
