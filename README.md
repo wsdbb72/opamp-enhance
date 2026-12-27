@@ -109,7 +109,7 @@ opamp-enhance/
 │   ├── patch-fullscreen.cjs           # 新版全屏面板、播放栏菜单项、液态玻璃背景与深色外观
 │   ├── patch-assets.cjs               # Brotli 重压缩并原地写回
 │   ├── patch-brand.cjs                # 前端可见文案品牌化为“宇宙音乐”
-│   ├── patch-identity.cjs             # 后端上报身份（设备信息 / x-plex-product 头）改为品牌名
+│   ├── patch-identity.cjs             # 后端上报的客户端名（appName / x-plex-product 头）改为品牌名，机器名保留主机名
 │   ├── inject-dylib.cjs               # 注入 LC_LOAD_DYLIB（幂等）
 │   ├── build-dylib.sh                 # 编译原生增强库（当前架构）
 │   ├── build-prebuilt.sh              # 重新生成通用预编译增强库
@@ -281,7 +281,7 @@ Windows 版由 `scripts/build-win.sh` 构建，macOS 与 Linux x86_64 均可运�
 - `scripts/patch-assets.cjs` 重新压缩并写回原槽位，同时校验解压回读数据。
 - `index.html` 的 `lang="en"` 改为 `lang="zh-Hans"`。
 - `scripts/patch-brand.cjs` 把前端可见的 OpAmp 文案替换为品牌名“宇宙音乐”。
-- `scripts/patch-identity.cjs` 对主程序做纯字节补丁（不改文件大小、不新增节）：在可执行段空洞里放置包装函数并重定向设备信息构造函数的全部调用点，使 `get_device_info` 返回的 `appName`/`deviceName` 变为品牌名；同时改写 `x-plex-product` 请求头的字面量指针与长度。由此 Plex 客户端列表、播放会话上报、登录/配对参数以及局域网播放器 `/resources` 的 `title`/`product` 均显示为“宇宙音乐”。User-Agent、`OpAmp Server/Player/Headless` 等产品识别串保持不变。
+- `scripts/patch-identity.cjs` 对主程序做纯字节补丁（不改文件大小、不新增节）：在可执行段空洞里放置包装函数并重定向设备信息构造函数的全部调用点，只把 `get_device_info` 返回的 `appName`（客户端名）改为品牌名，`deviceName`（机器名，来自系统主机名）保持原值；同时改写 `x-plex-product` 请求头的字面量指针与长度。由此 Plex 客户端列表、播放会话上报与登录链接里的客户端名为“宇宙音乐”，而局域网播放器 `/resources` 的 `title`、`X-Plex-Device-Name` 头与配对请求里的 `deviceName` 仍是电脑主机名（实测 `/resources` 为 `title="julao的iMac" product="宇宙音乐"`）。前端兜底对象的 `deviceName` 与局域网发现协议常量 `OpAmp` 同样保持原样。User-Agent、`OpAmp Server/Player/Headless` 等产品识别串保持不变。
 
 ### 2. 原生增强库
 

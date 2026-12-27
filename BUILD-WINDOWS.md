@@ -1,6 +1,6 @@
 # 在 Linux 云机（instabox）上构建 Windows 版
 
-宇宙音乐（opamp-enhance）的 Windows 版（便携 zip 与 NSIS 安装程序 `setup.exe`）可在任意 Linux x86_64 机器上构建，无需 Windows 真机，也不需要 wine。本文以 instabox Debian 13 云机为例，全部命令已实测通过（2026-12-27，产出 v0.4.8-5，包内 `宇宙音乐.exe` 与 macOS 构建逐字节一致）。
+宇宙音乐（opamp-enhance）的 Windows 版（便携 zip 与 NSIS 安装程序 `setup.exe`）可在任意 Linux x86_64 机器上构建，无需 Windows 真机，也不需要 wine。本文以 instabox Debian 13 云机为例，全部命令已实测通过（2026-12-27，产出 v0.4.8-6，包内 `宇宙音乐.exe` 与 macOS 构建逐字节一致）。
 
 > 与 smanga-macos 的 `BUILD-WINDOWS.md` 的区别：本项目是 Tauri 应用，流水线是「解 NSIS 官方安装包 → 改内嵌资源 → 回写 PE → 重新打包 zip → 用 NSIS 重新编译安装程序」，不涉及 electron-builder 与 wine。
 
@@ -91,7 +91,7 @@ Built: /data/home/opamp-win/dist/宇宙音乐-0.4.8-windows-x64-setup.exe
 4. `patch-fullscreen.cjs` 应用新版全屏播放面板
 5. `patch-brand.cjs` 替换前端可见的 OpAmp 文案为「宇宙音乐」（`OPAMP_BRAND=0` 可关闭）
 6. `patch-assets.cjs` 以 Brotli quality 11 重新压缩并原位回写 PE 资源
-7. `patch-identity.cjs` 以纯字节补丁把后端上报身份（设备信息 `appName`/`deviceName`、`x-plex-product` 头）改为「宇宙音乐」（只改 `.text`，resedit 之后保持不变）
+7. `patch-identity.cjs` 以纯字节补丁把后端上报的客户端名（设备信息 `appName`、`x-plex-product` 头）改为「宇宙音乐」，`deviceName`（机器名）保持主机名（只改 `.text`，resedit 之后保持不变）
 8. `png-to-ico` 用 `win/ico/icon_{16,32,48,64,128,256}.png` 生成 `win/宇宙音乐.ico`，`resedit` 改写图标组、产品名、文件/产品版本 0.4.8.0
 9. `7zz a -tzip -mx=9` 打包 `win/dist/宇宙音乐/` 为 `dist/宇宙音乐-0.4.8-windows-x64.zip`
 10. 若存在 `makensis`（且未设 `OPAMP_SKIP_INSTALLER=1`），调用 `scripts/build-win-installer.sh`：把 `scripts/win-installer.nsi` 与 `win/宇宙音乐.ico` 复制到临时目录，`makensis -V2 -NOCD -DSTAGE=... -DICON=... -DOUTFILE=... -DVERSION=0.4.8 -DVERSION4=0.4.8.0` 编译，产出 `dist/宇宙音乐-0.4.8-windows-x64-setup.exe`
@@ -116,13 +116,13 @@ Built: /data/home/opamp-win/dist/宇宙音乐-0.4.8-windows-x64-setup.exe
 ```bash
 cd /data/home/opamp-win
 unzip -p dist/宇宙音乐-0.4.8-windows-x64.zip "宇宙音乐/宇宙音乐.exe" | sha256sum
-# → e7e9cae9cbfbedf2e98aebdf0f9d2cf5bd68cb86a3094080d4b220a4700f5bf0
+# → f5caa28f4a9431ba600996e06ebc080a7dc22f2641117bd6da6a000a585a9772
 shasum -a 256 dist/宇宙音乐-0.4.8-windows-x64.zip dist/宇宙音乐-0.4.8-windows-x64-setup.exe
-# → b684514b011b042671fd3c8d895e311de8ae0acc72d09fcb2bf095023670fe1c  dist/宇宙音乐-0.4.8-windows-x64.zip
-# → 6cbaec509467b4d5c74cd49e8dcd59d6fc5b13df7904339692cb92a1a5978a62  dist/宇宙音乐-0.4.8-windows-x64-setup.exe
+# → 0d7306195d35651506ba25762963600348a6ec5eb2272c07eec8e6b09748e6df  dist/宇宙音乐-0.4.8-windows-x64.zip
+# → 95e8fd0e24e7bb9c463584e1686f28e3ea63c6608d68503431a6ad775b389806  dist/宇宙音乐-0.4.8-windows-x64-setup.exe
 ```
 
-包内 `宇宙音乐.exe` 的哈希与 macOS 本机构建、以及 Release `v0.4.8-5` 附件中的 `宇宙音乐.exe` 完全一致（`e7e9cae9…`）。2026-12-27 之前本机与云机曾因 `icon_48.png` 来源不同分别得到 `178c8717…` 与 `e7e9cae9…`，现已统一图标输入并入库，不再有差异。7zz 以固定顺序与时间戳打包时 zip 容器哈希也稳定（`b684514b…`）；若条目时间戳变化导致 zip 哈希不同，比对包内文件即可。
+包内 `宇宙音乐.exe` 的哈希与 macOS 本机构建、以及 Release `v0.4.8-6` 附件中的 `宇宙音乐.exe` 完全一致（`f5caa28f…`）。云机 Linux 构建的 zip / setup.exe 容器哈希如上一行所示（本机 macOS 用 7zz 26.04 重打 zip 会因容器时间戳/属性差异得到不同容器哈希，但包内 `宇宙音乐.exe` 相同，比对包内文件即可）。
 
 - 7-Zip 生成的 ZIP 条目带 UTF-8 标志位（`flag_bits=0x0800`），Windows 资源管理器解压中文目录名不乱码（macOS `ditto` 生成的旧包缺该标志位）。
 - 安装程序核验（云机，用 7zz 解出 NSIS 安装包内的文件后比对）：
@@ -130,7 +130,7 @@ shasum -a 256 dist/宇宙音乐-0.4.8-windows-x64.zip dist/宇宙音乐-0.4.8-wi
   rm -rf /tmp/inst-x && /data/home/7z/7zz x -y -o/tmp/inst-x dist/宇宙音乐-0.4.8-windows-x64-setup.exe >/dev/null
   find /tmp/inst-x -name '*.exe' -exec sha256sum {} +
   ```
-  实测安装程序内嵌的 `宇宙音乐.exe` 哈希同为 `e7e9cae9…`，`OpAmp Library.exe` 与 `models/` 齐全。
+  实测安装程序内嵌的 `宇宙音乐.exe` 哈希同为 `f5caa28f…`，`OpAmp Library.exe` 与 `models/` 齐全。
 - 本机只验证到二进制一致；Windows 上的实际运行（含安装/卸载流程）仍需在 Windows 机器确认。
 
 ## 4. 磁盘占用
@@ -157,7 +157,7 @@ scp -P 2222 <token>@<真实IP>:/data/home/opamp-win/dist/宇宙音乐-0.4.8-wind
 若云机已把附件直传到 GitHub Release，则改为在本机从 Release 下载（同样慢，建议后台执行）：
 
 ```bash
-gh release download v0.4.8-5 -p 'CosmosMusic-0.4.8-windows-x64*' -D /tmp/rel-out --clobber
+gh release download v0.4.8-6 -p 'CosmosMusic-0.4.8-windows-x64*' -D /tmp/rel-out --clobber
 ```
 
 ## 6. 发布到 GitHub Release
@@ -167,19 +167,19 @@ gh release download v0.4.8-5 -p 'CosmosMusic-0.4.8-windows-x64*' -D /tmp/rel-out
 ```bash
 cp dist/宇宙音乐-0.4.8-windows-x64.zip /tmp/CosmosMusic-0.4.8-windows-x64.zip
 cp dist/宇宙音乐-0.4.8-windows-x64-setup.exe /tmp/CosmosMusic-0.4.8-windows-x64-setup.exe
-gh release upload v0.4.8-5 /tmp/CosmosMusic-0.4.8-windows-x64.zip /tmp/CosmosMusic-0.4.8-windows-x64-setup.exe --repo wsdbb72/opamp-enhance --clobber
+gh release upload v0.4.8-6 /tmp/CosmosMusic-0.4.8-windows-x64.zip /tmp/CosmosMusic-0.4.8-windows-x64-setup.exe --repo wsdbb72/opamp-enhance --clobber
 ```
 
 替换已存在的附件时，若 `gh` 上传因本机网络过慢不可用，可在云机直接用 GitHub API（token 由 `gh auth token` 提供）：
 
 ```bash
-REL_ID=$(curl -s -H "Authorization: Bearer $TOKEN" https://api.github.com/repos/wsdbb72/opamp-enhance/releases/tags/v0.4.8-5 | jq .id)
+REL_ID=$(curl -s -H "Authorization: Bearer $TOKEN" https://api.github.com/repos/wsdbb72/opamp-enhance/releases/tags/v0.4.8-6 | jq .id)
 # 删除旧附件：DELETE https://api.github.com/repos/wsdbb72/opamp-enhance/releases/assets/<asset_id>  → 204
 # 上传新附件：POST https://uploads.github.com/repos/wsdbb72/opamp-enhance/releases/$REL_ID/assets?name=CosmosMusic-0.4.8-windows-x64-setup.exe
 #            -H "Content-Type: application/octet-stream" --data-binary @dist/宇宙音乐-0.4.8-windows-x64-setup.exe → 201（返回 digest: sha256:...）
 ```
 
-同时更新 Release 说明里的下载表与 SHA-256（`gh release edit v0.4.8-5 --notes-file <file>`）。
+同时更新 Release 说明里的下载表与 SHA-256（`gh release edit v0.4.8-6 --notes-file <file>`）。
 
 ## 7. 收尾清理（instabox 是共享/临时盘）
 
