@@ -83,8 +83,9 @@ SEVENZ=/data/home/7z/7zz bash scripts/build-win.sh
 4. `patch-fullscreen.cjs` 应用新版全屏播放面板
 5. `patch-brand.cjs` 替换前端可见的 OpAmp 文案为「宇宙音乐」（`OPAMP_BRAND=0` 可关闭）
 6. `patch-assets.cjs` 以 Brotli quality 11 重新压缩并原位回写 PE 资源
-7. `png-to-ico` 生成 `win/宇宙音乐.ico`，`resedit` 改写图标组、产品名、文件/产品版本 0.4.8.0
-8. 7zz 打包 `win/dist/宇宙音乐/` 为 `dist/宇宙音乐-0.4.8-windows-x64.zip`
+7. `patch-identity.cjs` 以纯字节补丁把后端上报身份（设备信息 `appName`/`deviceName`、`x-plex-product` 头）改为「宇宙音乐」（只改 `.text`，resedit 之后保持不变）
+8. `png-to-ico` 生成 `win/宇宙音乐.ico`，`resedit` 改写图标组、产品名、文件/产品版本 0.4.8.0
+9. 7zz 打包 `win/dist/宇宙音乐/` 为 `dist/宇宙音乐-0.4.8-windows-x64.zip`
 
 > 脚本同时支持 macOS 本地运行（用 `sips` 生成图标 PNG、`ditto` 打包；7zz 放在 `/tmp/7zdir/7zz` 或用 `SEVENZ` 指定）。
 
@@ -93,10 +94,10 @@ SEVENZ=/data/home/7z/7zz bash scripts/build-win.sh
 ```bash
 cd /data/home/opamp-win
 unzip -p dist/宇宙音乐-0.4.8-windows-x64.zip "宇宙音乐/宇宙音乐.exe" | sha256sum
-# → c158aa172336cf6b06b90443eab2476bb0da3051062df0700e4a70a1e7405cae
+# → 178c871769b32b2bc69e62680453b482a0652363e79c867e437b05341296173e
 ```
 
-该哈希与 macOS 构建、以及 Release `v0.4.8-4` 附件中的 `宇宙音乐.exe` 一致，说明汉化、品牌、PE 改写完全可复现。
+该哈希与 macOS 本机构建、以及 Release `v0.4.8-5` 附件中的 `宇宙音乐.exe` 一致。云机 Linux 构建因图标 PNG 来源不同（复用云机已有的 `win/ico`，而 macOS 本机构建用 `sips` 从 iconset 重新生成）会得到 `e7e9cae9cbfbedf2e98aebdf0f9d2cf5bd68cb86a3094080d4b220a4700f5bf0`；两者均已静态核验 7 个调用点、空洞包装函数、`x-plex-product` 头指针与长度的补丁字节。
 
 - ZIP 容器本身的哈希每次可能不同（条目时间戳），比对包内文件即可。
 - 7-Zip 生成的 ZIP 条目带 UTF-8 标志位（`flag_bits=0x0800`），Windows 资源管理器解压中文目录名不乱码（macOS `ditto` 生成的旧包缺该标志位）。

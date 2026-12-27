@@ -108,6 +108,8 @@ opamp-enhance/
 │   ├── build-localized.cjs            # AST 翻译 JS / HTML
 │   ├── patch-fullscreen.cjs           # 新版全屏面板、播放栏菜单项、液态玻璃背景与深色外观
 │   ├── patch-assets.cjs               # Brotli 重压缩并原地写回
+│   ├── patch-brand.cjs                # 前端可见文案品牌化为“宇宙音乐”
+│   ├── patch-identity.cjs             # 后端上报身份（设备信息 / x-plex-product 头）改为品牌名
 │   ├── inject-dylib.cjs               # 注入 LC_LOAD_DYLIB（幂等）
 │   ├── build-dylib.sh                 # 编译原生增强库（当前架构）
 │   ├── build-prebuilt.sh              # 重新生成通用预编译增强库
@@ -267,6 +269,8 @@ Windows 包（`dist/宇宙音乐-0.4.8-windows-x64.zip`）由 `scripts/build-win
 - `scripts/build-localized.cjs` 使用 Acorn 解析 AST，只在 UI 属性/文案上下文替换字符串，避免误改逻辑常量。
 - `scripts/patch-assets.cjs` 重新压缩并写回原槽位，同时校验解压回读数据。
 - `index.html` 的 `lang="en"` 改为 `lang="zh-Hans"`。
+- `scripts/patch-brand.cjs` 把前端可见的 OpAmp 文案替换为品牌名“宇宙音乐”。
+- `scripts/patch-identity.cjs` 对主程序做纯字节补丁（不改文件大小、不新增节）：在可执行段空洞里放置包装函数并重定向设备信息构造函数的全部调用点，使 `get_device_info` 返回的 `appName`/`deviceName` 变为品牌名；同时改写 `x-plex-product` 请求头的字面量指针与长度。由此 Plex 客户端列表、播放会话上报、登录/配对参数以及局域网播放器 `/resources` 的 `title`/`product` 均显示为“宇宙音乐”。User-Agent、`OpAmp Server/Player/Headless` 等产品识别串保持不变。
 
 ### 2. 原生增强库
 
