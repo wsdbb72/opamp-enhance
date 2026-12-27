@@ -1,21 +1,25 @@
 #!/usr/bin/env node
 'use strict';
 
-// 宇宙音乐：把后端上报给 Plex 的客户端身份改成品牌名。
+// 宇宙音乐：把后端上报给 Plex 的「客户端名」（appName / X-Plex-Product）改成品牌名，
+// 机器名（deviceName / X-Plex-Device-Name）保持系统原名（主机名）不变。
 //
 // 改动两处后端逻辑（前端拿到的设备信息与后端自己发出的 Plex 请求头）：
 //   1. 设备信息构造函数（get_device_info 的实现）返回的 Result<DeviceInfo, _>：
-//      appName 与 deviceName 两个字段。前端据此发送 X-Plex-Product /
-//      X-Plex-Device-Name，后端据此构造 x-plex-device-name 等请求头。
+//      只替换 appName 字段（前端据此发送 X-Plex-Product，后端据此构造
+//      x-plex-product 请求头）。deviceName 字段原样保留——它来自系统主机名，
+//      前端据此发送 X-Plex-Device-Name、/pair 的 deviceName，后端据此构造
+//      x-plex-device-name 请求头；Plex 客户端列表、播放会话、局域网播放器
+//      /resources 的 title 显示的仍是这台机器的名字。
 //   2. Plex 请求头构造函数里内联的 x-plex-product 值 "OpAmp"（只改这一处
 //      字面量引用；User-Agent、产品识别串 "OpAmp Server/Player/Headless"、
 //      资源文件名等一律不动）。
 //
 // 做法（纯字节补丁，不改文件大小、不新增节）：
 //   - 在可执行段已有的零填充/0xCC 对齐空洞里放一段“包装函数”：先调用原构造
-//     函数，若结果为 Ok（首字段 cap != -1），就把 appName / deviceName 两个
-//     Rust String 改成 (cap=0, ptr=静态品牌串, len=品牌字节数)。cap=0 使 Drop
-//     不会去 free 静态数据（原堆上的 "OpAmp" 只是泄漏 5 字节）。
+//     函数，若结果为 Ok（首字段 cap != -1），就把 appName 这个 Rust String 改成
+//     (cap=0, ptr=静态品牌串, len=品牌字节数)。cap=0 使 Drop 不会去 free 静态数据
+//     （原堆上的 "OpAmp" 只是泄漏 5 字节）。deviceName 不动。
 //   - 把设备信息构造函数的全部调用点（get_device_info 处理器、Plex 客户端信息
 //     构建器、LAN 播放器 /resources 等，三平台各 7 处）的 call/bl 目标改成包装函数。
 //   - 把 x-plex-product 头字面量的取址指令（rip-relative lea / adrp+add）指向
@@ -55,7 +59,7 @@ const PROFILES = {
     ctor: 0x100565069, // get_device_info 实现
     // 构造函数的全部 7 个调用点：get_device_info 命令处理器、Plex 客户端信息构建器、
     // LAN 播放器身份（/resources）、播放器注册等；全部改走包装函数，任何路径构造出的
-    // 设备信息都带品牌名。
+    // 设备信息 appName 都带品牌名，deviceName 保持原主机名。
     callSites: [0x1005569d5, 0x10055ed2c, 0x1005c15b8, 0x100d5c33e, 0x101292b0f, 0x1013cf308, 0x101490922],
     header: { kind: 'x64-lea', ptrVA: 0x10158f579, lenVA: 0x10158f587, modrm: 0x35 },
     cave: 0x1023f145c, // __gcc_except_tab 与 __const 之间的零填充（__TEXT, r-x）
@@ -178,9 +182,7 @@ function buildMachOX64(cave, str, ctor) {
   emit(0x48, 0x89, 0x47, 0x08); // mov [rdi+0x08], rax   appName.ptr
   emit(0x48, 0xc7, 0x47, 0x10, 0x0c, 0, 0, 0); // mov qword [rdi+0x10], 12  appName.len
   emit(0x48, 0xc7, 0x07, 0, 0, 0, 0); // mov qword [rdi], 0   appName.cap
-  emit(0x48, 0x89, 0x47, 0x38); // mov [rdi+0x38], rax   deviceName.ptr
-  emit(0x48, 0xc7, 0x47, 0x40, 0x0c, 0, 0, 0); // mov qword [rdi+0x40], 12  deviceName.len
-  emit(0x48, 0xc7, 0x47, 0x30, 0, 0, 0, 0); // mov qword [rdi+0x30], 0   deviceName.cap
+  // deviceName（+0x30 cap / +0x38 ptr / +0x40 len）保持构造函数写入的主机名，不覆盖。
   const retPos = b.length;
   emit(0xc3); // done: ret
   b[jePos + 1] = retPos - (jePos + 2);
@@ -200,13 +202,11 @@ function buildPEX64(cave, str, ctor) {
   const jePos = b.length;
   emit(0x74, 0x00); // je done
   emit(0x48, 0x8d, 0x05, ...le32(str - (cave + b.length + 7))); // lea rax, [rip+str]
-  emit(0x48, 0x89, 0x41, 0x08); // mov [rcx+0x08], rax
-  emit(0x48, 0xc7, 0x41, 0x10, 0x0c, 0, 0, 0); // mov qword [rcx+0x10], 12
+  emit(0x48, 0x89, 0x41, 0x08); // mov [rcx+0x08], rax   appName.ptr
+  emit(0x48, 0xc7, 0x41, 0x10, 0x0c, 0, 0, 0); // mov qword [rcx+0x10], 12  appName.len
   emit(0x31, 0xd2); // xor edx, edx
-  emit(0x48, 0x89, 0x11); // mov [rcx], rdx
-  emit(0x48, 0x89, 0x41, 0x38); // mov [rcx+0x38], rax
-  emit(0x48, 0xc7, 0x41, 0x40, 0x0c, 0, 0, 0); // mov qword [rcx+0x40], 12
-  emit(0x48, 0x89, 0x51, 0x30); // mov [rcx+0x30], rdx
+  emit(0x48, 0x89, 0x11); // mov [rcx], rdx   appName.cap
+  // deviceName（+0x30 / +0x38 / +0x40）保持构造函数写入的主机名，不覆盖。
   const retPos = b.length;
   emit(0xc3); // done: ret
   b[jePos + 1] = retPos - (jePos + 2);
@@ -235,9 +235,7 @@ function buildMachOArm64(cave, str, ctor) {
   emit(0xf9000409); // str x9,  [x0, #0x08]  appName.ptr
   emit(0xf900080a); // str x10, [x0, #0x10]  appName.len
   emit(0xf900001f); // str xzr, [x0, #0x00]  appName.cap
-  emit(0xf9001c09); // str x9,  [x0, #0x38]  deviceName.ptr
-  emit(0xf900200a); // str x10, [x0, #0x40]  deviceName.len
-  emit(0xf900181f); // str xzr, [x0, #0x30]  deviceName.cap
+  // deviceName（+0x30 / +0x38 / +0x40）保持构造函数写入的主机名，不覆盖。
   emit(0xa8c27bfd); // ldp x29, x30, [sp], #0x20
   const retIdx = ins.length;
   emit(0xd65f03c0); // done: ret
@@ -366,7 +364,7 @@ function main() {
   }
   fs.writeFileSync(binPath, buf);
   console.log(
-    `identity[${img.kind}]: "${BRAND}" → ${P.callSites.length} 个调用点, 头字面量, 空洞 0x${P.cave.toString(16)} (${wrapper.length}B), 写入 ${patch.length} 处`
+    `identity[${img.kind}]: appName "${BRAND}"（deviceName 保留主机名）→ ${P.callSites.length} 个调用点, 头字面量, 空洞 0x${P.cave.toString(16)} (${wrapper.length}B), 写入 ${patch.length} 处`
   );
 }
 

@@ -49,8 +49,8 @@ fi
 echo "==> Patching the staging executable"
 node "$ROOT/scripts/patch-assets.cjs" "$STAGE/Contents/MacOS/opamp" "$BUILD"
 
-# 后端上报身份：get_device_info 返回的 appName/deviceName 与 x-plex-product 头
-# 一并改为品牌名，使 Plex 客户端列表/播放会话显示为“宇宙音乐”。
+# 后端上报的客户端名：get_device_info 返回的 appName 与 x-plex-product 头改为品牌名，
+# 使 Plex 客户端列表/播放会话里的客户端名显示为“宇宙音乐”；deviceName（机器名）保持主机名。
 if [[ "$BRAND" != "0" ]]; then
   echo "==> Patching backend Plex client identity (\"$BRAND\")"
   node "$ROOT/scripts/patch-identity.cjs" "$STAGE/Contents/MacOS/opamp" "$BRAND"

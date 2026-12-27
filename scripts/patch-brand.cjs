@@ -8,11 +8,15 @@
 //   - User-Agent `OpAmp/${version} ( https://opamp.app )`
 //   - 产品名 "OpAmp Server" / "OpAmp Player" / "OpAmp Headless"（远端识别用）
 //   - console 前缀 [OpAmp]
+//   - 机器名（deviceName）：pf 回退对象里的 `deviceName:"OpAmp"`。运行时它由后端
+//     get_device_info 返回主机名，这里只保护前端兜底值，不让品牌名污染设备名
+//   - 局域网发现/播放器描述里声明的 product 常量 `var zh="OpAmp"`：对端用
+//     [zh, "OpAmp Player"] 白名单识别播放器，改了会与官方/其他设备互相认不出
 //
-// 不再保留、一并品牌化：前端上报的 Plex 身份（pf 回退对象的 appName/deviceName、
-// 第二处 X-Plex-Product 字面量，以及用于匹配播放器名的 `OpAmp` 常量）。
-// 后端 get_device_info / x-plex-product 由 scripts/patch-identity.cjs 同步改为品牌名，
-// 前后端上报的身份保持一致。
+// 一并品牌化的只有「客户端名」：pf 回退对象的 appName、第二处 X-Plex-Product 字面量。
+// 后端 get_device_info 的 appName 与 x-plex-product 头由 scripts/patch-identity.cjs
+// 同步改为品牌名，前后端上报的客户端名保持一致；机器名（deviceName / X-Plex-Device-Name）
+// 保持系统主机名不变。
 //
 // 用法: node scripts/patch-brand.cjs <build dir> [品牌名]
 
@@ -57,6 +61,8 @@ for (const file of files) {
     if (prev.endsWith('[') && next.startsWith(']')) protect = protect || 'console-tag';
     if (prev.endsWith('=') && next.startsWith('`')) protect = protect || 'assignment';
     if (/^ (Server|Player|Headless)/.test(after)) protect = protect || 'product-name';
+    if (prev.endsWith('deviceName:`')) protect = protect || 'device-name'; // pf.deviceName 回退值
+    if (prev.endsWith('zh=`')) protect = protect || 'player-product'; // var zh=`OpAmp` 发现协议常量
 
     if (protect) {
       kept.push(`${file}: …${prev.slice(-28)}[OpAmp]${next.slice(0, 12)}…  (${protect})`);
