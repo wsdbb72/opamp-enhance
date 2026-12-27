@@ -114,6 +114,10 @@ opamp-enhance/
 │   ├── build-dylib.sh                 # 编译原生增强库（当前架构）
 │   ├── build-prebuilt.sh              # 重新生成通用预编译增强库
 │   ├── build-app.sh                   # 生成 build/OpAmp-enhance.app
+│   ├── build-win.sh                   # Windows 版构建（解官方安装包 → 汉化/品牌/身份 → 回写 PE → zip）
+│   ├── build-win-installer.sh         # 用 makensis 编译 Windows 安装程序（.exe）
+│   ├── win-installer.nsi              # Windows 安装程序（NSIS）模板
+│   ├── make-dmg.sh                    # 生成可拖拽安装的 macOS DMG
 │   ├── install.sh                     # 备份、关闭、替换、签名并启动
 │   └── rollback.sh                    # 恢复官方原版备份
 ├── src/
@@ -223,9 +227,16 @@ make rollback
 ./scripts/rollback.sh /path/to/OpAmp-original.app
 ```
 
-### 4. Windows 便携版
+### 4. Windows 便携版与安装程序
 
-Windows 包（`dist/宇宙音乐-0.4.8-windows-x64.zip`）由 `scripts/build-win.sh` 构建，macOS 与 Linux x86_64 均可运行；在 Linux 云机（instabox）上的完整步骤、验证哈希与常见问题见 [BUILD-WINDOWS.md](BUILD-WINDOWS.md)。
+Windows 版由 `scripts/build-win.sh` 构建，macOS 与 Linux x86_64 均可运行，产物有两个：
+
+- `dist/宇宙音乐-0.4.8-windows-x64.zip`：便携版（解压即用，7-Zip 打包，UTF-8 文件名标记）。
+- `dist/宇宙音乐-0.4.8-windows-x64-setup.exe`：NSIS 安装程序。安装到 `%LOCALAPPDATA%\Programs\宇宙音乐`，创建开始菜单与桌面快捷方式，并注册卸载项（设置 → 应用 中可卸载）；覆盖安装或卸载前会自动结束正在运行的 `宇宙音乐.exe`，卸载不删除 `%APPDATA%\com.itsnwa.opamp` 中的用户数据；启动前检测 WebView2 运行时，缺失时提示但允许继续安装。
+
+安装程序需要 `makensis`（Debian/Ubuntu: `apt-get install nsis`；macOS: `brew install makensis`）。`build-win.sh` 检测到 `makensis` 时会自动调用 `scripts/build-win-installer.sh` 一并生成 `setup.exe`；也可在 `build-win.sh` 之后单独运行 `bash scripts/build-win-installer.sh`（`MAKENSIS=/path/to/makensis` 可指定路径），设置 `OPAMP_SKIP_INSTALLER=1` 可跳过安装程序。
+
+在 Linux 云机（instabox）上的完整步骤、验证哈希与常见问题见 [BUILD-WINDOWS.md](BUILD-WINDOWS.md)。
 
 ---
 
