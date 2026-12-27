@@ -49,6 +49,13 @@ fi
 echo "==> Patching the staging executable"
 node "$ROOT/scripts/patch-assets.cjs" "$STAGE/Contents/MacOS/opamp" "$BUILD"
 
+# 后端上报身份：get_device_info 返回的 appName/deviceName 与 x-plex-product 头
+# 一并改为品牌名，使 Plex 客户端列表/播放会话显示为“宇宙音乐”。
+if [[ "$BRAND" != "0" ]]; then
+  echo "==> Patching backend Plex client identity (\"$BRAND\")"
+  node "$ROOT/scripts/patch-identity.cjs" "$STAGE/Contents/MacOS/opamp" "$BRAND"
+fi
+
 echo "==> Preparing and injecting native Dock/menu library"
 DYLIB_OUT="$STAGE/Contents/Frameworks/libOpAmpEnhance.dylib"
 if [[ "${OPAMP_USE_PREBUILT_DYLIB:-0}" == "1" ]]; then

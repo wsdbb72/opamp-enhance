@@ -47,6 +47,13 @@ cp -R "$WIN/extracted/opamp.exe" "$WIN/extracted/OpAmp Library.exe" "$WIN/extrac
 echo "==> Patching embedded assets back into opamp.exe"
 node "$ROOT/scripts/patch-assets.cjs" "$WIN/stage/opamp.exe" "$WIN/build"
 
+# 后端上报身份：get_device_info 返回的 appName/deviceName 与 x-plex-product 头
+# 一并改为品牌名。只改 .text 代码字节，resedit 之后仍保持不变。
+if [[ "$BRAND" != "0" ]]; then
+  echo "==> Patching backend Plex client identity (\"$BRAND\")"
+  node "$ROOT/scripts/patch-identity.cjs" "$WIN/stage/opamp.exe" "$BRAND"
+fi
+
 if [[ "$BRAND" != "0" && -f "$ROOT/brand/$BRAND.icns" ]]; then
   echo "==> Building ICO and patching PE icon/version"
   ICO_DIR="$WIN/ico"

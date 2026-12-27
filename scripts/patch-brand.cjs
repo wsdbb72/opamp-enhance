@@ -6,10 +6,13 @@
 // 刻意保留（协议/工程标识，替换会破坏功能或远端识别）：
 //   - 资源导入路径 ./OpAmpAnimation-*.js / "assets/OpAmp*（跟着 "-" 的都是文件名）
 //   - User-Agent `OpAmp/${version} ( https://opamp.app )`
-//   - Plex 协议身份：X-Plex-Product、appName: / deviceName:（注册到 plex.tv 的名字）
 //   - 产品名 "OpAmp Server" / "OpAmp Player" / "OpAmp Headless"（远端识别用）
 //   - console 前缀 [OpAmp]
-//   - 赋值/三元表达式中的 `OpAmp`（zh=`OpAmp`、e?.app?`OpAmp`:…，用于匹配远端播放器）
+//
+// 不再保留、一并品牌化：前端上报的 Plex 身份（pf 回退对象的 appName/deviceName、
+// 第二处 X-Plex-Product 字面量，以及用于匹配播放器名的 `OpAmp` 常量）。
+// 后端 get_device_info / x-plex-product 由 scripts/patch-identity.cjs 同步改为品牌名，
+// 前后端上报的身份保持一致。
 //
 // 用法: node scripts/patch-brand.cjs <build dir> [品牌名]
 
@@ -53,9 +56,6 @@ for (const file of files) {
       protect = protect || 'asset-filename';
     if (prev.endsWith('[') && next.startsWith(']')) protect = protect || 'console-tag';
     if (prev.endsWith('=') && next.startsWith('`')) protect = protect || 'assignment';
-    if (prev.endsWith('?') && next.startsWith('`')) protect = protect || 'ternary';
-    if (/(appName|deviceName):`$/.test(prev) && next.startsWith('`')) protect = protect || 'plex-identity';
-    if (/X-Plex-Product":`$/.test(prev) && next.startsWith('`')) protect = protect || 'plex-product';
     if (/^ (Server|Player|Headless)/.test(after)) protect = protect || 'product-name';
 
     if (protect) {
