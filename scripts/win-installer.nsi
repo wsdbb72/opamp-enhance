@@ -8,6 +8,8 @@
 ;   VERSION4 四段版本号（如 0.4.8.0）
 
 Unicode true
+; 与官方安装包一致的固实 LZMA 压缩（体积更小）
+SetCompressor /SOLID lzma
 ManifestDPIAware true
 RequestExecutionLevel user
 

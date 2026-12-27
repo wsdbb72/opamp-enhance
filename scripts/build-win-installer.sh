@@ -37,13 +37,13 @@ echo "==> Compiling NSIS installer with $MAKENSIS ($("$MAKENSIS" -VERSION | head
 "$MAKENSIS" -V2 -NOCD \
   -DSTAGE="$STAGE" \
   -DICON="$TMP/app.ico" \
-  -DOUTFILE="$TMP/setup.exe" \
+  -DOUTFILE="$TMP/cosmos-installer-build.exe" \
   -DVERSION="$VERSION" \
   -DVERSION4="$VERSION4" \
   "$TMP/installer.nsi"
 
 mkdir -p "$ROOT/dist"
 /bin/rm -f "$OUT"
-mv "$TMP/setup.exe" "$OUT"
+mv "$TMP/cosmos-installer-build.exe" "$OUT"
 ls -lh "$OUT"
 echo "Built: $OUT"
